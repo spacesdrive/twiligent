@@ -7,6 +7,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.13.0] - 2026-12-22
+
+Every other page of the app, and the website, now follows the layout the Videos page took in 3.12.0. What an instance owner must do: nothing; deploy as usual.
+
+### Changed
+
+- Shorts, Instagram content, Tracked content, categories, Overview, each channel and Instagram account, Instagram publishing, YouTube uploads, Instagram automation and Accounts each open with a title that says what the numbers show, such as the share of views your top Shorts bring, and set their numbers as one figure strip with a comparison each (#205)
+- Overview folds its metric tabs into one "Details" section; a channel drops its Average length and Interactions figures, and Overview its Accounts figure, which repeated numbers shown elsewhere (#205)
+- Instagram automation folds Waiting and Rate limited into Needs attention; Settings sits in one 672 px column and its About section moved into Useful links; forms and dialogs keep to 480 to 672 px (#205)
+- The website spaces its sections 96 px apart with headings at most 44 px, uses 8 px corners on controls, and its docs take the app's sidebar rows and 32 px search (#206)
+
+### Fixed
+
+- Sort and filter menus are as wide as their longest choice and open below the button instead of over it (#205)
+- Moving to another page of results no longer pushes the title bar out of view and cuts off the last row (#205)
+- Section descriptions wrap instead of being cut off, figures are never shortened by their context line, and page titles no longer show a focus box when a page opens (#205)
+
 ## [3.12.0] - 2026-12-22
 
 The app and the website take a new look: a calmer neutral palette, the Geist typeface, a new icon set and a measured layout. What an instance owner must do: nothing; deploy as usual.
