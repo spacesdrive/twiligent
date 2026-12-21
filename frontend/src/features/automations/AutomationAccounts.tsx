@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { Switch } from '@/components/ui/switch';
+import Section from '@/components/Section';
 import SurfaceBox from '@/components/SurfaceBox';
 import { AccountAvatar } from '@/components/platform';
 import { accountStatus, needsMessageEvents } from './automationData.ts';
@@ -65,8 +66,9 @@ function AccountRow({ account, needsMessages, appAccount, busy, automations }: A
 
 export default function AutomationAccounts({ accounts, rules, appAccounts, automations }: AutomationAccountsProps) {
   return (
-    <SurfaceBox title="Instagram accounts" subheader="Pause an account to hold its replies. Comments keep arriving and wait for you to resume.">
-      <ul className="flex flex-col divide-y divide-divider">
+    <Section title="Instagram accounts" description="Pause an account to hold its replies. Comments keep arriving and wait for you to resume.">
+      <SurfaceBox>
+        <ul className="flex flex-col divide-y divide-divider">
         {accounts.map(account => (
           <AccountRow
             key={account.accountId}
@@ -77,7 +79,8 @@ export default function AutomationAccounts({ accounts, rules, appAccounts, autom
             automations={automations}
           />
         ))}
-      </ul>
-    </SurfaceBox>
+        </ul>
+      </SurfaceBox>
+    </Section>
   );
 }

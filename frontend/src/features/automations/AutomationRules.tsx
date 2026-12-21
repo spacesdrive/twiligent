@@ -4,6 +4,7 @@ import { Copy, Checklist, Edit, Add, Delete } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
+import Section from '@/components/Section';
 import SurfaceBox from '@/components/SurfaceBox';
 import RowAction from '@/components/RowAction';
 import SearchField from '@/components/SearchField';
@@ -111,75 +112,77 @@ export default function AutomationRules({ rules, accounts, automations, newRuleP
   ].filter(Boolean) as { key: string; label: string; onRemove: () => void }[];
 
   return (
-    <SurfaceBox
+    <Section
       title="Rules"
-      subheader="A comment is answered by the first rule that matches it, in private, in public or both. Rules for chosen posts are checked before rules for every post."
+      description="A comment is answered by the first rule that matches it, in private, in public or both. Rules for chosen posts are checked before rules for every post."
     >
-      {showFilters && (
-        <div className="mb-4 flex flex-col gap-3">
-          <SearchField
-            value={values.q}
-            onChange={value => update({ q: value }, { replace: true })}
-            placeholder="Search rules, keywords or replies"
-            aria-label="Search rules"
-            className="w-full sm:max-w-md"
-          />
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <FilterChips
-              label="Rule status"
-              options={RULE_STATE_FILTERS.map(option => ({ value: option, label: RULE_STATE_LABELS[option], count: counts.state[option] }))}
-              value={filters.state}
-              onChange={value => update({ state: value })}
+      <SurfaceBox>
+        {showFilters && (
+          <div className="mb-4 flex flex-col gap-3">
+            <SearchField
+              value={values.q}
+              onChange={value => update({ q: value }, { replace: true })}
+              placeholder="Search rules, keywords or replies"
+              aria-label="Search rules"
+              className="w-full sm:max-w-md"
             />
-            <FilterChips
-              label="Posts the rule answers"
-              options={RULE_APPLIES_FILTERS.map(option => ({ value: option, label: RULE_APPLIES_LABELS[option], count: counts.applies[option] }))}
-              value={filters.applies}
-              onChange={value => update({ applies: value })}
-            />
-          </div>
-          <ActiveFilters countLabel={resultCountLabel(shownRules.length, rules.length, 'rules')} filters={activeFilters} onClearAll={clearFilters} />
-        </div>
-      )}
-      {rules.length === 0 ? (
-        <EmptyState
-          compact
-          icon={<Checklist />}
-          title="No rules yet"
-          description="Create a rule with a keyword, such as GUIDE, and how to answer anyone who comments it: a private reply, a public reply or both."
-          action={<Button render={<Link to={newRulePath} />}><Add data-icon="inline-start" />New rule</Button>}
-        />
-      ) : shownRules.length === 0 ? (
-        <NoResults noun="rules" query={filters.query} onClear={clearFilters} />
-      ) : (
-        <div className="flex flex-col gap-4">
-          <ul id={RESULTS_ID} tabIndex={-1} aria-label="Rules" className="flex flex-col divide-y divide-divider outline-none">
-            {paged.items.map(rule => (
-              <RuleRow
-                key={rule.id}
-                rule={rule}
-                username={username(rule.accountId)}
-                busy={automations.busyId === rule.id}
-                automations={automations}
-                onEdit={onEdit}
-                onDelete={onDelete}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <FilterChips
+                label="Rule status"
+                options={RULE_STATE_FILTERS.map(option => ({ value: option, label: RULE_STATE_LABELS[option], count: counts.state[option] }))}
+                value={filters.state}
+                onChange={value => update({ state: value })}
               />
-            ))}
-          </ul>
-          {paged.pageCount > 1 && (
-            <Pager
-              page={paged.page}
-              pageCount={paged.pageCount}
-              onPageChange={setPage}
-              total={shownRules.length}
-              shown={paged.items.length}
-              pageSize={RULES_PER_PAGE}
-              noun="rules"
-              resultsId={RESULTS_ID}
-            />
-          )}
-        </div>
-      )}
-    </SurfaceBox>
+              <FilterChips
+                label="Posts the rule answers"
+                options={RULE_APPLIES_FILTERS.map(option => ({ value: option, label: RULE_APPLIES_LABELS[option], count: counts.applies[option] }))}
+                value={filters.applies}
+                onChange={value => update({ applies: value })}
+              />
+            </div>
+            <ActiveFilters countLabel={resultCountLabel(shownRules.length, rules.length, 'rules')} filters={activeFilters} onClearAll={clearFilters} />
+          </div>
+        )}
+        {rules.length === 0 ? (
+          <EmptyState
+            compact
+            icon={<Checklist />}
+            title="No rules yet"
+            description="Create a rule with a keyword, such as GUIDE, and how to answer anyone who comments it: a private reply, a public reply or both."
+            action={<Button render={<Link to={newRulePath} />}><Add data-icon="inline-start" />New rule</Button>}
+          />
+        ) : shownRules.length === 0 ? (
+          <NoResults noun="rules" query={filters.query} onClear={clearFilters} />
+        ) : (
+          <div className="flex flex-col gap-4">
+            <ul id={RESULTS_ID} tabIndex={-1} aria-label="Rules" className="flex flex-col divide-y divide-divider outline-none">
+              {paged.items.map(rule => (
+                <RuleRow
+                  key={rule.id}
+                  rule={rule}
+                  username={username(rule.accountId)}
+                  busy={automations.busyId === rule.id}
+                  automations={automations}
+                  onEdit={onEdit}
+                  onDelete={onDelete}
+                />
+              ))}
+            </ul>
+            {paged.pageCount > 1 && (
+              <Pager
+                page={paged.page}
+                pageCount={paged.pageCount}
+                onPageChange={setPage}
+                total={shownRules.length}
+                shown={paged.items.length}
+                pageSize={RULES_PER_PAGE}
+                noun="rules"
+                resultsId={RESULTS_ID}
+              />
+            )}
+          </div>
+        )}
+      </SurfaceBox>
+    </Section>
   );
 }

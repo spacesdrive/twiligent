@@ -14,6 +14,7 @@ import { fieldErrorId } from '@/lib/fieldIds';
 import AccountSelect from '@/components/AccountSelect';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import PageHeader from '@/components/PageHeader';
+import SurfaceBox from '@/components/SurfaceBox';
 import { EmptyState, ErrorState, PageSkeleton } from '@/components/StateViews';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 import { useUnsavedChanges } from '@/hooks/use-unsaved-changes';
@@ -113,8 +114,8 @@ function RuleEditor({ ruleId, initialForm, igAccounts, saveRule }: RuleEditorPro
         </Alert>
       )}
       <form id="automation-rule-form" onSubmit={rule.handleSubmit} noValidate className="flex flex-col gap-6">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]">
-          <div className="flex flex-col gap-5">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,672px)_minmax(0,1fr)]">
+          <div className="flex w-full max-w-[672px] flex-col gap-5">
             <FieldRow label="Instagram account" htmlFor="rule-account" error={errorFor('accountId')} hint={ruleId ? 'A saved rule stays with its account.' : undefined}>
               <AccountSelect id="rule-account" accounts={igAccounts} value={form.accountId} onChange={value => setField('accountId', value)} disabled={Boolean(ruleId)} />
             </FieldRow>
@@ -337,7 +338,9 @@ export default function RuleEditorPage() {
     return (
       <div className="flex flex-col gap-6">
         {header}
-        <ErrorState title="The rule could not load" description={automations.loadError} onRetry={automations.load} />
+        <SurfaceBox>
+          <ErrorState title="The rule could not load" description={automations.loadError} onRetry={automations.load} />
+        </SurfaceBox>
       </div>
     );
   }
@@ -346,14 +349,16 @@ export default function RuleEditorPage() {
     return (
       <div className="flex flex-col gap-6">
         {header}
-        <EmptyState
-          icon={<Send />}
-          title={ruleId ? 'This rule no longer exists' : 'Connect an Instagram account first'}
-          description={ruleId ? 'It may have been deleted in another tab.' : 'Rules reply from an Instagram professional account connected with Instagram sign-in.'}
-          action={ruleId
-            ? <Button variant="outline" render={<Link to="/automations" />}>Back to automations</Button>
-            : <Button render={<Link to="/accounts?add=1" />}>Add account</Button>}
-        />
+        <SurfaceBox>
+          <EmptyState
+            icon={<Send />}
+            title={ruleId ? 'This rule no longer exists' : 'Connect an Instagram account first'}
+            description={ruleId ? 'It may have been deleted in another tab.' : 'Rules reply from an Instagram professional account connected with Instagram sign-in.'}
+            action={ruleId
+              ? <Button variant="outline" render={<Link to="/automations" />}>Back to automations</Button>
+              : <Button render={<Link to="/accounts?add=1" />}>Add account</Button>}
+          />
+        </SurfaceBox>
       </div>
     );
   }

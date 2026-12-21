@@ -14,6 +14,8 @@ import AutomationNotices from './AutomationNotices';
 import AutomationRules from './AutomationRules';
 import { useAutomationActivity } from './useAutomationActivity';
 import { useAutomations } from './useAutomations';
+import { STATS_PERIODS } from './automationData.ts';
+import { automationTitle } from './automationInsights.ts';
 import type { AutomationRule } from '@shared/types/automation.ts';
 
 export default function Automations() {
@@ -30,7 +32,7 @@ export default function Automations() {
   const hasRules = Boolean(overview && overview.rules.length > 0);
   const header = (
     <PageHeader
-      title="Instagram automation"
+      title={overview && overview.accounts.length > 0 ? automationTitle(activity.summary, STATS_PERIODS[activity.filters.period].label) : 'Instagram automation'}
       description="Answer comments on your posts and reels with a private reply, a public reply under the comment, or both."
       actions={hasRules && (
         <Button render={<Link to={newRulePath} />}><Add data-icon="inline-start" />New rule</Button>
@@ -38,7 +40,7 @@ export default function Automations() {
     />
   );
 
-  if (!overview && !automations.loadError) return <PageSkeleton metrics={3} />;
+  if (!overview && !automations.loadError) return <PageSkeleton metrics={5} />;
 
   if (!overview) {
     return (
