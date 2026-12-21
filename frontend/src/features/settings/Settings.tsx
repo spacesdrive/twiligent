@@ -4,7 +4,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import PageHeader from '@/components/PageHeader';
 import { useAppContext } from '../../context/AppContext';
 import { useServerSettings } from './useServerSettings';
-import SettingsSection from './SettingsSection';
 import AppearanceSection from './AppearanceSection';
 import PasswordSection from './PasswordSection';
 import ServerKeysSection from './ServerKeysSection';
@@ -27,7 +26,7 @@ export default function Settings() {
   // the setup guide picks its open state at mount, so it mounts after loading
   if (loading) {
     return (
-      <div className="flex flex-col gap-8">
+      <div className="flex max-w-(--content-form) flex-col gap-6" aria-busy="true">
         <PageHeader title="Settings" description="Appearance, password, connections and setup guides" />
         {[0, 1, 2].map(i => <Skeleton key={i} className="h-40 rounded-card" />)}
       </div>
@@ -35,10 +34,10 @@ export default function Settings() {
   }
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex max-w-(--content-form) flex-col gap-6">
       <PageHeader title="Settings" description="Appearance, password, connections and setup guides" />
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6">
         <AppearanceSection />
         <PasswordSection />
         <ServerKeysSection serverStatus={serverStatus} refreshAll={refreshAll} refreshingAll={refreshingAll} />
@@ -46,7 +45,6 @@ export default function Settings() {
         <SchedulingSection github={github} />
         <PlatformRequirementsSection />
         <UsefulLinksSection />
-        <SettingsSection id="about" title="About Twiligent" description="Analytics and publishing for YouTube and Instagram, run on your own infrastructure." />
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import { DOC_LINKS, EXTERNAL_LINKS } from './settingsData';
 
 export default function UsefulLinksSection() {
   return (
-    <SettingsSection id="links" title="Useful links">
+    <SettingsSection id="links" title="Useful links" description="Analytics and publishing for YouTube and Instagram, run on your own infrastructure.">
       <SurfaceBox content={false} className="divide-y divide-divider">
         {DOC_LINKS.map(({ label, href }) => (
           <a
