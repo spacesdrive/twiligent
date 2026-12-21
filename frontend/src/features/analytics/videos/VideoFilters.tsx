@@ -1,6 +1,5 @@
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import SearchField from '@/components/SearchField';
-import FilterChips from '@/components/FilterChips';
 import SortSelect from '@/components/SortSelect';
 import type { SortOption } from '@/components/SortSelect';
 import { VIEW_TIERS } from '@/lib/library';
@@ -47,23 +46,41 @@ export interface VideoFiltersProps {
   onTierChange: (value: string) => void;
 }
 
+export interface TierSelectProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+// a dropdown instead of chips, so the whole filter row fits the 48 px filter bar
+export function TierSelect({ value, onChange }: TierSelectProps) {
+  return (
+    <Select value={value} onValueChange={next => { if (next) onChange(next as string); }} items={[...VIEW_TIERS]}>
+      <SelectTrigger className="min-w-32" aria-label="Views"><SelectValue /></SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          {VIEW_TIERS.map(tier => <SelectItem key={tier.value} value={tier.value}>{tier.label}</SelectItem>)}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
+  );
+}
+
+// the filters of the Videos filter bar, left to right: search, channel, views, sort, layout
 export default function VideoFilters({
   channels, search, onSearchChange, channelFilter, onChannelChange, sortOptions, sortKey, onSortChange, viewMode, onViewModeChange, tier, onTierChange,
 }: VideoFiltersProps) {
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <SearchField
-          value={search}
-          onChange={onSearchChange}
-          placeholder="Search titles and tags"
-          className="min-w-56 flex-1"
-        />
-        {channels.length > 1 && <ChannelSelect channels={channels} value={channelFilter} onChange={onChannelChange} />}
-        <SortSelect options={sortOptions} value={sortKey} onChange={onSortChange} />
-        <LayoutToggle value={viewMode} onChange={onViewModeChange} />
-      </div>
-      <FilterChips label="Views" options={VIEW_TIERS} value={tier} onChange={onTierChange} />
-    </div>
+    <>
+      <SearchField
+        value={search}
+        onChange={onSearchChange}
+        placeholder="Search titles and tags"
+        className="w-full lg:w-60"
+      />
+      {channels.length > 1 && <ChannelSelect channels={channels} value={channelFilter} onChange={onChannelChange} />}
+      <TierSelect value={tier} onChange={onTierChange} />
+      <SortSelect options={sortOptions} value={sortKey} onChange={onSortChange} />
+      <LayoutToggle value={viewMode} onChange={onViewModeChange} />
+    </>
   );
 }

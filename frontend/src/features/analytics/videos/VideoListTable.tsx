@@ -1,4 +1,4 @@
-import { Play } from 'lucide-react';
+import { Check, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -45,6 +45,7 @@ function VideoRow({ video, rank, showChannel }: VideoRowProps) {
       <TableCell className="hidden text-right text-ink-muted md:table-cell">{fmtCount(video.commentCount)}</TableCell>
       <TableCell className="text-right">
         <Badge variant={strong ? 'success' : 'secondary'}>
+          {strong && <Check className="size-3" aria-hidden="true" />}
           {fmtPercent(video.engagementRate)}
           {strong && <span className="sr-only"> (strong)</span>}
         </Badge>
@@ -62,7 +63,7 @@ function VideoRow({ video, rank, showChannel }: VideoRowProps) {
 
 export default function VideoListTable({ paged, sort, onSort, showChannel }: VideoListTableProps) {
   return (
-    <SurfaceBox title="Videos" headingLevel="h2" content={false} className="overflow-hidden">
+    <SurfaceBox content={false} footer={STRONG_ENGAGEMENT_HINT}>
       <Table>
         <TableHeader>
           <TableRow>
@@ -84,7 +85,6 @@ export default function VideoListTable({ paged, sort, onSort, showChannel }: Vid
           ))}
         </TableBody>
       </Table>
-      <p className="border-t border-divider px-5 py-3 text-caption text-ink-faint">{STRONG_ENGAGEMENT_HINT}</p>
     </SurfaceBox>
   );
 }
