@@ -16,7 +16,7 @@ export default function BulkCategoryBar({ selectedCount, bulk, onClear }: BulkCa
     <form
       onSubmit={bulk.handleBulkCategory}
       noValidate
-      className="sticky top-3 z-10 flex flex-wrap items-center gap-3 rounded-card border border-brand/30 bg-surface-raised px-4 py-3 shadow-md"
+      className="sticky top-3 z-10 lg:top-[calc(var(--filterbar-h)+0.75rem)] flex flex-wrap items-center gap-3 rounded-card border border-brand/30 bg-surface-raised px-4 py-3 shadow-md"
       aria-label="Bulk actions"
     >
       {/* the bar mounts with the first selection, so the count is announced as it changes after that */}

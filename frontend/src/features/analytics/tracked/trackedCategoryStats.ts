@@ -1,4 +1,5 @@
 import { trackedViews } from '../../../utils/trackedContent.ts';
+import { fmtNum } from '../../../utils/formatters.ts';
 import { countLabel } from './trackedList.ts';
 import type { TrackedContentItem } from '../../../../../shared/types/domain.ts';
 
@@ -63,4 +64,32 @@ export function categoryDescription(stats: YouTubeCategoryStats): string {
 export function shortsSubtitle(stats: YouTubeCategoryStats): string {
   if (stats.shorts === 0) return 'No Shorts';
   return `${countLabel(stats.shorts, 'Short')} among them`;
+}
+
+// the most viewed item's part of all views; null with fewer than two items or no views, where a share says nothing
+export function topViewShare(items: TrackedContentItem[]): number | null {
+  if (items.length < 2) return null;
+  const views = items.map(trackedViews);
+  const total = views.reduce((sum, value) => sum + value, 0);
+  return total > 0 ? Math.round((Math.max(...views) / total) * 100) : null;
+}
+
+function countAndViews(count: number, views: number): string {
+  return `${countLabel(count, 'video')} with ${fmtNum(views)} views`;
+}
+
+// the page title states the finding: how much of the views one video carries
+export function trackedTitle(count: number, views: number, topShare: number | null): string {
+  if (count === 0) return 'No tracked videos match these filters';
+  if (topShare === null) return `${count === 1 ? '1 tracked video' : `${fmtNum(count)} tracked videos`} with ${fmtNum(views)} views`;
+  return `Your most viewed tracked video holds ${topShare}% of their views`;
+}
+
+export function categoryTitle(name: string, count: number, views: number, topShare: number | null): string {
+  if (topShare === null) return `${name}: ${countAndViews(count, views)}`;
+  return `${name}: the most viewed video holds ${topShare}% of the views`;
+}
+
+export function shareOf(part: number, total: number): number {
+  return total > 0 ? Math.round((part / total) * 100) : 0;
 }
