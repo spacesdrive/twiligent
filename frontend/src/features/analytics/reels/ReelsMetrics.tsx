@@ -1,43 +1,29 @@
-import MetricBox from '@/components/MetricBox';
 import Num from '@/components/Num';
-import { IG_TYPE_ICONS, METRIC_ICONS } from '@/lib/metricIcons';
+import type { Figure } from '@/components/FigureStrip';
 import { IG_CONTENT_TYPES, IG_CONTENT_TYPE_META } from '../../../utils/instagramContent';
-import type { InstagramContentType } from '@shared/types/instagram.ts';
-import { typeViewsSubtitle, viewTotalsOf } from './reelsLibrary.ts';
-import type { MediaTypeTotal, MediaTypeTotals } from './reelsLibrary.ts';
+import { typeViewShare, viewTotalsOf } from './reelsLibrary.ts';
+import type { MediaTypeTotals } from './reelsLibrary.ts';
 
-interface TypeMetricProps {
-  type: InstagramContentType;
-  typeTotal: MediaTypeTotal;
-}
+export const REELS_FIGURE_LABELS = ['Views', ...IG_CONTENT_TYPES.map(type => IG_CONTENT_TYPE_META[type].plural)];
 
-export interface ReelsMetricsProps {
-  typeTotals: MediaTypeTotals;
-  itemCount: number;
-}
-
-const Views = METRIC_ICONS.views;
-
-function TypeMetric({ type, typeTotal }: TypeMetricProps) {
-  const Icon = IG_TYPE_ICONS[type];
-  return (
-    <MetricBox
-      small
-      icon={<Icon />}
-      label={IG_CONTENT_TYPE_META[type].plural}
-      value={<Num value={typeTotal.count} />}
-      period="Loaded posts"
-      subtitle={typeViewsSubtitle(typeTotal)}
-    />
-  );
-}
-
-export default function ReelsMetrics({ typeTotals, itemCount }: ReelsMetricsProps) {
+// views first, then one figure per type, each compared with its part of the views
+export function reelsFigures(typeTotals: MediaTypeTotals, itemCount: number): Figure[] {
   const { totalViews, viewsReported } = viewTotalsOf(typeTotals);
-  return (
-    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-      <MetricBox small icon={<Views />} label="Views" value={<Num value={totalViews} />} period="Loaded posts" subtitle={`${viewsReported} of ${itemCount} items report views`} highlight />
-      {IG_CONTENT_TYPES.map(type => <TypeMetric key={type} type={type} typeTotal={typeTotals[type]} />)}
-    </div>
-  );
+  return [
+    {
+      label: 'Views',
+      value: viewsReported > 0 ? <Num value={totalViews} /> : null,
+      context: `${viewsReported} of ${itemCount} items report views`,
+      info: 'Views of the loaded posts. Instagram leaves views out of some posts, so only the posts that report them count.',
+    },
+    ...IG_CONTENT_TYPES.map(type => {
+      const share = typeViewShare(typeTotals[type], totalViews);
+      return {
+        label: IG_CONTENT_TYPE_META[type].plural,
+        value: <Num value={typeTotals[type].count} />,
+        context: share === null ? 'No views reported' : `${share}% of views`,
+        info: `${IG_CONTENT_TYPE_META[type].plural} among the loaded posts, and their part of all reported views.`,
+      };
+    }),
+  ];
 }

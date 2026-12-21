@@ -1,6 +1,6 @@
 import { LIKE_TIERS, filterByTier, matchesText } from '../../../lib/library.ts';
 import { fmtNum } from '../../../utils/formatters.ts';
-import { IG_CONTENT_TYPES } from '../../../utils/instagramContent.ts';
+import { IG_CONTENT_TYPES, IG_CONTENT_TYPE_META } from '../../../utils/instagramContent.ts';
 import type { InstagramMedia } from '../../../../../shared/types/instagram.ts';
 
 // the fields mergeAccountMedia reads from each fulfilled media request
@@ -115,4 +115,20 @@ export function typeViewsSubtitle(typeTotal: Pick<MediaTypeTotal, 'views' | 'vie
 export function reelsDescription(loading: boolean, itemCount: number, accountCount: number): string {
   if (loading) return 'Loading content from your accounts';
   return `${fmtNum(itemCount)} item${itemCount === 1 ? '' : 's'} across ${accountCount} account${accountCount === 1 ? '' : 's'}`;
+}
+
+// a type's part of all reported views, so each type's figure has a comparison; null when no type reports views
+export function typeViewShare(typeTotal: Pick<MediaTypeTotal, 'views' | 'viewsReported'>, totalViews: number): number | null {
+  if (totalViews <= 0 || typeTotal.viewsReported === 0) return null;
+  return Math.round((typeTotal.views / totalViews) * 100);
+}
+
+// the page title states the finding: which kind of content earns most of the views
+export function reelsTitle(typeTotals: MediaTypeTotals, itemCount: number): string {
+  if (itemCount === 0) return 'No Instagram content yet';
+  const { totalViews } = viewTotalsOf(typeTotals);
+  const lead = [...IG_CONTENT_TYPES].sort((a, b) => typeTotals[b].views - typeTotals[a].views)[0];
+  const share = typeViewShare(typeTotals[lead], totalViews);
+  if (share === null) return `${fmtNum(itemCount)} item${itemCount === 1 ? '' : 's'}, no views reported yet`;
+  return `${IG_CONTENT_TYPE_META[lead].plural} bring ${share}% of your views`;
 }
