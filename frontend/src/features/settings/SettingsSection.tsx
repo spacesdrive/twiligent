@@ -1,4 +1,5 @@
 import React from 'react';
+import SectionHeader from '@/components/SectionHeader';
 
 export interface SettingsSectionProps {
   id: string;
@@ -7,14 +8,13 @@ export interface SettingsSectionProps {
   children?: React.ReactNode;
 }
 
+// the same shape as every section: heading, one grey line, then the boxes 14 px under it
 export default function SettingsSection({ id, title, description, children }: SettingsSectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="grid scroll-mt-20 grid-cols-1 gap-4 border-t border-line pt-8 first:border-t-0 first:pt-0 lg:grid-cols-[16rem_1fr] lg:gap-10">
-      <div className="flex flex-col gap-1">
-        <h2 id={`${id}-title`} className="font-heading text-section font-semibold text-ink">{title}</h2>
-        {description && <p className="max-w-prose text-body text-ink-muted">{description}</p>}
-      </div>
-      <div className="flex min-w-0 flex-col gap-4">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className="flex min-w-0 scroll-mt-20 flex-col">
+      {/* a span keeps a long description on several lines instead of cutting it to one */}
+      <SectionHeader headingId={`${id}-title`} title={title} description={description ? <span>{description}</span> : undefined} />
+      {children && <div className="mt-3.5 flex min-w-0 flex-col gap-4">{children}</div>}
     </section>
   );
 }
