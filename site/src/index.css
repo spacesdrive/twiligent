@@ -1,40 +1,10 @@
 @import 'tailwindcss';
 
-/* the brand faces, self-hosted; all three families are SIL Open Font License 1.1 */
+/* Geist and JetBrains Mono, self-hosted; both are SIL Open Font License 1.1 */
 @font-face {
-  font-family: 'Sora';
-  src: url('/fonts/sora-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Sora';
-  src: url('/fonts/sora-latin-700-normal.woff2') format('woff2');
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/manrope-latin-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/manrope-latin-500-normal.woff2') format('woff2');
-  font-weight: 500;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/manrope-latin-600-normal.woff2') format('woff2');
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/manrope-latin-700-normal.woff2') format('woff2');
-  font-weight: 700;
+  font-family: 'Geist';
+  src: url('/fonts/geist-latin-variable.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
@@ -65,8 +35,8 @@
   --color-youtube: #ff0000;
   --color-instagram: #e1306c;
 
-  --font-display: 'Sora', 'Manrope', system-ui, sans-serif;
-  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --radius-sm: 6px;
@@ -218,7 +188,7 @@
   }
 }
 
-/* headlines: Sora SemiBold, sentence case, the brand's tight tracking */
+/* headlines: Geist SemiBold, sentence case, tight tracking */
 @utility display {
   font-family: var(--font-display);
   font-weight: 600;
@@ -226,14 +196,12 @@
   text-wrap: balance;
 }
 
-/* the one uppercase style */
+/* the small label above a heading: 13 px at 500, sentence case, as the reference writes group labels */
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
 }
 
 /* the only gradient: ink deepening into shadow; covers and hero bands only */

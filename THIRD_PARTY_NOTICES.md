@@ -10,6 +10,14 @@ Twiligent includes work by others under their own licences. This file gives the 
 - **Licence:** MIT. Copyright (c) 2025 Hugeicons. The full MIT text is at the end of this file
 - **Changes:** a selection of the stroke-rounded icons, wrapped in React components that draw in the current text colour at a 1.7 stroke. The drawings themselves are unchanged.
 
+## Geist typeface
+
+- **Used in:** the app and the public site (`frontend/public/fonts/` and `site/public/fonts/geist-latin-variable.woff2`), as every interface font except code
+- **Author:** Vercel, with Basement Studio
+- **Source:** [github.com/vercel/geist-font](https://github.com/vercel/geist-font), the Latin subset of the variable font as Google Fonts serves it
+- **Licence:** [SIL Open Font License 1.1](https://openfontlicense.org)
+- **Changes:** none; the file is the unmodified Latin subset.
+
 ## Intent UI chart components
 
 - **Used in:** the app (`frontend/`): `src/components/ui/chart.tsx`, `area-chart.tsx`, `bar-chart.tsx`, `line-chart.tsx` and `src/lib/primitive.ts`
