@@ -1,6 +1,6 @@
 {
   "name": "twiligent",
-  "version": "3.12.0",
+  "version": "3.13.0",
   "private": true,
   "description": "Self-hosted social media analytics and publishing dashboard",
   "workspaces": [

@@ -20,7 +20,7 @@ frontend/src/
 │   │   │   ├── ChannelAnalytics.tsx        <- Page: YouTube channel analytics with eight tabs
 │   │   │   ├── ChannelOverviewTab.tsx, ChannelVideosTab.tsx, ChannelEngagementTab.tsx, ChannelContentTab.tsx
 │   │   │   ├── ChannelPublishingTab.tsx, ChannelGrowthTab.tsx, ChannelShortsTab.tsx, ChannelTagsTab.tsx, TagCloud.tsx
-│   │   │   ├── ChannelHeader.tsx, ChannelNoVideos.tsx, ChannelVideoTable.tsx, TrendArea.tsx, MetricGrid.tsx
+│   │   │   ├── ChannelHeader.tsx, ChannelNoVideos.tsx, ChannelVideoTable.tsx, TrendArea.tsx
 │   │   │   ├── useChannelAnalytics.ts      <- Loads api.getAnalytics(id); returns data, loading and the reload
 │   │   │   └── channelChartData.ts         <- Pure chart rows and labels (channelChartData.test.ts)
 │   │   ├── instagram/
@@ -31,7 +31,7 @@ frontend/src/
 │   │   │   └── instagramAnalyticsData.ts   <- Pure chart rows and labels (instagramAnalyticsData.test.ts)
 │   │   ├── overview/
 │   │   │   ├── Overview.tsx                <- Page: cross-platform aggregate dashboard with six metric tabs
-│   │   │   ├── OverviewHeader.tsx, QuickActions.tsx, GettingStarted.tsx, MetricTabsList.tsx
+│   │   │   ├── OverviewHeader.tsx, QuickActions.tsx, GettingStarted.tsx
 │   │   │   ├── AudienceTab.tsx, AudienceChart.tsx, ViewsTab.tsx, ContentTab.tsx, AccountsTab.tsx, CommentsTab.tsx, LikesTab.tsx
 │   │   │   ├── InstagramViewsTable.tsx, YouTubeViewsTable.tsx, AccountCell.tsx, AccountRankRow.tsx, CategoryRow.tsx, OpenAnalytics.tsx
 │   │   │   ├── useOverviewData.ts          <- Loads api.getOverview() and re-polls while accounts are syncing
