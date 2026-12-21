@@ -25,12 +25,12 @@ export interface AccountCardProps {
 export default function AccountCard({ acct, platform, refreshing, onRefresh, onDelete, extra }: AccountCardProps) {
   const metrics = accountMetrics(platform, acct);
   return (
-    <article className="flex flex-col gap-4 rounded-card border border-line bg-surface-raised p-4">
+    <article className="flex flex-col gap-4 rounded-card border border-line bg-surface p-4">
       <div className="flex items-center gap-3">
         <AccountAvatar account={acct} size="lg" showPlatform decorative />
         <div className="min-w-0 flex-1">
           <Link to={accountPath(acct)} className="block truncate text-sm font-semibold text-ink hover:underline">{accountName(acct)}</Link>
-          <p className="truncate text-caption text-ink-faint">{accountCardHandle(acct)}</p>
+          <p className="truncate text-small text-ink-faint">{accountCardHandle(acct)}</p>
         </div>
         <Tooltip>
           <TooltipTrigger render={<Button variant="ghost" size="icon-sm" render={<Link to={accountPath(acct)} aria-label={`Open analytics for ${accountName(acct)}`} />} />}>
@@ -40,16 +40,16 @@ export default function AccountCard({ acct, platform, refreshing, onRefresh, onD
         </Tooltip>
       </div>
 
-      <dl className="grid grid-cols-3 divide-x divide-divider rounded-control bg-surface-sunken/60 py-2.5">
+      <dl className="grid grid-cols-3 divide-x divide-line border-y border-line py-2.5">
         {metrics.map(([label, value]) => (
           <div key={label} className="flex flex-col items-center gap-0.5 px-2 text-center">
-            <dt className="text-caption text-ink-faint">{label}</dt>
-            <dd className="font-heading text-base font-semibold text-ink tabular-nums"><Num value={value} /></dd>
+            <dt className="text-small text-ink-faint">{label}</dt>
+            <dd className="text-figure font-semibold text-ink tabular-nums"><Num value={value} /></dd>
           </div>
         ))}
       </dl>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-ink-faint">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-ink-faint">
         {acct.lastUpdated && <span>Updated <RelativeTime date={acct.lastUpdated} /></span>}
       </div>
 

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  TESTER_HINT, instagramErrorMessage, readInstagramCompletion, readOAuthReturn, accountMetrics, accountCardHandle, visibleSections, channelFieldProblem } from '../../../src/features/accounts/accountManagerData.ts';
+  TESTER_HINT, instagramErrorMessage, readInstagramCompletion, readOAuthReturn, accountMetrics, accountCardHandle, visibleSections, channelFieldProblem, accountsTitle } from '../../../src/features/accounts/accountManagerData.ts';
 
 const params = (query: string) => new URLSearchParams(query);
 
@@ -63,4 +63,18 @@ test('a finished Instagram sign-in is read from the fragment, and only with both
   assert.equal(readInstagramCompletion('#ig_code=abc'), null);
   assert.equal(readInstagramCompletion(''), null);
   assert.equal(readInstagramCompletion('#section'), null);
+});
+
+test('the accounts title says when nothing is connected yet', () => {
+  assert.equal(accountsTitle(0, 0), 'No accounts connected yet');
+});
+
+test('the accounts title counts connected accounts', () => {
+  assert.equal(accountsTitle(1, 0), '1 account connected');
+  assert.equal(accountsTitle(4, 0), '4 accounts connected');
+});
+
+test('the accounts title leads with channels that must sign in again', () => {
+  assert.equal(accountsTitle(4, 1), '1 channel needs a new Google sign-in to publish');
+  assert.equal(accountsTitle(4, 2), '2 channels need a new Google sign-in to publish');
 });

@@ -10,9 +10,9 @@ export interface AccountsEmptyStateProps {
 
 export default function AccountsEmptyState({ onChoose }: AccountsEmptyStateProps) {
   return (
-    <div className="flex flex-col gap-4">
+    <section aria-label="Choose what to connect" className="flex flex-col">
       <SectionHeader title="Choose what to connect" />
-      <div role="list" className="grid grid-cols-1 gap-x-3 gap-y-5 md:grid-cols-3">
+      <div role="list" className="mt-3.5 grid grid-cols-1 gap-3 md:grid-cols-3">
         {PLATFORM_CHOICES.map(choice => (
           <div role="listitem" key={choice.value}>
             <ChoiceCard
@@ -25,6 +25,6 @@ export default function AccountsEmptyState({ onChoose }: AccountsEmptyStateProps
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
