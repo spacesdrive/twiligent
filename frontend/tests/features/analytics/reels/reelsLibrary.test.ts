@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  mergeAccountMedia, typeTotalsOf, viewTotalsOf, filterAndSortMedia, typeViewsSubtitle, reelsDescription, mediaSortOf,
+  mergeAccountMedia, typeTotalsOf, viewTotalsOf, filterAndSortMedia, typeViewsSubtitle, reelsDescription, mediaSortOf, reelsTitle, typeViewShare,
 } from '../../../../src/features/analytics/reels/reelsLibrary.ts';
 import type { AccountMediaResult, LibraryMedia, MediaAccount, MediaQuery } from '../../../../src/features/analytics/reels/reelsLibrary.ts';
 
@@ -61,4 +61,22 @@ test('labels', () => {
 test('a media sort from the address that is not an option falls back to most viewed', () => {
   assert.equal(mediaSortOf('timestamp'), 'timestamp');
   assert.equal(mediaSortOf('caption'), 'viewCount');
+});
+
+test('a type view share is its part of all reported views, or null when it reports none', () => {
+  assert.equal(typeViewShare({ views: 750, viewsReported: 3 }, 1000), 75);
+  assert.equal(typeViewShare({ views: 0, viewsReported: 0 }, 1000), null);
+  assert.equal(typeViewShare({ views: 0, viewsReported: 2 }, 0), null);
+});
+
+test('the Instagram content title names the type that earns most views', () => {
+  const totals = {
+    reel: { count: 4, views: 800, viewsReported: 4 },
+    post: { count: 10, views: 0, viewsReported: 0 },
+    video: { count: 1, views: 200, viewsReported: 1 },
+  };
+  assert.equal(reelsTitle(totals, 15), 'Reels bring 80% of your views');
+  const none = { reel: { count: 0, views: 0, viewsReported: 0 }, post: { count: 2, views: 0, viewsReported: 0 }, video: { count: 0, views: 0, viewsReported: 0 } };
+  assert.equal(reelsTitle(none, 2), '2 items, no views reported yet');
+  assert.equal(reelsTitle(none, 0), 'No Instagram content yet');
 });
