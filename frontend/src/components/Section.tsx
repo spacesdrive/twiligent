@@ -1,6 +1,7 @@
 import React, { useId } from 'react';
 import { cn } from '@/lib/utils';
 import SectionHeader from './SectionHeader';
+import { SurfaceTitleContext } from './surfaceTitle';
 
 export interface SectionProps {
   title: React.ReactNode;
@@ -19,7 +20,9 @@ export default function Section({ title, description, actions, tabs, children, c
     <section aria-labelledby={headingId} className={cn('flex min-w-0 flex-col', className)}>
       <SectionHeader headingId={headingId} title={title} description={description} actions={actions} />
       {tabs && <div className="mt-3">{tabs}</div>}
-      <div className={tabs ? 'mt-4' : 'mt-3.5'}>{children}</div>
+      <SurfaceTitleContext.Provider value={headingId}>
+        <div className={tabs ? 'mt-4' : 'mt-3.5'}>{children}</div>
+      </SurfaceTitleContext.Provider>
     </section>
   );
 }

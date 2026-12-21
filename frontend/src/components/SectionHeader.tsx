@@ -15,7 +15,9 @@ export default function SectionHeader({ title, description, actions, className, 
     <div className={cn('flex flex-wrap items-end justify-between gap-x-4 gap-y-2', className)}>
       <div className="min-w-0 flex-1">
         <h2 id={headingId} className="font-heading text-section font-semibold text-ink">{title}</h2>
-        {description && <p className="mt-0.5 truncate text-sm text-ink-muted">{description}</p>}
+        {description && (
+          <div className={cn('mt-0.5 min-w-0 text-sm text-ink-muted', typeof description === 'string' && 'truncate')}>{description}</div>
+        )}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

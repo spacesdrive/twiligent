@@ -17,6 +17,8 @@ export interface SegmentedChoiceProps<T extends string> {
   variant?: 'segmented' | 'tiles';
   disabled?: boolean;
   className?: string;
+  // names the group when it stands outside a FieldRow, such as a range switch in a section header
+  label?: string;
   'aria-describedby'?: string;
 }
 
@@ -31,10 +33,13 @@ export default function SegmentedChoice<T extends string>({
   variant = 'segmented',
   disabled = false,
   className,
+  label,
   ...aria
 }: SegmentedChoiceProps<T>) {
   return (
     <div
+      role={label ? 'radiogroup' : undefined}
+      aria-label={label}
       className={cn(
         variant === 'segmented'
           ? 'flex h-(--control-h) w-full gap-0.5 rounded-control bg-surface-sunken p-0.5 sm:w-fit'

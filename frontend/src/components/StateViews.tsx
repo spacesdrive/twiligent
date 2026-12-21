@@ -12,27 +12,42 @@ export interface EmptyStateProps {
   action?: React.ReactNode;
   className?: string;
   compact?: boolean;
+  // something must be connected first: a blurred sample of the result sits behind the message
+  sample?: boolean;
 }
 
-export function EmptyState({ icon, title, description, action, className, compact = false }: EmptyStateProps) {
+function SampleBehind() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex flex-col gap-3 p-4 opacity-60 blur-[3px]">
+      <div className="grid grid-cols-4 gap-3">
+        {[0, 1, 2, 3].map(i => <div key={i} className="h-14 rounded-control bg-surface-sunken" />)}
+      </div>
+      {[0, 1, 2, 3, 4].map(i => <div key={i} className="h-8 rounded-control bg-surface-sunken" style={{ width: `${92 - i * 9}%` }} />)}
+    </div>
+  );
+}
+
+export function EmptyState({ icon, title, description, action, className, compact = false, sample = false }: EmptyStateProps) {
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center gap-3 text-center',
+        'relative flex flex-col items-center justify-center gap-3 overflow-hidden text-center',
         compact ? 'min-h-32 px-4 py-6' : 'min-h-44 px-6 py-10',
+        sample && 'min-h-64',
         className,
       )}
     >
+      {sample && <SampleBehind />}
       {icon && (
-        <span className="flex size-10 items-center justify-center rounded-control border border-dashed border-line-control text-ink-faint [&_svg]:size-[17px] [&_svg]:stroke-[1.75]">
+        <span className="relative flex size-10 items-center justify-center rounded-control border border-dashed border-line-control bg-surface text-ink-faint [&_svg]:size-[17px] [&_svg]:stroke-[1.75]">
           {icon}
         </span>
       )}
-      <div className="flex max-w-64 flex-col gap-0.5">
+      <div className="relative flex max-w-64 flex-col gap-0.5">
         <p className="text-label font-semibold text-ink">{title}</p>
         {description && <p className="text-small text-ink-muted">{description}</p>}
       </div>
-      {action && <div className="mt-1">{action}</div>}
+      {action && <div className="relative mt-1">{action}</div>}
     </div>
   );
 }
