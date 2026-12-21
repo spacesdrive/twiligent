@@ -48,7 +48,7 @@ const RESULTS_ID = 'video-results';
 // a year by month and a quarter by week show the publishing rhythm without crowding the bars
 const UPLOAD_MONTHS = 12;
 const UPLOAD_WEEKS = 13;
-// both kinds are YouTube, so they share its red family and leave the other hues to the other platforms
+// both kinds are YouTube, so they share its blue family and leave the other hues to the other platforms
 const UPLOAD_SERIES = [
   { label: 'Videos', color: SERIES.primary },
   { label: 'Shorts', color: SERIES.deep },
