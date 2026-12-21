@@ -1,4 +1,4 @@
-import { platformOf, platformSummary } from '../../../lib/accounts.ts';
+import { accountName, platformOf, platformSummary } from '../../../lib/accounts.ts';
 import { fmtNum } from '../../../utils/formatters.ts';
 import { IG_CONTENT_TYPES, IG_CONTENT_TYPE_META } from '../../../utils/instagramContent.ts';
 import type { NumberLike } from '../../../utils/formatters.ts';
@@ -115,4 +115,21 @@ export function accountContentLabel(account: OverviewAccountFields): string {
   const platform = platformOf(account);
   if (platform === 'instagram') return `${fmtNum(account.mediaCount)} items`;
   return `${fmtNum(account.viewCount)} views, ${fmtNum(account.videoCount)} videos`;
+}
+
+// subscribers for a channel, followers for an Instagram account
+export function audienceOf(account: OverviewAccountFields): number {
+  return (platformOf(account) === 'instagram' ? account.followersCount : account.subscriberCount) || 0;
+}
+
+// the page title states the finding: how much of the audience the biggest account holds
+export function overviewTitle(accounts: OverviewAccountFields[]): string {
+  if (accounts.length === 0) return 'Overview';
+  const total = accounts.reduce((sum, account) => sum + audienceOf(account), 0);
+  if (total === 0) return `${countLabel(accounts.length, 'account')}, no audience figures yet`;
+  const top = accounts.reduce((best, account) => (audienceOf(account) > audienceOf(best) ? account : best));
+  const name = accountName(top) || 'Your biggest account';
+  if (accounts.length === 1) return `${name} reaches ${fmtNum(total)} people`;
+  const share = Math.round((audienceOf(top) / total) * 100);
+  return `${name} holds ${share}% of your ${fmtNum(total)} audience`;
 }

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import SurfaceBox from '@/components/SurfaceBox';
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import Num from '@/components/Num';
 import { METRIC_ICONS } from '@/lib/metricIcons';
 import { EmptyState } from '@/components/StateViews';
@@ -13,7 +13,7 @@ import CategoryRow from './CategoryRow';
 import type { OverviewStats } from './useOverviewStats';
 import type { CategoryStat } from './overviewTrackedStats.ts';
 
-const { videos: Videos, instagram: Instagram, tracked: Tracked, category: Category } = METRIC_ICONS;
+const { category: Category } = METRIC_ICONS;
 
 function instagramContentSubtitle(stats: OverviewStats): string {
   const { igTypes } = stats.cacheTotals;
@@ -35,11 +35,13 @@ export default function ContentTab({ stats }: ContentTabProps) {
   const { groups, totals, trackedStats, categoryStats } = stats;
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <MetricBox icon={<Videos />}    label="YouTube videos"    value={<Num value={totals.videos} />}       period="All time"     subtitle={countLabel(groups.youtube.length, 'channel')} />
-        <MetricBox icon={<Instagram />} label="Instagram content" value={<Num value={totals.posts} />}        period="All time"     subtitle={instagramContentSubtitle(stats)} />
-        <MetricBox icon={<Tracked />}   label="Tracked content"   value={<Num value={trackedStats.total} />}  period="Now"          subtitle={countLabel(categoryStats.length, 'category')} />
-      </div>
+      <FigureStrip
+        figures={[
+          { label: 'YouTube videos', value: <Num value={totals.videos} />, context: countLabel(groups.youtube.length, 'channel'), info: 'Public videos on your channels, all time.' },
+          { label: 'Instagram content', value: <Num value={totals.posts} />, context: instagramContentSubtitle(stats), info: 'Posts on your Instagram accounts, all time.' },
+          { label: 'Tracked content', value: <Num value={trackedStats.total} />, context: countLabel(categoryStats.length, 'category'), info: 'Videos you track now.' },
+        ]}
+      />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <SurfaceBox title="Top by content" contentClassName="px-2 py-2">

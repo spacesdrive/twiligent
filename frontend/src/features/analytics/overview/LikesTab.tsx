@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import SurfaceBox from '@/components/SurfaceBox';
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import Num from '@/components/Num';
 import MetricAreaChart from '@/components/MetricAreaChart';
 import { EmptyState } from '@/components/StateViews';
@@ -11,7 +11,7 @@ import { fmtNumFull, fmtPercent } from '../../../utils/formatters';
 import { CATEGORY_SERIES } from './overviewCharts.ts';
 import type { OverviewStats } from './useOverviewStats';
 
-const { likes: Likes, videos: Videos, instagram: Instagram } = METRIC_ICONS;
+const { likes: Likes } = METRIC_ICONS;
 
 function instagramLikesSubtitle(stats: OverviewStats): string {
   if (stats.groups.instagram.length > 0) return `${fmtPercent(stats.summary.likeShare.instagram)} of all likes`;
@@ -27,11 +27,13 @@ export default function LikesTab({ stats }: LikesTabProps) {
   const { totalLikes } = summary;
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <MetricBox icon={<Likes />}     label="Total likes"     value={<Num value={totalLikes} />}          period="Loaded content" subtitle={totalLikes > 0 ? 'YouTube and Instagram likes' : 'Open an analytics page to load'} highlight />
-        <MetricBox icon={<Videos />}    label="YouTube likes"   value={<Num value={summary.ytLikes} />}     period="Loaded videos"  subtitle={`${fmtPercent(summary.likeShare.youtube)} of all likes`} />
-        <MetricBox icon={<Instagram />} label="Instagram likes" value={<Num value={cacheTotals.igLikes} />} period="Loaded posts"   subtitle={instagramLikesSubtitle(stats)} />
-      </div>
+      <FigureStrip
+        figures={[
+          { label: 'Total likes', value: <Num value={totalLikes} />, context: totalLikes > 0 ? 'YouTube and Instagram likes' : 'open an analytics page to load', info: 'Likes on the loaded content.' },
+          { label: 'YouTube likes', value: <Num value={summary.ytLikes} />, context: `${fmtPercent(summary.likeShare.youtube)} of all likes`, info: 'Likes on the loaded videos.' },
+          { label: 'Instagram likes', value: <Num value={cacheTotals.igLikes} />, context: instagramLikesSubtitle(stats), info: 'Likes on the loaded posts.' },
+        ]}
+      />
 
       {totalLikes === 0 ? (
         <SurfaceBox>

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   countLabel, overviewDescription, syncDetail, metricTabsOf, igTypeSummary, categoryMeta, topContentLabel,
-  accountAudienceLabel, accountContentLabel,
+  accountAudienceLabel, accountContentLabel, audienceOf, overviewTitle,
 } from '../../../../src/features/analytics/overview/overviewLabels.ts';
 
 const channel = { id: 'y1', viewCount: 5000, videoCount: 10, subscriberCount: 100 };
@@ -63,4 +63,17 @@ test('row labels follow the account platform', () => {
   assert.equal(accountAudienceLabel(igAccount), '300 followers');
   assert.equal(accountContentLabel(channel), '5K views, 10 videos');
   assert.equal(accountContentLabel(igAccount), '20 items');
+});
+
+test('audience counts subscribers for channels and followers for Instagram accounts', () => {
+  assert.equal(audienceOf(channel), 100);
+  assert.equal(audienceOf(igAccount), 300);
+  assert.equal(audienceOf({}), 0);
+});
+
+test('the overview title says how much of the audience the biggest account holds', () => {
+  assert.equal(overviewTitle([]), 'Overview');
+  assert.equal(overviewTitle([{ ...channel, subscriberCount: 0 }]), '1 account, no audience figures yet');
+  assert.equal(overviewTitle([{ ...channel, title: 'Kitchen notes' }]), 'Kitchen notes reaches 100 people');
+  assert.equal(overviewTitle([{ ...channel, title: 'Kitchen notes' }, { ...igAccount, username: 'trail' }]), 'trail holds 75% of your 400 audience');
 });

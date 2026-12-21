@@ -1,17 +1,14 @@
 import SurfaceBox from '@/components/SurfaceBox';
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import Num from '@/components/Num';
 import MetricAreaChart from '@/components/MetricAreaChart';
 import { pointsOf, rankingSummary } from '@/lib/chart';
-import { METRIC_ICONS } from '@/lib/metricIcons';
 import { fmtNumFull } from '../../../utils/formatters';
 import { CATEGORY_SERIES } from './overviewCharts.ts';
 import { countLabel, igTypeSummary } from './overviewLabels.ts';
 import InstagramViewsTable from './InstagramViewsTable';
 import YouTubeViewsTable from './YouTubeViewsTable';
 import type { OverviewStats } from './useOverviewStats';
-
-const { views: Views, videos: Videos, instagram: Instagram, tracked: Tracked } = METRIC_ICONS;
 
 export interface ViewsTabProps {
   stats: OverviewStats;
@@ -27,12 +24,14 @@ export default function ViewsTab({ stats, isSyncing }: ViewsTabProps) {
   const { groups, totals, cacheTotals, trackedStats, summary } = stats;
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricBox icon={<Views />}     label="Total views"     value={<Num value={summary.totalViews} />}       period="All sources" subtitle="YouTube, Instagram and tracked content" highlight />
-        <MetricBox icon={<Videos />}    label="Channel views"   value={<Num value={totals.views} />}             period="All time"    subtitle={countLabel(groups.youtube.length, 'YouTube channel')} />
-        <MetricBox icon={<Instagram />} label="Instagram views" value={<Num value={cacheTotals.igViews} />}      period="Loaded posts" subtitle={instagramViewsSubtitle(stats)} />
-        <MetricBox icon={<Tracked />}   label="Tracked views"   value={<Num value={summary.trackedViewTotal} />} period="Tracked items" subtitle={countLabel(trackedStats.total, 'tracked video')} />
-      </div>
+      <FigureStrip
+        figures={[
+          { label: 'Total views', value: <Num value={summary.totalViews} />, context: 'all sources', info: 'Views across YouTube, Instagram and tracked content.' },
+          { label: 'Channel views', value: <Num value={totals.views} />, context: countLabel(groups.youtube.length, 'YouTube channel'), info: 'All-time views of your YouTube channels.' },
+          { label: 'Instagram views', value: <Num value={cacheTotals.igViews} />, context: instagramViewsSubtitle(stats), info: 'Views of the loaded Instagram posts.' },
+          { label: 'Tracked views', value: <Num value={summary.trackedViewTotal} />, context: countLabel(trackedStats.total, 'tracked video'), info: 'Views of the videos you track.' },
+        ]}
+      />
 
       {groups.instagram.length > 0 && <InstagramViewsTable rows={stats.igAccountRows} isSyncing={isSyncing} />}
 
