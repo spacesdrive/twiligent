@@ -7,6 +7,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.13.1] - 2026-12-22
+
+The last pages that broke the layout rules now follow them, and a few phone-width problems are fixed. What an instance owner must do: nothing; deploy as usual.
+
+### Changed
+
+- Settings has six sections: Appearance and Password share one, each in its own box. The Claude section uses two boxes instead of four: approved apps sit under Connect Claude, and your tokens under the token form (#211)
+- The Instagram publishing form is one 672 px column, like the YouTube upload form (#211)
+
+### Fixed
+
+- The audience chart on Overview names every account, and keeps a channel and an Instagram account with the same name apart (#211)
+- At phone width, figure notes and the stats on content cards wrap instead of being cut off, and account cards no longer show an empty row (#211)
+
 ## [3.13.0] - 2026-12-22
 
 Every other page of the app, and the website, now follows the layout the Videos page took in 3.12.0. What an instance owner must do: nothing; deploy as usual.
