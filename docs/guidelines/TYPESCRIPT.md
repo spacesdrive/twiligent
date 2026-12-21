@@ -100,7 +100,7 @@ export default function ChannelHeader({ account, onRefresh }: ChannelHeaderProps
 }
 ```
 
-- Every component that receives props has a `<Component>Props` interface; children are `React.ReactNode`, icons are `LucideIcon`.
+- Every component that receives props has a `<Component>Props` interface; children are `React.ReactNode`, icons are `AppIcon` from `@/components/icons`.
 - Hooks that return several values export their result type: `export type BulkQueue = ReturnType<typeof useBulkQueue>`.
 - shadcn components in `components/ui` follow the official base-nova TypeScript sources; `components.json` sets `tsx: true`, so `npx shadcn add` writes TypeScript.
 - `api.ts` methods return the shared response types. Pages use those types instead of restating them.

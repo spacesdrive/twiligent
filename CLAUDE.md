@@ -169,7 +169,7 @@ docs/
 
 site/content/docs/ Public user and self-hosting docs (MDX) served at twiligent.ujjwal.fyi/docs
 DECISIONS.md       Architectural decision log
-THIRD_PARTY_NOTICES.md  Credit for work by others that the project includes (the Solar icons)
+THIRD_PARTY_NOTICES.md  Credit for work by others that the project includes (Hugeicons, Geist, chart and block components)
 CHANGELOG.md       Version history and feature changes
 ROADMAP.md         Planned features and priorities
 ```
@@ -181,7 +181,7 @@ ROADMAP.md         Planned features and priorities
 Read `docs/WRITING_STANDARDS.md` for the full specification. The non-negotiable rules:
 
 - Never use emojis, em dashes (--), or emoticons anywhere in the project
-- Never use emoji as icons in UI - use Lucide React SVG icons in the app, and the Solar icons generated into `site/src/components/icons.tsx` on the public site
+- Never use emoji as icons in UI - use the Hugeicons SVG icons from `@/components/icons` (`frontend/src/components/icons.tsx` in the app, `site/src/components/icons.tsx` on the public site)
 - Write clear, professional English with no marketing buzzwords or filler text
 - UI copy names things from the user's perspective, not the system's internals
 - Error messages explain what went wrong and what to do - no "Something went wrong"
@@ -236,7 +236,7 @@ Use Context7 before implementing anything that involves an external library or A
 
 - React, Vite, Tailwind, React Router - even for well-known APIs
 - Cloudflare Workers, Hono, Supabase, Upstash Redis
-- Lucide React, shadcn/ui components
+- Hugeicons React, shadcn/ui components
 - Browser APIs, modern JavaScript features
 - Any third-party package
 
@@ -418,7 +418,7 @@ When anything changes, update every relevant docs file from the table below. The
 | Site structure, build plugins, routes or theming changed | `docs/architecture/site/SITE.md`, `docs/brand-notes.md` (if a brand rule changes) |
 | New npm package (site) | `docs/architecture/site/SITE.md`, `DECISIONS.md` |
 | Docs page added, moved or renamed | The `.mdx` file in `site/content/docs/` (starting with `export const meta = { title, description }`), its entry in `site/src/docs/nav.ts`, any `docsUrl()` links in the app, and a 301 line in `site/public/_redirects` for a moved or renamed page |
-| Site icon added | The `ICONS` list in `site/build/genIcons.ts`, then `npm run icons --workspace site` to regenerate `site/src/components/icons.tsx` (never edit that file by hand) |
+| Icon added (app or site) | One line in `frontend/src/components/icons.tsx` or `site/src/components/icons.tsx` wrapping the Hugeicons source, named by the icon's job |
 | Third-party work with an attribution licence added (icons, fonts, images) | `THIRD_PARTY_NOTICES.md` (author, source, licence link, changes made) |
 | Architecture decision made | `DECISIONS.md` (append only, never delete) |
 | Any change a user or instance owner sees (feature, fix, copy, UI) | `CHANGELOG.md` under a new version heading chosen by the size of the change (Git and Commit Standards), the root `package.json` `version`, then a tag and a GitHub Release page after the merge |

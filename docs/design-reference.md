@@ -41,7 +41,7 @@ Every token in `frontend/src/index.css` traces to a row in this file.
 | Inactive label colour | foreground at 64% | `--ink-muted` |
 | Active label colour | foreground at 98% | `--ink` |
 | Active row fill | foreground at 4.3% | `--surface-selected` (ink at 6%, tuned for the warmer ground) |
-| Icon | 18px | `[&_svg]:size-[18px]`, Lucide at 1.75 stroke (brand) |
+| Icon | 15 to 16px | Hugeicons at a 1.7 stroke from `@/components/icons` (ADR-057) |
 | Group heading | 14px / 20px, weight 500, muted | `SidebarGroupLabel text-sm font-medium text-ink-muted` |
 | Hover transition | 150ms `cubic-bezier(0.4, 0, 0.2, 1)` | `--duration-base`, `--ease-standard` |
 
@@ -155,7 +155,7 @@ Manrope 400, 500, 600 and Sora 600 are preloaded in `index.html` and declared wi
 - Sentence case for headings, buttons and menus. No exclamation marks in product UI.
 - Since ADR-056 `brand` is solid ink and `brand-text` is the one blue for links; only the logo keeps the red.
 - Errors use their own `danger` colour, and every error still carries an icon and a word.
-- Lucide icons at 1.75px stroke, taking the colour of adjacent text.
+- Hugeicons at a 1.7 stroke, taking the colour of adjacent text (ADR-057).
 - `fold-gradient` only for brand bands, never behind paragraphs. Used once, on the sign-in panel.
 - Keyboard focus: 2px solid ring, 2px offset, in `focus-ring`.
 

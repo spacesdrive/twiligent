@@ -103,5 +103,6 @@ The interface follows the UI/UX Design Intelligence system: the Laws of UX, WCAG
 - Small deletes use `deleteWithUndo`; removing an account and deleting everything go through `ConfirmDialog` with `hold`.
 - Every async action disables its trigger, shows a spinner or progress, and ends in a toast that names what happened.
 - Sentence case in all UI copy. No exclamation marks. Errors say what happened and what to do.
-- Lucide icons at 1.75 stroke. 18px in navigation, 16px in controls. (The public site in `site/` uses Solar icons instead; see `docs/architecture/site/SITE.md`.)
+- Hugeicons from `@/components/icons` at a 1.7 stroke: 15px in page-list rows, 16px in controls (ADR-057). The public site uses the same set through its own `icons.tsx`.
+- Geist for every interface text at 500 and 600, no 700 and no uppercase; JetBrains Mono for code (ADR-057).
 - New logic that can be pure goes in `src/lib/`, with its test at the mirrored path in `frontend/tests/` (`src/lib/library.ts` -> `frontend/tests/lib/library.test.ts`; run `npm test`).

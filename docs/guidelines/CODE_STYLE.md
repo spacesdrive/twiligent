@@ -126,10 +126,10 @@ export default function LoginEmailForm({ copy, email, onEmailChange, loading, on
 - Presentational components get values and callbacks as props; the page or section owns state and calls `useAuth()`, `useAppContext()` or `api`.
 - Forms: `FieldRow` for label and hint, shadcn `Input` and `Button`, `Spinner` in the button while busy, the action named for what it does (`Save password`, `Send code`).
 - Sections of a settings-style page use `SettingsSection` and `SurfaceBox`; pages use `PageHeader`; toasts go through `showToast` inside the app shell (the login page uses `toast` from `sonner` directly).
-- Icons are Lucide with `data-icon="inline-start"` or `inline-end` in buttons.
+- Icons come from `@/components/icons` (Hugeicons named by job) with `data-icon="inline-start"` or `inline-end` in buttons.
 - When markup repeats in two places, extract it (`PasswordInput.tsx` for the password field with its show button) rather than copying it.
 - Copy that changes by mode lives in a typed table (`loginCopy.ts`, `LOGIN_COPY: Record<LoginMode, LoginCopy>`).
-- The public site (`site/`) follows the same React rules without shadcn: it has its own tokens in `site/src/index.css` and uses the Solar icons from `@/components/icons`, never Lucide. See `docs/architecture/site/SITE.md`.
+- The public site (`site/`) follows the same React rules without shadcn: it has its own tokens in `site/src/index.css` and uses the same Hugeicons through its own `@/components/icons`. See `docs/architecture/site/SITE.md`.
 
 ## Tests
 

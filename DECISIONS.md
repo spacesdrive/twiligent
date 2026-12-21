@@ -1221,3 +1221,23 @@ New row ids come from `crypto.randomUUID()` (`newRowId()` in `backend/lib/ids.ts
 - The red logo is now the only warm colour on most screens, so it stands out more than before.
 - `danger` no longer shares the brand colour, so errors read as errors without competing with the logo.
 - Every text pair was rechecked for WCAG 2.2 AA in both themes.
+
+---
+
+## ADR-057: The app and the site take the reference look: Hugeicons, Geist, the page list, charts and elements; only the logo stays
+
+**Date:** 2026-12-22
+**Status:** Accepted
+
+**Decision:** Except for the logo, the app and the public site copy the owner's Spotlit reference interface (#208). Every icon comes from the Hugeicons free set (`@hugeicons/react`, `@hugeicons/core-free-icons`, MIT) through one module per workspace, `src/components/icons.tsx`, which names each icon by its job and draws it at a 1.7 stroke. Every interface text is Geist at 500 and 600 from one self-hosted variable file, with no 700 and no uppercase; JetBrains Mono stays for code. The page list folds groups by a leading arrow and lifts a row's icon on hover; the main figure strip sits on one lifted box with 18 px figures; charts draw dashed horizontal grids, 13 px grey ticks, a raised tooltip and legend chips; secondary buttons and compact selects are raised on a shadow ring instead of a border. This replaces Lucide (app), Solar (site) and the Sora and Manrope pairing kept by ADR-055.
+
+**Context:** After the palette (ADR-056) the owner asked for everything else from the reference except the logo: icons, sidebar, graphs and elements. The owner approved the two Hugeicons packages.
+
+**Alternatives considered:**
+- Keeping Lucide and restyling its stroke. Close in shape, but the reference's look is the Hugeicons drawing, and one set for the app and the site removes the Solar generator.
+- Loading Geist from Google Fonts. Self-hosting keeps the app working offline behind a self-hoster's network and adds no third-party request.
+
+**Trade-offs:**
+- Two new runtime packages in the app and the site; both have no dependencies of their own, and only the icons used are bundled.
+- The brand kit's Sora and Manrope files stay in `frontend/public/fonts` for the kit's `tokens.json` but are no longer loaded.
+- Icon names changed from Lucide's to job names (`Plus` is `Add`, `Trash2` is `Delete`); a test checks every imported icon exists.

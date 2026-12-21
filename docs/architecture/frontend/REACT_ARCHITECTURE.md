@@ -14,7 +14,7 @@
 | Chart legend toggles | react-aria-components | 1 |
 | Theming | next-themes | - |
 | Toasts | Sonner | - |
-| Icons | Lucide React | - |
+| Icons | Hugeicons (`@hugeicons/react`, `@hugeicons/core-free-icons`) through `src/components/icons.tsx` | - |
 | Command palette | cmdk | - |
 | Fonts | Sora, Manrope, JetBrains Mono (self-hosted from `public/fonts`) | - |
 

@@ -21,7 +21,7 @@ Read `frontend/src/features/analytics/channel/ChannelAnalytics.tsx` as a referen
 // frontend/src/features/myFeature/MyPage.tsx
 import { useState, useEffect, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
-import { UserX } from 'lucide-react';
+import { UserRemove } from '@/components/icons';
 import PageHeader from '@/components/PageHeader';
 import SurfaceBox from '@/components/SurfaceBox';
 import { EmptyState, PageSkeleton } from '@/components/StateViews';
@@ -92,7 +92,7 @@ If the page belongs in the sidebar, add it to `NAV_GROUPS` in `frontend/src/layo
 { path: '/my-page', label: 'My page', icon: IconName },
 ```
 
-`icon` is a `LucideIcon` (the component, not an element); the item is checked against the `NavItem` interface in the same file.
+`icon` is an `AppIcon` from `@/components/icons` (the component, not an element); the item is checked against the `NavItem` interface in the same file.
 
 Detail pages that are not in the sidebar get a top bar title in `DETAIL_ROUTES` in the same file.
 

@@ -67,7 +67,7 @@ Each depends on a fact outside the repository or on running code. None is a conf
 
 ## Not a finding
 
-- `dangerouslySetInnerHTML` in `site/src/components/icons.tsx`: the markup is a constant generated at build time from the Solar icon set by `site/build/genIcons.ts`; no user input reaches it.
+- `dangerouslySetInnerHTML` in `site/src/components/icons.tsx`: the markup was a constant generated at build time from the Solar icon set; no user input reached it. Since ADR-057 the file renders Hugeicons components and no longer uses `dangerouslySetInnerHTML`.
 - Follow-ups sent after a person answers a followers-only reply are not counted by the hourly reply limits: they use Instagram's Send API inside the person's own 24 hour messaging window, at most one per comment, as `docs/architecture/data-flows/AUTOMATION.md` describes.
 
 ---

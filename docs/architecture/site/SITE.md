@@ -17,10 +17,10 @@ The site is static. It makes no API calls, needs no secrets and shares no code w
 | Docs pages | MDX (`@mdx-js/rollup`, `@mdx-js/react`) with `remark-gfm` | 3 |
 | Code highlighting | Shiki (`@shikijs/rehype`), at build time | 4 |
 | Docs search | MiniSearch | 7 |
-| Icons | Solar (`@iconify-json/solar`), generated into one file | - |
-| Fonts | Sora, Manrope, JetBrains Mono (self-hosted from `public/fonts`) | - |
+| Icons | Hugeicons (`@hugeicons/react`, `@hugeicons/core-free-icons`), the same set as the app | - |
+| Fonts | Geist (one variable file) and JetBrains Mono, self-hosted from `public/fonts` | - |
 
-The site does not use shadcn/ui, next-themes or Lucide; those belong to the app.
+The site does not use shadcn/ui or next-themes; those belong to the app.
 
 ## Folder Map
 
@@ -31,7 +31,6 @@ site/
   vite.config.ts         MDX (before the React plugin), React, Tailwind, docsPlugin, notFoundPage; @ alias to src/
   build/
     docsPlugin.ts        Vite plugin: search index as virtual:docs-search, sitemap.xml and llms.txt in closeBundle
-    genIcons.ts          Writes src/components/icons.tsx from @iconify-json/solar (npm run icons --workspace site)
     notFoundPage.ts      Vite plugin: copies dist/index.html to dist/404.html, so unknown paths get a real 404 status
   content/docs/          One .mdx file per docs page; folders match the URL (self-host/redis.mdx is /docs/self-host/redis)
   public/
@@ -52,7 +51,7 @@ site/
       Navbar.tsx, Footer.tsx, navLinks.ts, Pill.tsx, ThemeToggle.tsx, MotionToggle.tsx, ScrollManager.tsx
       brand.tsx          Logo, Mark, RibbonCrop, FoldBand (the brand graphics)
       marks.tsx          Hand-written SVG logos for YouTube, Instagram and GitHub
-      icons.tsx          Generated Solar icons; never edited by hand
+      icons.tsx          The Hugeicons the site uses, one line each
       sections/          Home page sections: Story, Platforms, Faq, and the shared blocks (SectionHeader, FeatureSection, BentoCard, CtaBand)
       mockups/           Product previews drawn in React (see Mockups and Motion): OverviewWindow, AnalyticsCard,
                          ScheduleCard, AreaChart, Cursor, Typed, CountUp, kit, sample, platforms; bento/ holds the
@@ -133,13 +132,7 @@ The site keeps its own copy of the tokens rather than importing the app's `index
 
 ## Icons
 
-The site uses the Solar icon set (480 Design, CC BY 4.0, credited in `THIRD_PARTY_NOTICES.md`), chosen by the owner on 2026-10-15 to match Activepieces: the bold style for things and places, the linear style for small controls. The app keeps Lucide.
-
-`src/components/icons.tsx` is generated and is not edited by hand. To add an icon:
-
-1. Add a line to the `ICONS` list in `site/build/genIcons.ts`: the component name and the Solar icon name (for example `Calendar: 'calendar-bold'`).
-2. Run `npm run icons --workspace site`.
-3. Import it from `@/components/icons`.
+The site uses the Hugeicons free set (MIT, credited in `THIRD_PARTY_NOTICES.md`), the same set and 1.7 stroke as the app (ADR-057). To add an icon, add a line to `src/components/icons.tsx` that wraps the Hugeicons source (for example `export const Calendar = icon(Calendar03Icon);`) and import it from `@/components/icons`.
 
 Each icon draws in `currentColor` at `1em`, so it takes its colour and size from the text beside it.
 
