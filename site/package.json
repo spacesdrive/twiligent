@@ -8,11 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test \"tests/**/*.test.ts\"",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json",
-    "icons": "node build/genIcons.ts"
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.node.json"
   },
   "devDependencies": {
-    "@iconify-json/solar": "^1.2.13",
     "@mdx-js/rollup": "^3.1.1",
     "@shikijs/rehype": "^4.5.0",
     "@tailwindcss/vite": "^4.3.3",
@@ -25,6 +23,8 @@
     "vite": "^7.3.7"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.5.1",
+    "@hugeicons/react": "^1.1.11",
     "@mdx-js/react": "^3.1.1",
     "minisearch": "^7.2.0",
     "motion": "^14.2.0",
