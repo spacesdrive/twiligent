@@ -28,7 +28,7 @@ export default function YouTubeUploads() {
       <div role="status" className="flex flex-col gap-6">
         <PageHeader title="YouTube uploads" description={DESCRIPTION} />
         <span className="sr-only">Loading YouTube uploads</span>
-        <Skeleton className="h-96 w-full max-w-[42rem] rounded-card" />
+        <Skeleton className="h-96 w-full max-w-(--content-form) rounded-card" />
         <Skeleton className="h-40 rounded-card" />
       </div>
     );

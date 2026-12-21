@@ -129,7 +129,7 @@ export default function YouTubeComposer({ connections, cloudConfig, cloudLoading
 
   return (
     // a form reads best at about 672 px, so the section stops there while the uploads list below takes the full width
-    <Section className="max-w-[42rem]" title="New upload" description="The video goes to Cloudinary first, then to YouTube over the next runs, every 15 minutes.">
+    <Section className="max-w-(--content-form)" title="New upload" description="The video goes to Cloudinary first, then to YouTube over the next runs, every 15 minutes.">
     <SurfaceBox>
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
         <FieldRow label="Channel" htmlFor="yt-channel" error={errorFor('connection')}>
