@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { shortsOf, filterAndSortShorts, shortsDescription, shortsSortOf } from '../../../../src/features/analytics/shorts/shortsLibrary.ts';
+import { shortsOf, filterAndSortShorts, shortsDescription, shortsSortOf, shortsTitle } from '../../../../src/features/analytics/shorts/shortsLibrary.ts';
 import type { ShortsQuery } from '../../../../src/features/analytics/shorts/shortsLibrary.ts';
 import type { LibraryVideo } from '../../../../src/features/analytics/videos/videoLibrary.ts';
 
@@ -42,4 +42,11 @@ test('the description counts shorts and channels', () => {
 test('a sort from the address that is not an option falls back to most viewed', () => {
   assert.equal(shortsSortOf('likeCount'), 'likeCount');
   assert.equal(shortsSortOf('title'), 'viewCount');
+});
+
+test('the Shorts title states the top ten share, or the count and views when there are too few to rank', () => {
+  assert.equal(shortsTitle(0, 0, null), 'No Shorts match these filters');
+  assert.equal(shortsTitle(1, 900, null), '1 Short with 900 views');
+  assert.equal(shortsTitle(4, 1200, null), '4 Shorts with 1.2K views');
+  assert.equal(shortsTitle(30, 50000, 82), 'Your top 10 Shorts bring 82% of all Shorts views');
 });
