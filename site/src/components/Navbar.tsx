@@ -13,7 +13,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { MotionToggle } from './MotionToggle';
 
 const TRIGGER =
-  'flex items-center gap-1 rounded-full px-3.5 py-2 text-[15px] font-medium text-ink transition-colors duration-150 hover:bg-surface-sunken';
+  'flex h-9 items-center gap-1 rounded-control px-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-surface-sunken';
 
 interface SpotBox {
   left: number;
@@ -34,11 +34,11 @@ function MenuItem({ item, onDone, onHover }: MenuItemProps) {
   const Icon = item.icon;
   const body = (
     <>
-      <span className="grid size-10 shrink-0 place-items-center rounded-md bg-surface-sunken text-ink">
-        <Icon className="size-[22px]" />
+      <span className="grid size-9 shrink-0 place-items-center rounded-control bg-surface-sunken text-ink">
+        <Icon className="size-[18px]" />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5 text-left">
-        <span className="text-[15px] font-semibold text-ink">{item.title}</span>
+        <span className="text-sm font-medium text-ink">{item.title}</span>
         <span className="text-[13px] text-ink-muted">{item.description}</span>
       </span>
     </>
@@ -209,7 +209,7 @@ export function Navbar() {
           onPointerLeave={hoverLeave}
           onPointerEnter={hoverStay}
           className={cn(
-            'overflow-hidden rounded-lg ring-1 backdrop-blur-md transition-[background-color,box-shadow] duration-300 ease-out',
+            'overflow-hidden rounded-card ring-1 backdrop-blur-md transition-[background-color,box-shadow] duration-200 ease-(--ease-panel)',
             raised ? 'bg-surface-raised/95 shadow-md ring-line' : 'bg-surface-raised/70 ring-line/70',
           )}
         >
@@ -279,9 +279,9 @@ export function Navbar() {
                   if (open === 'mobile') setOpen(null);
                   else openMenu('mobile', event.currentTarget, event.detail === 0);
                 }}
-                className="flex size-10 items-center justify-center rounded-full text-ink hover:bg-surface-sunken lg:hidden"
+                className="flex size-11 items-center justify-center rounded-control text-ink transition-colors duration-150 hover:bg-surface-sunken lg:hidden"
               >
-                {open === 'mobile' ? <CloseCircle className="size-6" /> : <HamburgerMenu className="size-6" />}
+                {open === 'mobile' ? <CloseCircle className="size-5" /> : <HamburgerMenu className="size-5" />}
               </button>
             </div>
           </nav>
@@ -309,7 +309,7 @@ export function Navbar() {
                           <Link
                             key={link.href}
                             to={link.href}
-                            className="px-3 py-1.5 text-[15px] font-semibold text-ink"
+                            className="px-3 py-1.5 text-sm font-medium text-ink"
                           >
                             {link.label}
                           </Link>

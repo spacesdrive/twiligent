@@ -61,7 +61,7 @@ function PlatformCard({ read, index }: { read: Read; index: number }) {
   return (
     <motion.li
       ref={ref}
-      className="flex flex-col gap-4 rounded-lg border border-line bg-surface-raised p-6 shadow-window"
+      className="flex flex-col gap-4 rounded-card border border-line bg-surface-raised p-5"
       initial={{ opacity: 0, y: 16 }}
       animate={seen ? { opacity: 1, y: 0 } : undefined}
       transition={{ duration: 0.6, ease: EASE, delay: index * 0.1 }}
@@ -71,25 +71,25 @@ function PlatformCard({ read, index }: { read: Read; index: number }) {
           <PlatformMark platform={read.platform} className="size-6" />
         </span>
         <div>
-          <h3 className="text-lg font-semibold text-ink">{platformLabel(read.platform)}</h3>
+          <h3 className="text-base font-semibold text-ink">{platformLabel(read.platform)}</h3>
           <p className="text-sm text-ink-muted">{read.role}</p>
         </div>
       </div>
       <ul className="flex flex-col gap-2.5">
         {read.items.map(item => (
-          <li key={item} className="flex items-center gap-2.5 text-[15px] text-ink">
+          <li key={item} className="flex items-center gap-2.5 text-sm text-ink">
             <CheckCircle className="size-4 shrink-0 text-success" />
             {item}
           </li>
         ))}
       </ul>
-      <div className="mt-auto rounded-md border border-line bg-surface-sunken/40 p-3.5">
+      <div className="mt-auto border-t border-line pt-4">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] text-ink-muted">Example: {read.metric.toLowerCase()}, last 12 weeks</p>
+            <p className="text-[13px] leading-[18px] text-ink-muted">Example: {read.metric.toLowerCase()}, last 12 weeks</p>
             <p className="mt-0.5 font-display text-lg font-semibold text-ink tabular-nums">{formatNumber(latest)}</p>
           </div>
-          <span className="font-mono text-[11px] text-success">+{formatNumber(latest - read.weeks[0])}</span>
+          <span className="text-[13px] leading-[18px] font-medium text-success tabular-nums">+{formatNumber(latest - read.weeks[0])} in 12 weeks</span>
         </div>
         <AreaChart
           series={[{ values: read.weeks, tone: read.tone }]}
@@ -109,14 +109,14 @@ export function Platforms() {
     <section
       id="platforms"
       aria-labelledby="platforms-heading"
-      className="container-page flex scroll-mt-24 flex-col gap-8 py-24 md:gap-12 md:py-32"
+      className="container-page flex scroll-mt-24 flex-col gap-8 py-12 md:gap-10"
     >
       <SectionHeader
         id="platforms-heading"
         title="Two platforms. One dashboard."
         lead="YouTube for analytics. Instagram for analytics, publishing and comment replies."
       />
-      <FoldBand placement="bottom-left" className="rounded-[32px] p-4 sm:p-8 lg:p-12">
+      <FoldBand placement="bottom-left" className="rounded-panel p-4 sm:p-8 lg:p-12">
         <ul className="mx-auto grid w-full max-w-[56rem] gap-4 md:grid-cols-2">
           {READS.map((read, i) => (
             <PlatformCard key={read.platform} read={read} index={i} />

@@ -15,12 +15,12 @@ export interface SectionHeaderProps {
 export function SectionHeader({ id, title, lead, children }: SectionHeaderProps) {
   return (
     <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-12">
-      <h2 id={id} className="display max-w-[16ch] text-[36px] leading-[40px] text-ink md:text-[44px] md:leading-[50px]">
+      <h2 id={id} className="display max-w-[16ch] text-[32px] leading-[38px] text-ink md:text-[44px] md:leading-[50px]">
         {title}
       </h2>
       {(lead || children) && (
         <div className="flex max-w-md flex-col gap-4">
-          {lead && <p className="text-lg leading-7 text-ink-muted">{lead}</p>}
+          {lead && <p className="text-base leading-6 text-ink-muted">{lead}</p>}
           {children}
         </div>
       )}
@@ -46,7 +46,7 @@ export function FeatureNotes({ notes }: { notes: FeatureNote[] }) {
             i < notes.length - 1 && 'md:pr-6',
           )}
         >
-          <h3 className="text-lg font-semibold text-ink">{note.title}</h3>
+          <h3 className="text-base font-semibold text-ink">{note.title}</h3>
           <p className="text-base leading-6 text-ink-muted">{note.text}</p>
         </div>
       ))}
@@ -78,13 +78,13 @@ export function FeatureSection({
     <section
       id={id}
       aria-labelledby={`${id}-heading`}
-      className="container-page flex scroll-mt-24 flex-col gap-8 py-24 md:gap-12 md:py-32"
+      className="container-page flex scroll-mt-24 flex-col gap-8 py-12 md:gap-10"
     >
       <SectionHeader id={`${id}-heading`} title={title} lead={lead} />
       <FoldBand
         tone={tone}
         placement={placement}
-        className="flex min-h-[28rem] items-center justify-center rounded-[32px] px-4 py-10 sm:px-8 md:min-h-[34rem]"
+        className="flex min-h-[28rem] items-center justify-center rounded-panel px-4 py-10 sm:px-8 md:min-h-[34rem]"
       >
         {children}
       </FoldBand>
@@ -103,11 +103,11 @@ export interface CtaBandProps {
 // the bordered call-to-action band between sections; buttons stay beside the text on wide screens and stack on phones
 export function CtaBand({ title, text, primary, secondary }: CtaBandProps) {
   return (
-    <section className="container-page py-12 md:py-16">
-      <div className="flex flex-col gap-6 rounded-xl border border-line bg-surface-raised p-8 md:p-10 lg:flex-row lg:items-center lg:justify-between">
+    <section className="container-page py-12">
+      <div className="flex flex-col gap-6 rounded-card border border-line bg-surface-raised p-6 md:p-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
-          <h2 className="display text-[26px] leading-8 text-ink md:text-[30px] md:leading-9">{title}</h2>
-          <p className="mt-3 text-base leading-7 text-ink-muted md:text-[17px]">{text}</p>
+          <h2 className="display text-[24px] leading-8 text-ink md:text-[28px] md:leading-9">{title}</h2>
+          <p className="mt-2 text-base leading-6 text-ink-muted">{text}</p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0 lg:flex-nowrap">
           <Pill href={primary.href} className="w-full sm:w-auto">
@@ -141,10 +141,10 @@ export function BentoCard({
   children,
 }: BentoCardProps) {
   return (
-    <article className={cn('flex flex-col overflow-hidden rounded-xl border border-line bg-surface-raised', className)}>
-      <div className="px-6 pt-6 pb-5">
-        <h3 className="text-xl font-semibold text-ink">{title}</h3>
-        <p className="mt-1.5 text-[15px] leading-6 text-ink-muted">{text}</p>
+    <article className={cn('flex flex-col overflow-hidden rounded-card border border-line bg-surface-raised', className)}>
+      <div className="px-5 pt-5 pb-4">
+        <h3 className="text-base font-semibold text-ink">{title}</h3>
+        <p className="mt-0.5 text-sm leading-5 text-ink-muted">{text}</p>
       </div>
       <FoldBand
         tone={tone}

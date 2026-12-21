@@ -325,7 +325,7 @@ function NodeCard({ node }: { node: RingNodeSpec }) {
   return (
     <div className="flex items-center gap-2.5 rounded-md border border-line bg-surface-raised px-4 py-3 whitespace-nowrap shadow-md">
       {Icon && <Icon className="size-5 shrink-0 text-accent-text" />}
-      <span className="text-[17px] leading-none text-ink">{node.label}</span>
+      <span className="text-base leading-none text-ink">{node.label}</span>
     </div>
   );
 }
@@ -387,13 +387,13 @@ function Ring({ progress }: { progress: MotionValue<number> }) {
 /* the words */
 
 const STATEMENT =
-  'display mx-auto max-w-[20ch] text-center text-[40px] leading-[44px] text-ink md:text-[64px] md:leading-[68px] xl:text-[76px] xl:leading-[80px]';
+  'display mx-auto max-w-[20ch] text-center text-[32px] leading-[38px] text-ink md:text-[44px] md:leading-[50px]';
 
 function Resolution() {
   return (
     <div className="mx-auto text-center">
       <Logo className="mx-auto h-11 md:h-14" />
-      <p className="display mx-auto mt-7 max-w-[14ch] text-[40px] leading-[44px] text-ink md:text-[60px] md:leading-[64px]">
+      <p className="display mx-auto mt-6 max-w-[14ch] text-[32px] leading-[38px] text-ink md:text-[44px] md:leading-[50px]">
         Twiligent puts them in <span className="text-accent-text">one view.</span>
       </p>
     </div>
@@ -405,7 +405,7 @@ function NodeChip({ node }: { node: RingNodeSpec }) {
   return (
     <div className="flex items-center gap-2.5 rounded-md border border-line bg-surface-raised px-3 py-2.5">
       {Icon && <Icon className="size-4 shrink-0 text-accent-text" />}
-      <span className="text-[15px] leading-tight text-ink">{node.label}</span>
+      <span className="text-sm leading-tight text-ink">{node.label}</span>
     </div>
   );
 }
@@ -427,7 +427,7 @@ function ChipGrid({ className }: { className?: string }) {
 // the same three moments as plain sections, for readers who ask for less motion
 function StillStory() {
   return (
-    <div className="container-page space-y-24 py-24 md:py-32">
+    <div className="container-page space-y-24 py-12">
       <h2 id="story-heading" className={STATEMENT}>
         You post in three places.
       </h2>

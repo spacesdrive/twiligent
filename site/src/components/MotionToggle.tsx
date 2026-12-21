@@ -13,11 +13,11 @@ export function MotionToggle({ className }: { className?: string }) {
       aria-label={label}
       title={label}
       className={cn(
-        'flex size-10 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink',
+        'flex size-10 items-center justify-center rounded-control text-ink-muted transition-colors duration-150 hover:bg-surface-sunken hover:text-ink',
         className,
       )}
     >
-      {paused ? <Play className="size-5" /> : <Pause className="size-5" />}
+      {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
     </button>
   );
 }
