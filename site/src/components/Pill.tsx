@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { cn } from '@/lib/cn';
 
-// dusk and white sit on the fold gradient, where the theme colours would not hold contrast
+// dusk and white sit on the dark fold band: white is its main action, dusk the quiet second one
 export type PillVariant = 'accent' | 'soft' | 'ink' | 'dusk' | 'white';
 export type PillSize = 'sm' | 'md' | 'lg';
 
@@ -10,7 +10,7 @@ const VARIANTS: Record<PillVariant, string> = {
   accent: 'bg-accent text-on-accent hover:bg-accent-hover',
   soft: 'bg-surface-raised text-ink ring-1 ring-line hover:ring-line-strong',
   ink: 'bg-ink text-ink-inverse hover:bg-ink/85',
-  dusk: 'bg-dusk text-white hover:bg-oxblood',
+  dusk: 'bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/15',
   white: 'bg-white text-dusk hover:bg-paper',
 };
 

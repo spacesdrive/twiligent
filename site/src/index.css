@@ -55,11 +55,11 @@
 /* the ribbon's palette under its brand names; see docs/brand-notes.md */
 @theme {
   --color-twiligent-red: #c11f2f;
-  --color-ember: #9a1423;
-  --color-oxblood: #5e0b14;
-  --color-dusk: #140e10;
-  --color-paper: #f7f3ef;
-  --color-afterglow: #e8a33d;
+  --color-ember: #333333;
+  --color-oxblood: #0f0f0f;
+  --color-dusk: #171717;
+  --color-paper: #fdfdfd;
+  --color-afterglow: #c9760f;
 
   /* the platforms' own colours, only for their marks */
   --color-youtube: #ff0000;
@@ -81,61 +81,64 @@
 
 :root,
 :root[data-theme='light'] {
+  color-scheme: light;
   --surface: var(--color-paper);
   --surface-raised: #ffffff;
-  --surface-sunken: #efe8e3;
-  --line: #e2d8d3;
-  --line-strong: #8c7e83;
+  --surface-sunken: #f6f6f6;
+  --line: #ebebeb;
+  --line-strong: #8a8a8a;
   --dusk-panel: var(--color-dusk);
   --ink: var(--color-dusk);
-  --ink-muted: #5f5357;
+  --ink-muted: #666666;
   --ink-inverse: #ffffff;
-  --accent: var(--color-twiligent-red);
+  /* the main button is solid ink and links are the one blue; colour means status, never decoration */
+  --accent: var(--color-dusk);
   --accent-hover: var(--color-ember);
   --on-accent: #ffffff;
-  --accent-text: #b01c2b;
-  --accent-soft: #fbe7e8;
-  --afterglow-text: #7f4c00;
-  --afterglow-soft: #fcefd9;
-  --success: #1e7349;
-  --success-soft: #e2f3e9;
-  --info: #2c5a99;
-  --info-soft: #e5edf8;
-  --focus-ring: #c11f2f;
-  --shadow-sm: 0 1px 2px #140e100f, 0 1px 3px #140e1014;
-  --shadow-md: 0 4px 12px #140e1014, 0 1px 3px #140e100f;
-  --shadow-lg: 0 16px 40px #140e101f;
-  --shadow-window: 0 1px 2px #140e100f, 0 24px 48px -24px #140e1040;
-  color-scheme: light;
+  --accent-text: #1f5bbf;
+  --accent-soft: #f1f1f1;
+  --afterglow-text: #b3440a;
+  --afterglow-soft: #fbf3e6;
+  --success: #08773e;
+  --success-soft: #e6f3ec;
+  --info: #1f5bbf;
+  --info-soft: #eaf1fc;
+  --danger: #c8372d;
+  --focus-ring: #2a6fdb;
+  --shadow-sm: 0 1px 3px rgb(23 23 23 / 0.08), 0 0 0 1px rgb(23 23 23 / 0.06);
+  --shadow-md: 0 12px 32px rgb(23 23 23 / 0.12), 0 2px 6px rgb(23 23 23 / 0.06), 0 0 0 1px rgb(23 23 23 / 0.06);
+  --shadow-lg: 0 12px 32px rgb(23 23 23 / 0.12), 0 2px 6px rgb(23 23 23 / 0.06), 0 0 0 1px rgb(23 23 23 / 0.06);
+  --shadow-window: 0 1px 3px rgb(23 23 23 / 0.08), 0 24px 48px -24px rgb(23 23 23 / 0.25);
 }
 
 :root[data-theme='dark'] {
-  --surface: var(--color-dusk);
-  --surface-raised: #1f1719;
-  --surface-sunken: #0c0809;
-  --line: #3a2f33;
-  --line-strong: #86777c;
-  --dusk-panel: #2a1d21;
-  --ink: #f5efeb;
-  --ink-muted: #b8abaf;
-  --ink-inverse: var(--color-dusk);
-  --accent: var(--color-twiligent-red);
-  --accent-hover: #d93444;
-  --on-accent: #ffffff;
-  --accent-text: #ff7a82;
-  --accent-soft: #3a1419;
-  --afterglow-text: #f2b65e;
-  --afterglow-soft: #3a2a12;
-  --success: #5fcb95;
-  --success-soft: #12301f;
-  --info: #8db3ec;
-  --info-soft: #16243a;
-  --focus-ring: #ff7a82;
-  --shadow-sm: 0 1px 2px #00000066;
-  --shadow-md: 0 4px 16px #00000080;
-  --shadow-lg: 0 16px 48px #000000a6;
-  --shadow-window: 0 1px 0 #ffffff0a inset, 0 30px 60px -30px #000000cc;
   color-scheme: dark;
+  --surface: #161616;
+  --surface-raised: #1c1c1c;
+  --surface-sunken: #0f0f0f;
+  --line: #2f2f2f;
+  --line-strong: #7a7a7a;
+  --dusk-panel: #1d1d1d;
+  --ink: #f5f5f5;
+  --ink-muted: #a5a5a5;
+  --ink-inverse: var(--color-dusk);
+  --accent: #f5f5f5;
+  --accent-hover: #d9d9d9;
+  --on-accent: #171717;
+  --accent-text: #7fabf5;
+  --accent-soft: #262626;
+  --afterglow-text: #ffa066;
+  --afterglow-soft: #33291a;
+  --success: #4cc38a;
+  --success-soft: #12291d;
+  --info: #7fabf5;
+  --info-soft: #17243a;
+  --danger: #f08379;
+  --focus-ring: #7fabf5;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(245 245 245 / 0.1);
+  --shadow-md: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(245 245 245 / 0.12);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(245 245 245 / 0.12);
+  --shadow-window: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -30px rgb(0 0 0 / 0.8);
 }
 
 /* semantic names the components use, mapped onto the theme variables */
@@ -160,7 +163,7 @@
   --color-success-soft: var(--success-soft);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
-  --color-danger: var(--accent-text);
+  --color-danger: var(--danger);
   --color-ring: var(--focus-ring);
   --color-background: var(--surface);
   --color-foreground: var(--ink);
@@ -170,7 +173,7 @@
   --color-border: var(--line);
   --color-primary: var(--accent);
   --color-primary-foreground: var(--on-accent);
-  --color-destructive: var(--accent-text);
+  --color-destructive: var(--danger);
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
   --shadow-lg: var(--shadow-lg);
@@ -233,9 +236,9 @@
   text-transform: uppercase;
 }
 
-/* the only gradient: the ribbon turning into shadow; covers and hero bands only */
+/* the only gradient: ink deepening into shadow; covers and hero bands only */
 @utility bg-fold {
-  background-image: linear-gradient(120deg, #c11f2f 0%, #c11f2f 35%, #9a1423 70%, #5e0b14 100%);
+  background-image: linear-gradient(120deg, #171717 0%, #262626 55%, #3d3d3d 100%);
 }
 
 /* the page column, 1280px wide with the Activepieces gutters */

@@ -70,7 +70,7 @@ function OverviewView({ play, focus }: { play: boolean; focus: number | null }) 
 }
 
 const SPLIT = [
-  { label: 'Shorts', share: 61, average: '24.1K', bar: 'bg-accent' },
+  { label: 'Shorts', share: 61, average: '24.1K', bar: 'bg-info' },
   { label: 'Regular videos', share: 39, average: '15.8K', bar: 'bg-afterglow' },
 ];
 
@@ -132,7 +132,7 @@ function CompareView() {
           {UPLOADS.map((kind, i) => (
             <motion.span
               key={i}
-              className={cn('h-5 flex-1 rounded-sm', kind === 'short' ? 'bg-accent/80' : 'bg-afterglow/80')}
+              className={cn('h-5 flex-1 rounded-sm', kind === 'short' ? 'bg-info/80' : 'bg-afterglow/80')}
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, ease: EASE, delay: 0.45 + i * 0.035 }}

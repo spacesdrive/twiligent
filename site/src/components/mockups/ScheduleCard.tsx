@@ -165,7 +165,7 @@ export function ScheduleCard() {
                   </div>
                   <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-surface-sunken">
                     <motion.span
-                      className="block h-full rounded-full bg-accent"
+                      className="block h-full rounded-full bg-info"
                       initial={{ width: reduce ? '100%' : '0%' }}
                       animate={{ width: '100%' }}
                       transition={{ duration: 1.1, ease: ENTER, delay: 0.1 }}

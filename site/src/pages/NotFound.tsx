@@ -26,7 +26,7 @@ export default function NotFound() {
           <Pill href="/" variant="white" size="lg">
             Go to the home page
           </Pill>
-          <Pill href="/docs" variant="dusk" size="lg" className="ring-1 ring-white/30">
+          <Pill href="/docs" variant="dusk" size="lg">
             Open the docs
           </Pill>
         </div>

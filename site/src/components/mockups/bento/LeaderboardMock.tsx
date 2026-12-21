@@ -58,7 +58,7 @@ export function LeaderboardMock() {
             <span className="mt-2.5 ml-6 block h-1 overflow-hidden rounded-full bg-surface-sunken">
               <motion.span
                 key={loop}
-                className={cn('block h-full rounded-full', i === 0 ? 'bg-accent' : 'bg-line-strong')}
+                className={cn('block h-full rounded-full', i === 0 ? 'bg-info' : 'bg-line-strong')}
                 initial={{ width: '0%' }}
                 animate={{ width: play ? `${(account.audience / top) * 100}%` : '0%' }}
                 transition={{ duration: 1.1, ease: EASE, delay: 0.1 + i * 0.12 }}

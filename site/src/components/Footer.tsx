@@ -70,10 +70,10 @@ export function Footer() {
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-7 text-white/85">Start on our instance, or run your own.</p>
           <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-            <Pill href={SIGN_UP_URL} variant="dusk" size="lg" className="w-full sm:w-auto">
+            <Pill href={SIGN_UP_URL} variant="white" size="lg" className="w-full sm:w-auto">
               Create an account
             </Pill>
-            <Pill href="/docs/self-host" variant="white" size="lg" className="w-full sm:w-auto">
+            <Pill href="/docs/self-host" variant="dusk" size="lg" className="w-full sm:w-auto">
               Read the self-hosting guide
             </Pill>
           </div>
