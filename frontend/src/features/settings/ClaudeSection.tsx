@@ -41,6 +41,19 @@ function CreatedTokenNotice({ created, serverUrl, onDone }: { created: CreatedTo
   );
 }
 
+// a second part of one box under a hairline, so related lists share a box instead of nesting one
+function BoxPart({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
+  return (
+    <div className="border-t border-divider">
+      <div className="px-4 pt-3 pb-1">
+        <h4 className="text-label font-semibold text-ink">{title}</h4>
+        {description && <p className="mt-0.5 text-small text-ink-faint">{description}</p>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
 export default function ClaudeSection() {
   const { showToast } = useAppContext();
   const state = useClaudeAccess(showToast);
@@ -68,8 +81,8 @@ export default function ClaudeSection() {
 
       {access && (
         <>
-          <SurfaceBox title="Connect Claude" headingLevel="h3">
-            <div className="flex flex-col gap-4">
+          <SurfaceBox title="Connect Claude" headingLevel="h3" content={false}>
+            <div className="flex flex-col gap-4 p-4">
               <FieldRow label="Server address" htmlFor="mcp-server-url">
                 <CopyField id="mcp-server-url" label="server address" value={access.serverUrl} />
               </FieldRow>
@@ -86,21 +99,19 @@ export default function ClaudeSection() {
                 </a>
               </p>
             </div>
+            <BoxPart title="Approved apps" description="Claude apps you approved through connector sign-in.">
+              <ClaudeClientList clients={access.clients} oauthEnabled={access.oauthEnabled} revokingId={state.revokingId} onRemove={state.revokeClient} />
+            </BoxPart>
           </SurfaceBox>
 
-          <SurfaceBox title="Access tokens" headingLevel="h3" subheader="For Claude Code and other clients that send a token. Each one signs in as you.">
-            <div className="flex flex-col gap-6">
+          <SurfaceBox title="Access tokens" headingLevel="h3" subheader="For Claude Code and other clients that send a token. Each one signs in as you." content={false}>
+            <div className="flex flex-col gap-6 p-4">
               {state.created && <CreatedTokenNotice created={state.created} serverUrl={access.serverUrl} onDone={state.dismissCreated} />}
               <ClaudeTokenForm creating={state.creating} onCreate={state.createToken} />
             </div>
-          </SurfaceBox>
-
-          <SurfaceBox title="Your tokens" headingLevel="h3" content={false}>
-            <ClaudeTokenList tokens={access.tokens} revokingId={state.revokingId} onRevoke={state.revokeToken} />
-          </SurfaceBox>
-
-          <SurfaceBox title="Approved apps" headingLevel="h3" subheader="Claude apps you approved through connector sign-in." content={false}>
-            <ClaudeClientList clients={access.clients} oauthEnabled={access.oauthEnabled} revokingId={state.revokingId} onRemove={state.revokeClient} />
+            <BoxPart title="Your tokens">
+              <ClaudeTokenList tokens={access.tokens} revokingId={state.revokingId} onRevoke={state.revokeToken} />
+            </BoxPart>
           </SurfaceBox>
         </>
       )}
