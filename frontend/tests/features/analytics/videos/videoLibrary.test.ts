@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { watchUrl, filterAndSortVideos, videoStatsOf, nextSort, ariaSortOf, videosDescription, mergeChannelVideos, sortFromKey, sortKeyOf } from '../../../../src/features/analytics/videos/videoLibrary.ts';
+import { watchUrl, filterAndSortVideos, videoStatsOf, nextSort, ariaSortOf, videosDescription, mergeChannelVideos, sortFromKey, sortKeyOf, videoInsightsOf, videosTitle, shareLabel } from '../../../../src/features/analytics/videos/videoLibrary.ts';
 import type { ChannelVideosResult, LibraryVideo, VideoChannelAccount, VideoQuery } from '../../../../src/features/analytics/videos/videoLibrary.ts';
 
 const videos = [
@@ -85,4 +85,33 @@ test('a sort round-trips through the address and an unknown one falls back to mo
   assert.deepEqual(sortFromKey(sortKeyOf({ field: 'publishedAt', order: 'asc' })), { field: 'publishedAt', order: 'asc' });
   assert.deepEqual(sortFromKey('password:asc'), { field: 'viewCount', order: 'desc' });
   assert.deepEqual(sortFromKey('viewCount:sideways'), { field: 'viewCount', order: 'desc' });
+});
+
+test('insights compare each figure: median views, like rate and comments per thousand views', () => {
+  assert.deepEqual(videoInsightsOf(videos), { medianViews: 50000, topShare: null, likeRate: 0, commentsPerThousandViews: 0 });
+  const even = [{ viewCount: 100, likeCount: 5, commentCount: 1 }, { viewCount: 300, likeCount: 15, commentCount: 3 }];
+  assert.deepEqual(videoInsightsOf(even), { medianViews: 200, topShare: null, likeRate: 5, commentsPerThousandViews: 10 });
+});
+
+test('insights show nothing rather than zero when there are no videos or no views', () => {
+  assert.deepEqual(videoInsightsOf([]), { medianViews: null, topShare: null, likeRate: null, commentsPerThousandViews: null });
+  assert.equal(videoInsightsOf([{ viewCount: 0, likeCount: 0, commentCount: 0 }]).likeRate, null);
+});
+
+test('the top ten share is measured only when there are more than ten videos', () => {
+  const library = Array.from({ length: 20 }, (_, i) => ({ viewCount: i < 10 ? 90 : 10, likeCount: 0, commentCount: 0 }));
+  assert.equal(videoInsightsOf(library).topShare, 90);
+});
+
+test('the title states the finding, with the plain total for a small library', () => {
+  assert.equal(videosTitle(40, 120000, 72), 'Your top 10 videos bring 72% of all views');
+  assert.equal(videosTitle(3, 2050500, null), '3 videos with 2.1M views');
+  assert.equal(videosTitle(1, 500, null), '1 video with 500 views');
+  assert.equal(videosTitle(0, 0, null), 'No videos match these filters');
+});
+
+test('a share that rounds to zero is shown as under a tenth of a percent when something was counted', () => {
+  assert.equal(shareLabel(0, 910), '<0.1%');
+  assert.equal(shareLabel(0, 0), '0%');
+  assert.equal(shareLabel(4.2, 10), '4.2%');
 });
