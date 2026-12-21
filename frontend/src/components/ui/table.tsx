@@ -107,7 +107,7 @@ function TableHead({
       data-slot="table-head"
       scope={scope}
       className={cn(
-        "h-10 px-3 text-left align-middle text-caption font-medium whitespace-nowrap text-ink-muted [&:has([role=checkbox])]:pr-0",
+        "h-(--table-head-h) px-3 text-left align-middle text-small font-medium whitespace-nowrap text-ink-faint first:pl-4 last:pr-4 [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props} />
@@ -122,7 +122,7 @@ function TableCell({
     <td
       data-slot="table-cell"
       className={cn(
-        "px-3 py-2.5 align-middle whitespace-nowrap tabular-nums [&:has([role=checkbox])]:pr-0",
+        "h-(--table-row-h) px-3 py-2 align-middle whitespace-nowrap tabular-nums first:pl-4 last:pr-4 [&:has([role=checkbox])]:pr-0",
         className
       )}
       {...props} />
