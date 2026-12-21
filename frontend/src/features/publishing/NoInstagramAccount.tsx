@@ -13,9 +13,10 @@ export default function NoInstagramAccount() {
       <PageHeader title="Instagram publishing" description="Post and schedule photos, Reels and Stories to Instagram." />
       <SurfaceBox>
         <EmptyState
+          sample
           icon={<InstagramIcon />}
           title="Connect an Instagram account to publish"
-          description="Publishing works with Instagram Business and Creator accounts. YouTube publishing is not available yet."
+          description="Publishing works with Instagram Business and Creator accounts. Videos for YouTube go out from YouTube uploads."
           action={<Button render={<Link to="/accounts?add=1" />}><Add data-icon="inline-start" />Add account</Button>}
         />
       </SurfaceBox>

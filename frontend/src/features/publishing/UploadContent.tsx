@@ -18,6 +18,7 @@ import ScheduledPostDialogs from './ScheduledPostDialogs';
 import ScheduledPostsSection from './ScheduledPostsSection';
 import SinglePostTab from './SinglePostTab';
 import { progressHeading } from './queueHelpers.ts';
+import { publishingTitle } from './scheduleHelpers.ts';
 import { useBulkPublish } from './useBulkPublish';
 import { useBulkQueue } from './useBulkQueue';
 import { useBulkSettings } from './useBulkSettings';
@@ -79,7 +80,7 @@ export default function UploadContent() {
 
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="Instagram publishing" description="Post and schedule photos, Reels and Stories to Instagram." />
+      <PageHeader title={publishingTitle(schedule.scheduledPosts)} description="Post and schedule photos, Reels and Stories to Instagram." />
       <LiveStatus message={stageAnnouncement(publish.publishStatus, publish.uploading)} />
 
       {cloudinary.error && (

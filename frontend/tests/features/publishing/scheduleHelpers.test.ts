@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   OVERDUE_MS, PUBLISH_LEASE_MS, isRetrying, scheduledStatusChips, filterScheduledPosts, overduePostsOf, isPastDue, overdueLead, deleteAllMessage,
-  formatScheduleDate, toLocalDateInput, toLocalTimeInput, todayInput, defaultBulkStartDate, goesLiveLabel,
+  formatScheduleDate, toLocalDateInput, toLocalTimeInput, todayInput, defaultBulkStartDate, goesLiveLabel, publishingTitle,
 } from '../../../src/features/publishing/scheduleHelpers.ts';
 import type { ScheduleTiming } from '../../../src/features/publishing/scheduleHelpers.ts';
 
@@ -78,4 +78,19 @@ test('the goes live label follows the schedule fields', () => {
   assert.equal(goesLiveLabel({ scheduleMode: false, scheduleDate: '2030-05-01', scheduleTime: '08:00' }), 'Right away');
   assert.equal(goesLiveLabel({ scheduleMode: true, scheduleDate: '2030-05-01', scheduleTime: '' }), 'Pick a time');
   assert.equal(goesLiveLabel({ scheduleMode: true, scheduleDate: '2030-05-01', scheduleTime: '08:00' }), new Date('2030-05-01T08:00').toLocaleString());
+});
+
+test('the publishing title names late posts first, then the posts waiting to go out', () => {
+  const now = Date.parse('2030-05-01T12:00:00Z');
+  assert.equal(publishingTitle([], now), 'Instagram publishing');
+  assert.equal(publishingTitle([{ status: 'published', scheduledAt: '2030-04-01T08:00:00Z' }], now), 'Instagram publishing');
+  assert.equal(publishingTitle([{ status: 'pending', scheduledAt: '2030-05-02T08:00:00Z' }], now), '1 post is scheduled to go out');
+  assert.equal(publishingTitle([
+    { status: 'pending', scheduledAt: '2030-05-02T08:00:00Z' },
+    { status: 'pending', scheduledAt: '2030-05-03T08:00:00Z' },
+  ], now), '2 posts are scheduled to go out');
+  assert.equal(publishingTitle([
+    { status: 'pending', scheduledAt: '2030-05-01T08:00:00Z' },
+    { status: 'pending', scheduledAt: '2030-05-03T08:00:00Z' },
+  ], now), '1 post is late to go out');
 });
