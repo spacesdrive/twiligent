@@ -2,7 +2,7 @@ import React, { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSmoothTheme } from '@/hooks/use-smooth-theme';
-import { Search, Tag, Settings, LogOut, Sun, Moon, Monitor, Sort, Docs, ChevronDown, ChevronUp, ChevronRight, PanelClose } from '@/components/icons';
+import { Search, Tag, Settings, LogOut, Sun, Moon, Monitor, Sort, Docs, ChevronDown, ChevronUp, PanelClose } from '@/components/icons';
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar,
@@ -150,13 +150,13 @@ function FoldGroup({ label, first = false, children }: FoldGroupProps) {
         aria-expanded={open}
         aria-controls={rowsId}
         onClick={() => setOpen(value => !value)}
-        className="flex h-7 w-full items-center gap-1 rounded-row px-2 text-left text-small font-medium text-ink-faint transition-colors duration-(--duration-fast) hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring max-md:h-11"
+        className="flex h-7 w-full items-center gap-2 rounded-row px-2 text-left text-small font-medium text-ink-faint transition-colors duration-(--duration-fast) hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ring max-md:h-11"
       >
-        {label}
-        <ChevronRight
-          className={cn('size-3 stroke-2 transition-transform duration-(--duration-fold) ease-(--ease-out)', open && 'rotate-90')}
-          aria-hidden="true"
+        <ChevronDown
+          size={12}
+          className={cn('mx-0.5 transition-transform duration-(--duration-fold) ease-(--ease-out)', !open && '-rotate-90')}
         />
+        {label}
       </button>
       <div
         id={rowsId}
