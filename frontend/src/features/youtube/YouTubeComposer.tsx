@@ -9,6 +9,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import SegmentedChoice from '@/components/SegmentedChoice';
+import Section from '@/components/Section';
 import SurfaceBox from '@/components/SurfaceBox';
 import { FieldRow } from '@/components/DetailPanel';
 import { api } from '../../services/api';
@@ -127,11 +128,13 @@ export default function YouTubeComposer({ connections, cloudConfig, cloudLoading
   }
 
   return (
-    <SurfaceBox title="New upload" headingLevel="h2" subheader="The video goes to Cloudinary first, then to YouTube over the next runs, every 15 minutes.">
+    // a form reads best at about 672 px, so the section stops there while the uploads list below takes the full width
+    <Section className="max-w-[42rem]" title="New upload" description="The video goes to Cloudinary first, then to YouTube over the next runs, every 15 minutes.">
+    <SurfaceBox>
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
         <FieldRow label="Channel" htmlFor="yt-channel" error={errorFor('connection')}>
           <Select value={connectionId} onValueChange={value => setConnectionId(String(value))} items={active.map(item => ({ value: item.id, label: item.channelTitle || item.channelId }))}>
-            <SelectTrigger id="yt-channel" className="w-full max-w-sm"><SelectValue placeholder="Choose a channel" /></SelectTrigger>
+            <SelectTrigger id="yt-channel" className="w-full"><SelectValue placeholder="Choose a channel" /></SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 {active.map(item => <SelectItem key={item.id} value={item.id}>{item.channelTitle || item.channelId}</SelectItem>)}
@@ -141,7 +144,7 @@ export default function YouTubeComposer({ connections, cloudConfig, cloudLoading
         </FieldRow>
 
         <FieldRow label="Video" htmlFor="yt-video" hint="MP4 or MOV. A vertical or square video of up to three minutes becomes a Short. Your Cloudinary plan sets the largest size (100 MB on the free plan)." error={errorFor('video')}>
-          <input id="yt-video" type="file" accept="video/*" onChange={e => setVideo(e.target.files?.[0] ?? null)} className="block w-full max-w-sm text-body text-ink file:mr-3 file:rounded-control file:border file:border-line-control file:bg-surface file:px-3 file:py-1.5 file:text-sm file:text-ink" />
+          <input id="yt-video" type="file" accept="video/*" onChange={e => setVideo(e.target.files?.[0] ?? null)} className="block w-full text-body text-ink file:mr-3 file:rounded-control file:border file:border-line-control file:bg-surface file:px-3 file:py-1.5 file:text-sm file:text-ink" />
         </FieldRow>
 
         <FieldRow label="Title" htmlFor="yt-title" hint={`${titleLength} of ${TITLE_MAX} characters.`} error={errorFor('title')}>
@@ -158,7 +161,7 @@ export default function YouTubeComposer({ connections, cloudConfig, cloudLoading
 
         <FieldRow label="Category" htmlFor="yt-category">
           <Select value={categoryId} onValueChange={value => setCategoryId(String(value))} items={CATEGORY_OPTIONS}>
-            <SelectTrigger id="yt-category" className="w-full max-w-sm"><SelectValue /></SelectTrigger>
+            <SelectTrigger id="yt-category" className="w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 {CATEGORY_OPTIONS.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
@@ -177,7 +180,7 @@ export default function YouTubeComposer({ connections, cloudConfig, cloudLoading
 
         {scheduled ? (
           <FieldRow label="Publish at" htmlFor="yt-publish-at" hint="In your own time zone." error={errorFor('schedule')}>
-            <Input id="yt-publish-at" type="datetime-local" value={publishAt} onChange={e => setPublishAt(e.target.value)} className="max-w-sm" />
+            <Input id="yt-publish-at" type="datetime-local" value={publishAt} onChange={e => setPublishAt(e.target.value)} />
           </FieldRow>
         ) : (
           <FieldRow label="Visibility" htmlFor="yt-privacy" group>
@@ -186,7 +189,7 @@ export default function YouTubeComposer({ connections, cloudConfig, cloudLoading
         )}
 
         <FieldRow label="Thumbnail" htmlFor="yt-thumbnail" optional hint="JPEG or PNG up to 2 MB. Custom thumbnails need a verified channel.">
-          <input id="yt-thumbnail" type="file" accept="image/jpeg,image/png" onChange={e => setThumbnail(e.target.files?.[0] ?? null)} className="block w-full max-w-sm text-body text-ink file:mr-3 file:rounded-control file:border file:border-line-control file:bg-surface file:px-3 file:py-1.5 file:text-sm file:text-ink" />
+          <input id="yt-thumbnail" type="file" accept="image/jpeg,image/png" onChange={e => setThumbnail(e.target.files?.[0] ?? null)} className="block w-full text-body text-ink file:mr-3 file:rounded-control file:border file:border-line-control file:bg-surface file:px-3 file:py-1.5 file:text-sm file:text-ink" />
         </FieldRow>
 
         <div className="flex flex-col gap-3">
@@ -216,5 +219,6 @@ export default function YouTubeComposer({ connections, cloudConfig, cloudLoading
         )}
       </form>
     </SurfaceBox>
+    </Section>
   );
 }
