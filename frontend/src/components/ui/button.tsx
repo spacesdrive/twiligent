@@ -5,13 +5,13 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-control border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-colors duration-(--duration-fast) outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-danger [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-[1.75] [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-control border border-transparent bg-clip-padding font-medium whitespace-nowrap transition-colors duration-(--duration-fast) outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-danger [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:stroke-[1.75] [&_svg:not([class*='size-'])]:size-[15px]",
   {
     variants: {
       variant: {
         default: "bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-hover",
         outline:
-          "border-line-control bg-surface text-ink hover:bg-surface-hover aria-expanded:bg-surface-hover",
+          "border-line-control bg-surface-raised text-ink hover:bg-surface-hover aria-expanded:bg-surface-hover",
         secondary:
           "bg-surface-sunken text-ink hover:bg-surface-selected aria-expanded:bg-surface-selected",
         ghost:
@@ -23,10 +23,10 @@ const buttonVariants = cva(
       },
       size: {
         default:
-          "h-(--control-h) gap-2 px-3 text-sm has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3",
-        xs: "h-7 gap-1 px-2.5 text-caption [&_svg:not([class*='size-'])]:size-3.5",
-        sm: "h-(--control-h-sm) gap-1.5 px-2.5 text-small has-data-[icon=inline-end]:pr-2.5 has-data-[icon=inline-start]:pl-2.5",
-        lg: "h-(--control-h-lg) gap-2 px-4 text-sm",
+          "h-(--control-h) gap-1.5 px-2 text-sm has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        xs: "h-6 gap-1 px-1.5 text-caption [&_svg:not([class*='size-'])]:size-3.5",
+        sm: "h-(--control-h-sm) gap-1.5 px-2 text-sm has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        lg: "h-(--control-h-lg) gap-1.5 px-3 text-sm",
         icon: "size-(--control-h)",
         "icon-xs": "size-7 [&_svg:not([class*='size-'])]:size-3.5",
         "icon-sm": "size-(--control-h-sm)",
