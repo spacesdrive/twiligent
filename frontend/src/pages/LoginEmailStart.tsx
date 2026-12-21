@@ -20,7 +20,7 @@ export default function LoginEmailStart({ email, onEmailChange, loading, onSubmi
       <label htmlFor="email" className="text-sm font-medium text-ink">Email</label>
       {/* the group dims itself when anything in it is disabled, and only the arrow should; focus shows on the
           group's own border and faint halo, because the input inside it has none of its own */}
-      <InputGroup className="h-12 rounded-field bg-surface-raised has-disabled:bg-surface-raised has-disabled:opacity-100 dark:has-disabled:bg-surface-raised">
+      <InputGroup className="h-(--field-h) rounded-field bg-surface-raised has-disabled:bg-surface-raised has-disabled:opacity-100 dark:has-disabled:bg-surface-raised">
         <InputGroupAddon>
           <Mail className="ml-1.5 text-ink-faint" aria-hidden="true" />
         </InputGroupAddon>

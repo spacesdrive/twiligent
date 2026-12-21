@@ -15,7 +15,7 @@ export default function NotFound() {
   useDocumentTitle('Page not found');
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex max-w-(--content-text) flex-col gap-6">
       <PageHeader
         title="Page not found"
         description={

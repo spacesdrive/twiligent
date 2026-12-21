@@ -83,7 +83,7 @@ function ConsentProblem({ message }: { message: string }) {
   return (
     <div role="alert" className="flex flex-col items-center gap-4 text-center">
       <span className="flex size-11 items-center justify-center rounded-card bg-danger-soft text-danger">
-        <AlertTriangle className="size-5 stroke-[1.75]" aria-hidden="true" />
+        <AlertTriangle size={20} />
       </span>
       <h1 id="consent-title" className="font-heading text-section font-semibold text-ink">
         <span className="sr-only">Error: </span>Claude could not be connected
