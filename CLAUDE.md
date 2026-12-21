@@ -188,7 +188,7 @@ Read `docs/WRITING_STANDARDS.md` for the full specification. The non-negotiable 
 - One comment per non-obvious logic block, maximum - never restate what the code does
 - Every page must feel like it belongs to the same application: consistent padding, cards, skeletons, toasts, icons
 - All styling goes through the design tokens in `frontend/src/index.css` and the shared components listed in `docs/architecture/frontend/DESIGN_SYSTEM.md`; no hex or Tailwind palette colours in components
-- The interface follows the Laws of UX and WCAG 2.2 AA (ADR-047): keyboard and screen reader access, 16 px reading text, 44 px touch targets, view state in the address, every data state designed (loading, empty, error, partial, stale), one primary action per view; the rules are in `docs/architecture/frontend/DESIGN_SYSTEM.md` (Rules)
+- The interface follows the Laws of UX and WCAG 2.2 AA (ADR-047): keyboard and screen reader access, 14 px interface text with 16 px paragraphs and inputs (ADR-055), 44 px touch targets, view state in the address, every data state designed (loading, empty, error, partial, stale), one primary action per view; the rules are in `docs/architecture/frontend/DESIGN_SYSTEM.md` (Rules)
 - Brand assets (logos, fonts, tokens, guidelines) live in `frontend/public/` (the public site keeps copies in `site/public/brand/` and `site/public/fonts/`, and `docs/brand-notes.md` records what it takes from the kit); sentence case in UI copy, no exclamation marks
 
 ---

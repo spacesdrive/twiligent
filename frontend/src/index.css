@@ -28,20 +28,22 @@
   --surface-sunken: #EFE8E3;
   --surface-sidebar: #F3EEE9;
   --surface-overlay: #FFFFFF;
-  --surface-hover: color-mix(in oklab, var(--ink) 4%, transparent);
-  --surface-selected: color-mix(in oklab, var(--ink) 6%, transparent);
+  /* one grey scale from the text colour: chosen 5 percent, hover 3 percent */
+  --surface-hover: color-mix(in oklab, var(--ink) 3%, transparent);
+  --surface-selected: color-mix(in oklab, var(--ink) 5%, transparent);
   --surface-wash: color-mix(in oklab, var(--ink) 4.3%, transparent);
 
   /* Lines */
   --line: color-mix(in oklab, var(--ink) 8%, var(--surface));
   --line-control: color-mix(in oklab, var(--ink) 12%, var(--surface));
   --line-strong: #8C7E83;
-  --divider: color-mix(in oklab, var(--ink) 7%, var(--surface));
+  --divider: color-mix(in oklab, var(--ink) 5%, var(--surface));
 
   /* Text */
   --ink: #140E10;
-  --ink-muted: #5F5357;
-  --ink-faint: #6A6565;
+  /* second text and hints mix the text colour into the page, so they keep 4.5:1 on every surface in both themes */
+  --ink-muted: color-mix(in srgb, var(--ink) 64%, var(--surface));
+  --ink-faint: color-mix(in srgb, var(--ink) 62%, var(--surface));
   --ink-inverse: #FFFFFF;
 
   /* Chips and scrims drawn over photos and video stay dark in both themes */
@@ -84,33 +86,51 @@
 
   /* Shape */
   --radius: 0.625rem;
-  --radius-row: 10px;
-  --radius-control: 10px;
-  --radius-field: 12px;
-  --radius-card: 16px;
-  --radius-panel: 24px;
-  --radius-dialog: 24px;
+  /* larger parts get larger corners: control 8, menu 12, card 14, panel and dialog 20 */
+  --radius-row: 8px;
+  --radius-control: 8px;
+  --radius-field: 8px;
+  --radius-menu: 12px;
+  --radius-card: 14px;
+  --radius-panel: 20px;
+  --radius-dialog: 20px;
   --radius-pill: 999px;
 
   /* Layout */
-  --sidebar-w: 16rem;
-  --topbar-h: 3.125rem;
-  --content-max: 80rem;
-  --control-h: 2.25rem;
-  --control-h-sm: 2rem;
-  --control-h-lg: 2.5rem;
-  --nav-row-h: 2rem;
-  /* room kept above a focused element so the sticky top bar never covers it */
-  --focus-clearance: calc(var(--topbar-h) + 1rem);
+  /* the frame, measured on a 1440 by 900 screen */
+  --sidebar-w: 14.5rem;
+  --topbar-h: 3rem;
+  --filterbar-h: 3rem;
+  --page-pad: 1.25rem;
+  --page-top: 0.875rem;
+  --page-end: 4rem;
+  --content-gallery: 64rem;
+  --content-form: 42rem;
+  --content-text: 46rem;
+  --control-h: 1.75rem;
+  --control-h-sm: 1.75rem;
+  --control-h-lg: 2rem;
+  --field-h: 2.25rem;
+  --nav-row-h: 1.75rem;
+  --card-header-h: 3rem;
+  --card-footer-h: 2.5rem;
+  --table-head-h: 2.375rem;
+  --table-row-h: 2.5625rem;
+  /* room kept above a focused element so the filter bar at the top of the content never covers it */
+  --focus-clearance: calc(var(--filterbar-h) + 1rem);
 
   /* Motion */
-  --duration-fast: 75ms;
+  /* hover and press 150 ms, layout 200 to 250 ms, menus and dialogs open in 150 ms and close at once; nothing bounces */
+  --duration-fast: 150ms;
   --duration-base: 150ms;
-  --duration-overlay: 200ms;
-  --duration-fold: 220ms;
-  --duration-slow: 320ms;
-  --ease-fold: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-overlay: 150ms;
+  --duration-fold: 200ms;
+  --duration-expand: 250ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fold: var(--ease-out);
+  --ease-standard: var(--ease-out);
+  --ease-panel: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* shadcn/ui contract, mapped onto the tokens above */
   --background: var(--surface);
@@ -156,8 +176,6 @@
   --line-strong: #86777C;
 
   --ink: #F5EFEB;
-  --ink-muted: #B8ABAF;
-  --ink-faint: #97918F;
   --ink-inverse: #140E10;
 
   --brand: #C11F2F;
@@ -194,24 +212,35 @@
   --font-display: "Sora", "Manrope", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --text-display: 1.75rem;
-  --text-display--line-height: 2.25rem;
-  --text-display--letter-spacing: -0.02em;
-  --text-page-title: 1.5rem;
-  --text-page-title--line-height: 1.875rem;
-  --text-page-title--letter-spacing: -0.015em;
+  /* nothing is larger than the one 20 px page title; importance shows by weight and grey before size */
+  --text-display: 1.25rem;
+  --text-display--line-height: 1.625rem;
+  --text-display--letter-spacing: -0.56px;
+  --text-page-title: 1.25rem;
+  --text-page-title--line-height: 1.625rem;
+  --text-page-title--letter-spacing: -0.56px;
   --text-section: 1rem;
-  --text-section--line-height: 1.5rem;
-  --text-section--letter-spacing: -0.01em;
+  --text-section--line-height: 1.3125rem;
+  --text-section--letter-spacing: -0.13px;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--letter-spacing: -0.15px;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-sm--letter-spacing: -0.11px;
   --text-body: 1rem;
   --text-body--line-height: 1.5rem;
   --text-small: 0.8125rem;
-  --text-small--line-height: 1.21875rem;
+  --text-small--line-height: 1.125rem;
+  --text-small--letter-spacing: -0.07px;
   --text-caption: 0.75rem;
   --text-caption--line-height: 1rem;
-  --text-metric: 1.75rem;
-  --text-metric--line-height: 2.25rem;
-  --text-metric--letter-spacing: -0.02em;
+  --text-figure: 1rem;
+  --text-figure--line-height: 1.375rem;
+  --text-figure--letter-spacing: -0.13px;
+  --text-metric: 1.125rem;
+  --text-metric--line-height: 1.5rem;
+  --text-metric--letter-spacing: -0.36px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -288,6 +317,7 @@
   --radius-row: var(--radius-row);
   --radius-control: var(--radius-control);
   --radius-field: var(--radius-field);
+  --radius-menu: var(--radius-menu);
   --radius-card: var(--radius-card);
   --radius-panel: var(--radius-panel);
   --radius-dialog: var(--radius-dialog);
@@ -299,6 +329,8 @@
 
   --ease-fold: var(--ease-fold);
   --ease-standard: var(--ease-standard);
+  --ease-out: var(--ease-out);
+  --ease-panel: var(--ease-panel);
 
   --animate-fold-in: fold-in var(--duration-fold) var(--ease-fold) both;
 }
@@ -327,7 +359,6 @@
   }
   html {
     @apply font-sans;
-    scroll-padding-top: var(--focus-clearance);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -337,6 +368,8 @@
     color: var(--ink);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
   h1, h2, h3 {
     font-family: var(--font-heading);
@@ -346,10 +379,14 @@
   @media (pointer: coarse) {
     :root {
       --control-h: 2.75rem;
-      --control-h-sm: 2.5rem;
+      --control-h-sm: 2.75rem;
       --control-h-lg: 2.75rem;
+      --field-h: 2.75rem;
       --nav-row-h: 2.75rem;
     }
+  }
+  @media (max-width: 767px) {
+    :root { --page-pad: 1rem; }
   }
   :focus-visible {
     outline: 2px solid var(--focus-ring);

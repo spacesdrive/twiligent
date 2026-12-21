@@ -53,10 +53,10 @@ Don't cite these as rules: "7 plus or minus 2" as a menu limit, the 400 ms figur
 
 ### Visual
 
-- Group with spacing first, then a `SurfaceBox`, then lines. Gaps between groups are larger than gaps inside them (`gap-6` or `gap-8` between sections, `gap-3` or `gap-4` inside).
+- Group with spacing first, then a `SurfaceBox`, then lines. Gaps between groups are larger than gaps inside them: 24 px (`gap-6`) between sections, 12 to 16 px inside a block, 2 to 8 px between things that belong together. Every section has the `Section` shape (ADR-055).
 - Hierarchy by position, size, weight, contrast, then colour. One primary (default) button per view; an empty state's action replaces the header action, it does not repeat it.
 - Emphasis only where it means something (Von Restorff): one `highlight` metric per row, one accent per view.
-- Type: reading text and inputs at `text-body` (16 px, 1.5 line height); tables, navigation, chips and labels at `text-sm` (14 px); nothing readable below `text-caption` (12 px); help paragraphs in `max-w-prose`; numbers tabular and right-aligned in tables.
+- Type: paragraphs of help and form inputs at `text-body` (16 px, 1.5 line height); interface text, tables, navigation, buttons, menus and labels at `text-sm` (14 px); hints and column names at `text-small` (13 px); nothing readable below `text-caption` (12 px); one 20 px line per page, the title (ADR-055); help paragraphs in `max-w-prose`; numbers tabular and right-aligned in tables.
 - Colour only through tokens. Text at least 4.5:1, large text and UI parts at least 3:1. Compute the ratio, don't estimate it (see Checking the work). Colour is never the only signal: pair status with an icon and a word, trends with a sign, links in text with an underline, chart series with a label or shape.
 
 ### Interaction
@@ -126,7 +126,7 @@ The Activepieces platform dashboard was studied on 4 Nov 2026 in a signed-in bro
 
 - [ ] Primary tasks and every state (loading, empty, no results, error, partial, stale, success) are designed
 - [ ] One primary action per view; the same job uses the same component and label as elsewhere
-- [ ] Reading text 16 px, nothing below 12 px, help in `max-w-prose`, only token colours and sizes
+- [ ] Paragraphs and inputs 16 px, interface text 14 px, one 20 px title, nothing below 12 px, only token colours and sizes
 - [ ] Keyboard path complete, focus visible and moved where it should be, names contain the visible labels
 - [ ] Colour is never the only signal; contrast computed for any new colour pair
 - [ ] Field errors under the field, request failures in a toast, failed loads in `ErrorState`; input kept
