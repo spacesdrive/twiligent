@@ -70,6 +70,7 @@ Tests never sit next to source files. Each workspace has a `tests/` folder that 
 | `frontend/src/lib/googleIdentity.ts` | `frontend/tests/lib/googleIdentity.test.ts` |
 | `frontend/src/lib/signInPage.ts` | `frontend/tests/lib/signInPage.test.ts` |
 | `frontend/src/lib/signedInCookie.ts` | `frontend/tests/lib/signedInCookie.test.ts` |
+| `frontend/src/lib/sidebarState.ts` | `frontend/tests/lib/sidebarState.test.ts` |
 | `site/index.html` (the signed-in redirect script) | `site/tests/homeRedirect.test.ts` |
 | `frontend/src/features/analytics/overview/overviewStats.ts` | `frontend/tests/features/analytics/overview/overviewStats.test.ts` |
 | `frontend/src/features/publishing/scheduleHelpers.ts` | `frontend/tests/features/publishing/scheduleHelpers.test.ts` |
