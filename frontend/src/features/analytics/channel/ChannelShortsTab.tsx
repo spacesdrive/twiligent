@@ -1,5 +1,5 @@
 import { BarChart } from '@/components/ui/bar-chart';
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import ChartPanel from '@/components/ChartPanel';
 import DonutChart from '@/components/DonutChart';
 import ExactTooltip from '@/components/ExactTooltip';
@@ -7,8 +7,7 @@ import Num from '@/components/Num';
 import { SERIES, rankingSummary } from '@/lib/chart';
 import { METRIC_ICONS } from '@/lib/metricIcons';
 import { fmtNum, fmtNumFull } from '../../../utils/formatters';
-import { shortsComparisonOf, splitDataOf } from './channelChartData.ts';
-import MetricGrid from './MetricGrid';
+import { rateOf, shortsComparisonOf, splitDataOf } from './channelChartData.ts';
 import type { VideoAnalytics } from '@shared/types/youtube.ts';
 
 const { shorts: Shorts, regularVideos: Regular, averageViews: AverageViews } = METRIC_ICONS;
@@ -28,12 +27,14 @@ export default function ChannelShortsTab({ analytics }: ChannelShortsTabProps) {
   const viewsLead = (analytics.avgShortViews || 0) >= (analytics.avgRegularViews || 0) ? 'Shorts' : 'Regular videos';
   return (
     <>
-      <MetricGrid>
-        <MetricBox small icon={<Shorts />}       label="Shorts"                  value={<Num value={analytics.shortsCount} />} />
-        <MetricBox small icon={<Regular />}      label="Regular videos"          value={<Num value={analytics.regularCount} />} />
-        <MetricBox small icon={<AverageViews />} label="Average views per Short" value={<Num value={analytics.avgShortViews} />} />
-        <MetricBox small icon={<AverageViews />} label="Average views per video" value={<Num value={analytics.avgRegularViews} />} subtitle="Regular videos" />
-      </MetricGrid>
+      <FigureStrip
+        figures={[
+          { label: 'Shorts', value: <Num value={analytics.shortsCount} />, context: `${rateOf(analytics.shortsCount, analytics.totalVideos)} of analyzed videos` },
+          { label: 'Regular videos', value: <Num value={analytics.regularCount} />, context: `${rateOf(analytics.regularCount, analytics.totalVideos)} of analyzed videos` },
+          { label: 'Average views per Short', value: <Num value={analytics.avgShortViews} />, context: `vs ${fmtNum(analytics.avgRegularViews)} per regular video` },
+          { label: 'Average views per video', value: <Num value={analytics.avgRegularViews} />, context: 'regular videos' },
+        ]}
+      />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-5">
         <ChartPanel
           title="Content split"

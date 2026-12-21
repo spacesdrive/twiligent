@@ -1,5 +1,5 @@
 import { BarChart } from '@/components/ui/bar-chart';
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import ChartPanel from '@/components/ChartPanel';
 import DonutChart from '@/components/DonutChart';
 import ExactTooltip from '@/components/ExactTooltip';
@@ -25,14 +25,15 @@ export default function ChannelContentTab({ analytics }: ChannelContentTabProps)
   const period = `Last ${analytics.totalVideos} videos`;
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-        <MetricBox small icon={<Quality />}    label="HD videos"      value={analytics.hdCount}          period={period} subtitle={`${fmtPercent(analytics.hdPercentage)} of videos`} />
-        <MetricBox small icon={<Captions />}   label="With captions"  value={analytics.captionCount}     period={period} subtitle={`${fmtPercent(analytics.captionPercentage)} of videos`} />
-        <MetricBox small icon={<Licensed />}   label="Licensed"       value={analytics.licensedCount}    period={period} subtitle={`${fmtPercent(analytics.licensedPercentage)} of videos`} />
-        <MetricBox small icon={<Embeddable />} label="Embeddable"     value={analytics.embeddableCount}  period={period} subtitle={`${fmtPercent(analytics.embeddablePercentage)} of videos`} />
-        <MetricBox small icon={<Kids />}       label="Made for kids"  value={analytics.madeForKidsCount} period={period} />
-        <MetricBox small icon={<Duration />}   label="Average length" value={analytics.avgDurationFormatted} period={period} />
-      </div>
+      <FigureStrip
+        figures={[
+          { label: 'HD videos', value: analytics.hdCount, context: `${fmtPercent(analytics.hdPercentage)} of videos`, info: `Measured over the ${period.toLowerCase()}.` },
+          { label: 'With captions', value: analytics.captionCount, context: `${fmtPercent(analytics.captionPercentage)} of videos`, info: `Measured over the ${period.toLowerCase()}.` },
+          { label: 'Licensed', value: analytics.licensedCount, context: `${fmtPercent(analytics.licensedPercentage)} of videos`, info: `Measured over the ${period.toLowerCase()}.` },
+          { label: 'Embeddable', value: analytics.embeddableCount, context: `${fmtPercent(analytics.embeddablePercentage)} of videos`, info: `Measured over the ${period.toLowerCase()}.` },
+          { label: 'Made for kids', value: analytics.madeForKidsCount, context: period.toLowerCase() },
+        ]}
+      />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <ChartPanel title="Length distribution" empty={durationData.length === 0} description={rankingSummary(durationData, fmtNumFull, 'videos')}>
           <DonutChart data={durationData} height={280} />

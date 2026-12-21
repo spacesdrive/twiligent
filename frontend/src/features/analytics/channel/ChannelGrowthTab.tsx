@@ -1,5 +1,5 @@
 import { BarChart } from '@/components/ui/bar-chart';
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import ChartPanel from '@/components/ChartPanel';
 import ExactTooltip from '@/components/ExactTooltip';
 import Num from '@/components/Num';
@@ -8,7 +8,6 @@ import { SERIES, pointsOf, trendSummary } from '@/lib/chart';
 import { METRIC_ICONS } from '@/lib/metricIcons';
 import { fmtNum, fmtNumFull } from '../../../utils/formatters';
 import { monthlySummary, uploadsByMonthOf } from './channelChartData.ts';
-import MetricGrid from './MetricGrid';
 import TrendArea from './TrendArea';
 import type { VideoAnalytics } from '@shared/types/youtube.ts';
 import type { ChannelDetails } from './channelChartData.ts';
@@ -26,12 +25,14 @@ export default function ChannelGrowthTab({ channel, analytics }: ChannelGrowthTa
   const uploads = uploadsByMonthOf(analytics.viewsTrend);
   return (
     <>
-      <MetricGrid>
-        <MetricBox small icon={<Views />}    label="Views per day"          value={<Num value={channel.avgViewsPerDay} />}       period="Since the channel started" highlight />
-        <MetricBox small icon={<Audience />} label="Subscribers per day"    value={<Num value={channel.avgSubGainPerDay} />}     period="Since the channel started" />
-        <MetricBox small icon={<Estimate />} label="Views in a year"        value={<Num value={channel.estimatedYearlyViews} />} period="Estimate" subtitle={`About ${fmtNum(channel.estimatedMonthlyViews)} a month at the daily average`} />
-        <MetricBox small icon={<Estimate />} label="Subscribers in a year"  value={<Num value={channel.estimatedYearlySubGain} />} period="Estimate" subtitle={`About ${fmtNum(channel.estimatedMonthlySubGain)} a month at the daily average`} />
-      </MetricGrid>
+      <FigureStrip
+        figures={[
+          { label: 'Views per day', value: <Num value={channel.avgViewsPerDay} />, context: 'since the channel started' },
+          { label: 'Subscribers per day', value: <Num value={channel.avgSubGainPerDay} />, context: 'since the channel started' },
+          { label: 'Views in a year', value: <Num value={channel.estimatedYearlyViews} />, context: `about ${fmtNum(channel.estimatedMonthlyViews)} a month at the daily average`, info: 'An estimate at the daily average.' },
+          { label: 'Subscribers in a year', value: <Num value={channel.estimatedYearlySubGain} />, context: `about ${fmtNum(channel.estimatedMonthlySubGain)} a month at the daily average`, info: 'An estimate at the daily average.' },
+        ]}
+      />
       <ChartPanel title="Views by month" height={300} description={monthlySummary(analytics.viewsTrend || [], 'views')}>
         <TrendArea data={analytics.viewsTrend || []} color={PLATFORM_META.youtube.series} name="Views" height={300} />
       </ChartPanel>

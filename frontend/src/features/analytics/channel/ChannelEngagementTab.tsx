@@ -1,4 +1,4 @@
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import ChartPanel from '@/components/ChartPanel';
 import Num from '@/components/Num';
 import { SERIES } from '@/lib/chart';
@@ -19,14 +19,15 @@ export default function ChannelEngagementTab({ analytics }: ChannelEngagementTab
   const period = `Last ${analytics.totalVideos} videos`;
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-        <MetricBox small icon={<Rate />}     label="Engagement rate"   value={fmtPercent(analytics.overallEngagementRate)} period={period} subtitle="Likes and comments per view" highlight />
-        <MetricBox small icon={<Likes />}    label="Interactions"      value={<Num value={analytics.totalEngagement} />} period={period} subtitle="Likes plus comments" />
-        <MetricBox small icon={<Likes />}    label="Like rate"         value={rateOf(analytics.totalLikes, analytics.totalViews)} period={period} subtitle="Likes per view" />
-        <MetricBox small icon={<Comments />} label="Comment rate"      value={rateOf(analytics.totalComments, analytics.totalViews)} period={period} subtitle="Comments per view" />
-        <MetricBox small icon={<Score />}    label="Virality"          value={`${analytics.viralityScore}x`} period={period} subtitle="Best video against the average" />
-        <MetricBox small icon={<Ratio />}    label="Likes per comment" value={likesPerComment(analytics)} period={period} />
-      </div>
+      <FigureStrip
+        figures={[
+          { label: 'Engagement rate', value: fmtPercent(analytics.overallEngagementRate), context: 'likes and comments per view', info: `Measured over the ${period.toLowerCase()}.` },
+          { label: 'Like rate', value: rateOf(analytics.totalLikes, analytics.totalViews), context: 'likes per view', info: `Measured over the ${period.toLowerCase()}.` },
+          { label: 'Comment rate', value: rateOf(analytics.totalComments, analytics.totalViews), context: 'comments per view', info: `Measured over the ${period.toLowerCase()}.` },
+          { label: 'Virality', value: `${analytics.viralityScore}x`, context: 'best video against the average', info: `Measured over the ${period.toLowerCase()}.` },
+          { label: 'Likes per comment', value: likesPerComment(analytics), context: period.toLowerCase() },
+        ]}
+      />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <ChartPanel title="Engagement rate by month" description={monthlySummary(analytics.engagementTrend || [], 'engagement rate', true)}>
           <TrendArea data={analytics.engagementTrend || []} color={SERIES.primary} name="Engagement rate" percent />

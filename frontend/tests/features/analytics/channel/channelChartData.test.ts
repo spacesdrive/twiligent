@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   watchUrl, channelMeta, dayDataOf, hourDataOf, durationDataOf, categoryDataOf, splitDataOf, shortsComparisonOf,
   topVideosChartOf, topVideoRowsOf, viewRangeDataOf, uploadsByMonthOf, rateOf, likesPerComment, peakHourLabel,
-  bestVideosOf, likesLabel, monthlySummary,
+  bestVideosOf, likesLabel, monthlySummary, channelTitle,
 } from '../../../../src/features/analytics/channel/channelChartData.ts';
 import type { VideoAnalytics, YouTubeVideoSummary } from '../../../../../shared/types/youtube.ts';
 
@@ -88,4 +88,11 @@ test('a monthly description reads the trend in full numbers, or as rates', () =>
   assert.equal(monthlySummary(views, 'views'), 'From Jan 2026 to Feb 2026: 1,200 to 5,400 views. Peak 5,400 in Feb 2026.');
   const rates = [{ month: 'Jan 2026', value: '4.5' }, { month: 'Feb 2026', value: '3.1' }];
   assert.equal(monthlySummary(rates, 'like rate', true), 'From Jan 2026 to Feb 2026: 4.5% to 3.1% like rate. Peak 4.5% in Jan 2026.');
+});
+
+test('the channel title gives the average views and flags hits that lift it above the median', () => {
+  assert.equal(channelTitle({ totalVideos: 0, avgViews: 0, medianViews: 0 }), 'No public videos to analyze yet');
+  assert.equal(channelTitle({ totalVideos: 1, avgViews: 900, medianViews: 900 }), 'The one analyzed video has 900 views');
+  assert.equal(channelTitle({ totalVideos: 30, avgViews: 1200, medianViews: 1000 }), 'The last 30 videos average 1.2K views');
+  assert.equal(channelTitle({ totalVideos: 30, avgViews: 3000, medianViews: 1000 }), 'The last 30 videos average 3K views, 3.0x the median');
 });

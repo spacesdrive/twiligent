@@ -1,4 +1,4 @@
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import Num from '@/components/Num';
 import SurfaceBox from '@/components/SurfaceBox';
 import { EmptyState } from '@/components/StateViews';
@@ -14,11 +14,13 @@ export interface ChannelNoVideosProps {
 export default function ChannelNoVideos({ channel }: ChannelNoVideosProps) {
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <MetricBox small icon={<Audience />} label="Subscribers" value={<Num value={channel.subscriberCount} />} period="Now" />
-        <MetricBox small icon={<Views />}    label="Views"       value={<Num value={channel.viewCount} />}       period="All time" />
-        <MetricBox small icon={<Videos />}   label="Videos"      value={<Num value={channel.videoCount} />}      subtitle="Public uploads" />
-      </div>
+      <FigureStrip
+        figures={[
+          { label: 'Subscribers', value: <Num value={channel.subscriberCount} />, context: 'now' },
+          { label: 'Views', value: <Num value={channel.viewCount} />, context: 'all time' },
+          { label: 'Videos', value: <Num value={channel.videoCount} />, context: 'public uploads' },
+        ]}
+      />
       <SurfaceBox>
         <EmptyState
           icon={<Videos />}

@@ -1,13 +1,12 @@
 import { AreaChart } from '@/components/ui/area-chart';
 import { BarChart } from '@/components/ui/bar-chart';
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import ChartPanel from '@/components/ChartPanel';
 import ExactTooltip from '@/components/ExactTooltip';
 import { SERIES, pointsOf, rankingSummary } from '@/lib/chart';
 import { METRIC_ICONS } from '@/lib/metricIcons';
 import { fmtNumFull } from '../../../utils/formatters';
 import { dayDataOf, hourDataOf, peakHourLabel } from './channelChartData.ts';
-import MetricGrid from './MetricGrid';
 import type { VideoAnalytics } from '@shared/types/youtube.ts';
 
 const { period: Day, time: Hour, videos: Uploads, consistency: Consistency } = METRIC_ICONS;
@@ -24,12 +23,14 @@ export default function ChannelPublishingTab({ analytics }: ChannelPublishingTab
   const hours = hourDataOf(analytics.publishHourDistribution);
   return (
     <>
-      <MetricGrid>
-        <MetricBox small icon={<Day />}         label="Most common upload day"  value={analytics.peakPublishDay || 'Not available'} />
-        <MetricBox small icon={<Hour />}        label="Most common upload hour" value={peakHourLabel(analytics.peakPublishHour)} subtitle="UTC" />
-        <MetricBox small icon={<Uploads />}     label="Uploads per week"        value={analytics.uploadFrequencyPerWeek} />
-        <MetricBox small icon={<Consistency />} label="Consistency"             value={`${analytics.consistencyScore} of 100`} subtitle="How evenly uploads spread across active weeks" />
-      </MetricGrid>
+      <FigureStrip
+        figures={[
+          { label: 'Most common upload day', value: analytics.peakPublishDay || 'Not available' },
+          { label: 'Most common upload hour', value: peakHourLabel(analytics.peakPublishHour), context: 'UTC' },
+          { label: 'Uploads per week', value: analytics.uploadFrequencyPerWeek, context: `${analytics.videosLast30Days} in the last 30 days` },
+          { label: 'Consistency', value: `${analytics.consistencyScore} of 100`, context: 'how evenly uploads spread across active weeks' },
+        ]}
+      />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <ChartPanel title="Uploads by day of week" description={rankingSummary(pointsOf(days, 'day', 'count'), fmtNumFull, 'videos')}>
           <BarChart
