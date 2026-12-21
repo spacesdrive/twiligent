@@ -1,37 +1,35 @@
 import { Badge } from '@/components/ui/badge';
 import PageHeader from '@/components/PageHeader';
-import RefreshButton from '@/components/RefreshButton';
 import DataFreshness from '@/components/DataFreshness';
 import { AccountAvatar } from '@/components/platform';
 import type { PageHeaderBack } from '@/components/PageHeader';
 import type { AppAccount } from '../../../utils/formatters';
-import { channelMeta } from './channelChartData.ts';
+import { channelMeta, channelTitle } from './channelChartData.ts';
 import type { ChannelDetails } from './channelChartData.ts';
+import type { VideoAnalytics } from '@shared/types/youtube.ts';
 
 export interface ChannelHeaderProps {
   account: AppAccount | undefined;
   channel: ChannelDetails;
+  analytics: VideoAnalytics;
   back: PageHeaderBack;
-  refreshing: boolean;
-  onRefresh: () => void;
   fetchedAt: string | null;
 }
 
-export default function ChannelHeader({ account, channel, back, refreshing, onRefresh, fetchedAt }: ChannelHeaderProps) {
+// the title states the finding; the channel's name sits above it as the small line
+export default function ChannelHeader({ account, channel, analytics, back, fetchedAt }: ChannelHeaderProps) {
   return (
     <PageHeader
       back={back}
       media={<AccountAvatar account={{ ...account, thumbnail: channel.thumbnails?.high || channel.thumbnails?.medium || account?.thumbnail }} size="xl" showPlatform decorative />}
-      title={channel.title}
+      eyebrow={channel.title}
+      title={channelTitle(analytics)}
       description={
-        <span className="flex flex-col gap-1.5">
-          <span className="flex flex-wrap gap-1.5">
-            {channelMeta(channel).map(item => <Badge key={item} variant="outline">{item}</Badge>)}
-          </span>
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          {channelMeta(channel).map(item => <Badge key={item} variant="outline">{item}</Badge>)}
           <DataFreshness fetchedAt={fetchedAt} />
         </span>
       }
-      actions={<RefreshButton refreshing={refreshing} onRefresh={onRefresh} />}
     />
   );
 }

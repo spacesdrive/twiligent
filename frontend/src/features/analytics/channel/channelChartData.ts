@@ -133,3 +133,14 @@ export function monthlySummary(data: readonly MonthlyPoint[], unit: string, perc
   const points = data.map(point => ({ name: point.month, value: Number(point.value) || 0 }));
   return trendSummary(points, percent ? (value: number) => `${value}%` : fmtNumFull, unit);
 }
+
+// the page title states the finding: what a video typically gets, and whether a few hits lift the average
+export function channelTitle(analytics: Pick<VideoAnalytics, 'totalVideos' | 'avgViews' | 'medianViews'>): string {
+  const { totalVideos, avgViews, medianViews } = analytics;
+  if (!totalVideos) return 'No public videos to analyze yet';
+  if (totalVideos === 1) return `The one analyzed video has ${fmtNum(avgViews)} views`;
+  const lead = `The last ${totalVideos} videos average ${fmtNum(avgViews)} views`;
+  // a mean at least one and a half times the median means a few hits carry the channel
+  if (medianViews > 0 && avgViews >= medianViews * 1.5) return `${lead}, ${(avgViews / medianViews).toFixed(1)}x the median`;
+  return lead;
+}

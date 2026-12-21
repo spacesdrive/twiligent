@@ -1,15 +1,11 @@
-import MetricBox from '@/components/MetricBox';
 import MetricDetails from '@/components/MetricDetails';
 import Num from '@/components/Num';
-import SectionHeader from '@/components/SectionHeader';
+import Section from '@/components/Section';
 import MediaCard, { MediaChip } from '@/components/MediaCard';
-import { METRIC_ICONS } from '@/lib/metricIcons';
-import { fmtNum, fmtPercent } from '../../../utils/formatters';
+import { fmtNum } from '../../../utils/formatters';
 import { bestVideosOf, likesLabel, watchUrl } from './channelChartData.ts';
 import type { VideoAnalytics } from '@shared/types/youtube.ts';
 import type { ChannelDetails } from './channelChartData.ts';
-
-const { views: Views, audience: Audience, videos: Videos, likes: Likes, rate: Rate } = METRIC_ICONS;
 
 function BestVideos({ analytics }: { analytics: VideoAnalytics }) {
   return (
@@ -36,19 +32,11 @@ export interface ChannelOverviewTabProps {
   analytics: VideoAnalytics;
 }
 
-// five headline numbers; the rest sit in one quiet list, and each tab owns its own figures so nothing repeats
+// the five headline numbers sit above the tabs; the rest sit in one quiet list, and each tab owns its own figures
 export default function ChannelOverviewTab({ channel, analytics }: ChannelOverviewTabProps) {
   const videosPeriod = `Last ${analytics.totalVideos} videos`;
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-        <MetricBox small icon={<Views />}    label="Views"           value={<Num value={channel.viewCount} />}       period="All time" highlight />
-        <MetricBox small icon={<Audience />} label="Subscribers"     value={<Num value={channel.subscriberCount} />} period="Now" />
-        <MetricBox small icon={<Videos />}   label="Videos"          value={<Num value={channel.videoCount} />}      period="All time" subtitle={`${analytics.totalVideos} analyzed`} />
-        <MetricBox small icon={<Likes />}    label="Likes"           value={<Num value={analytics.totalLikes} />}    period={videosPeriod} />
-        <MetricBox small icon={<Rate />}     label="Engagement rate" value={fmtPercent(analytics.overallEngagementRate)} period={videosPeriod} subtitle="Likes and comments per view" />
-      </div>
-
       <MetricDetails
         subheader={`Worked out from the ${analytics.totalVideos} videos loaded from this channel.`}
         groups={[
@@ -81,8 +69,9 @@ export default function ChannelOverviewTab({ channel, analytics }: ChannelOvervi
         ]}
       />
 
-      <SectionHeader title="Best performing videos" className="mt-2" />
-      <BestVideos analytics={analytics} />
+      <Section title="Best performing videos" description="The top video for views, likes, comments and engagement rate">
+        <BestVideos analytics={analytics} />
+      </Section>
     </>
   );
 }
