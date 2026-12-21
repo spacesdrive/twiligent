@@ -103,3 +103,12 @@ export function goesLiveLabel({ scheduleMode, scheduleDate, scheduleTime }: Sche
   if (!scheduleDate || !scheduleTime) return 'Pick a time';
   return new Date(`${scheduleDate}T${scheduleTime}`).toLocaleString();
 }
+
+// the page title says what is waiting: a late post first, because it needs a look, then the queue
+export function publishingTitle(posts: readonly ScheduleTiming[], now: number = Date.now()): string {
+  const late = overduePostsOf([...posts], now).length;
+  if (late > 0) return `${overdueLead(late)} late to go out`;
+  const waiting = posts.filter(post => post.status === 'pending').length;
+  if (waiting > 0) return `${waiting} ${waiting === 1 ? 'post is' : 'posts are'} scheduled to go out`;
+  return 'Instagram publishing';
+}

@@ -3,6 +3,7 @@ import { AlertCircle, Calendar, Refresh, Delete } from '@/components/icons';
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import Section from '@/components/Section';
 import SurfaceBox from '@/components/SurfaceBox';
 import FilterChips from '@/components/FilterChips';
 import { EmptyState } from '@/components/StateViews';
@@ -46,20 +47,21 @@ export default function ScheduledPostsSection({ schedule, editor, removal, igAcc
   const filteredScheduled = filterScheduledPosts(scheduledPosts, statusFilter);
   const overdueCount = overduePostsOf(scheduledPosts).length;
   return (
-    <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-heading text-section font-semibold text-ink">Scheduled posts</h2>
-          <p className="max-w-prose text-small text-ink-muted">Posts waiting to go out, and the history of ones that already did.</p>
-        </div>
-        <div className="flex gap-2">
+    <Section
+      title="Scheduled posts"
+      description="Posts waiting to go out, and the history of ones that already did."
+      actions={
+        <>
           <Button size="sm" variant="outline" onClick={schedule.loadScheduledPosts} disabled={schedule.loading}>
             <Refresh data-icon="inline-start" className={cn(schedule.loading && 'animate-spin')} />
             {schedule.loading ? 'Refreshing' : 'Refresh'}
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => removal.setConfirmDeleteAll(true)} className="ml-3 hover:bg-danger-soft hover:text-danger"><Delete data-icon="inline-start" />Delete all</Button>
-        </div>
-      </div>
+          <Button size="sm" variant="ghost" onClick={() => removal.setConfirmDeleteAll(true)} className="hover:bg-danger-soft hover:text-danger"><Delete data-icon="inline-start" />Delete all</Button>
+        </>
+      }
+      tabs={<FilterChips label="Status" options={scheduledStatusChips(scheduledPosts)} value={statusFilter} onChange={schedule.setStatusFilter} />}
+    >
+      <div className="flex flex-col gap-3">
       {schedule.loadError && (
         <Alert variant="destructive" role="alert">
           <AlertCircle />
@@ -69,9 +71,8 @@ export default function ScheduledPostsSection({ schedule, editor, removal, igAcc
       )}
       <LiveStatus message={`${filteredScheduled.length} ${filteredScheduled.length === 1 ? 'post' : 'posts'} shown`} />
       {overdueCount > 0 && <OverdueAlert count={overdueCount} />}
-      <FilterChips label="Status" options={scheduledStatusChips(scheduledPosts)} value={statusFilter} onChange={schedule.setStatusFilter} />
-      <SurfaceBox content={false} className="overflow-hidden">
-        <Table aria-label="Scheduled posts">
+      <SurfaceBox content={false}>
+        <Table>
           <ScheduledPostsHeader />
           <TableBody>
             {filteredScheduled.map((post, index) => (
@@ -100,6 +101,7 @@ export default function ScheduledPostsSection({ schedule, editor, removal, igAcc
           </TableBody>
         </Table>
       </SurfaceBox>
-    </section>
+      </div>
+    </Section>
   );
 }
