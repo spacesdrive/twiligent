@@ -118,7 +118,7 @@ export default function ReelsExplorer() {
   if (allFailed) {
     return (
       <>
-        <FilterBar actions={refreshButton}>{null}</FilterBar>
+        <FilterBar actions={refreshButton} />
         <div className="flex flex-col gap-6">
           <PageHeader title="Instagram content" description={meaning} />
           <SurfaceBox>

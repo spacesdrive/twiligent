@@ -133,7 +133,7 @@ export default function ShortsExplorer() {
   if (allFailed) {
     return (
       <>
-        <FilterBar actions={refreshButton}>{null}</FilterBar>
+        <FilterBar actions={refreshButton} />
         <div className="flex flex-col gap-6">
           <PageHeader title="Shorts" description={meaning} />
           <SurfaceBox>

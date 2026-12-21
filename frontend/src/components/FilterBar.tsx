@@ -2,8 +2,8 @@ import React from 'react';
 import { cn } from '@/lib/utils';
 
 export interface FilterBarProps {
-  // filters, on the left
-  children: React.ReactNode;
+  // filters, on the left; a page with nothing to filter leaves them out and keeps only its actions
+  children?: React.ReactNode;
   // page actions, on the right; the main button goes last
   actions?: React.ReactNode;
   className?: string;

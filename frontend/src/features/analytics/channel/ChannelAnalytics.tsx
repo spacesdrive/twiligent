@@ -85,7 +85,7 @@ export default function ChannelAnalytics() {
   if (!data) {
     return (
       <>
-        <FilterBar actions={<RefreshButton refreshing={refreshing} onRefresh={retry} />}>{null}</FilterBar>
+        <FilterBar actions={<RefreshButton refreshing={refreshing} onRefresh={retry} />} />
         <div className="flex flex-col gap-6">
           <PageHeader title={account?.title || 'YouTube channel'} back={BACK} />
           <SurfaceBox>
@@ -117,7 +117,7 @@ export default function ChannelAnalytics() {
   if (analytics.totalVideos === 0) {
     return (
       <>
-        <FilterBar actions={refreshButton}>{null}</FilterBar>
+        <FilterBar actions={refreshButton} />
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-4">{header}{staleAlert}</div>
           <ChannelNoVideos channel={channel} />
