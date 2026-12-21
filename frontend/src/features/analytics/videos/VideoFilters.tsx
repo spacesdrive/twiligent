@@ -21,7 +21,7 @@ export function ChannelSelect({ channels, value, onChange }: ChannelSelectProps)
       onValueChange={next => { if (next) onChange(next as string); }}
       items={[{ value: 'all', label: 'All channels' }, ...channels.map(channel => ({ value: channel.id, label: channel.title }))]}
     >
-      <SelectTrigger className="h-(--control-h-lg) w-48" aria-label="Channel"><SelectValue /></SelectTrigger>
+      <SelectTrigger className="min-w-40 max-w-56" aria-label="Channel"><SelectValue /></SelectTrigger>
       <SelectContent>
         <SelectGroup>
           <SelectItem value="all">All channels</SelectItem>

@@ -20,7 +20,7 @@ export interface PageHeaderProps {
   className?: string;
 }
 
-// Page title block. One per page; actions sit on the right and wrap under the title on narrow screens.
+// the one title per page: the finding in 20 px, then one line of meaning 4 px under it
 export default function PageHeader({
   title,
   description,
@@ -34,7 +34,7 @@ export default function PageHeader({
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => { takeHeadingFocus(headingRef.current); }, []);
   return (
-    <header className={cn('flex flex-col gap-4', className)}>
+    <header className={cn('flex flex-col gap-2', className)}>
       {back && (
         <Link
           to={back.to}
@@ -44,22 +44,23 @@ export default function PageHeader({
           {back.label}
         </Link>
       )}
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-        <div className="flex min-w-0 items-center gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="flex min-w-0 items-center gap-3">
           {media}
           <div className="min-w-0">
-            {eyebrow && <p className="eyebrow mb-2 text-brand-text">{eyebrow}</p>}
+            {eyebrow && <p className="mb-1 text-small text-ink-faint">{eyebrow}</p>}
             <h1
               ref={headingRef}
               tabIndex={-1}
               className={cn(
                 'font-heading font-semibold text-ink focus-visible:outline-offset-4',
                 size === 'display' ? 'text-display' : 'text-page-title',
+                'text-balance',
               )}
             >
               {title}
             </h1>
-            {description && <div className="mt-1.5 max-w-prose text-body text-ink-muted">{description}</div>}
+            {description && <div className="mt-1 max-w-prose text-sm text-ink-muted">{description}</div>}
           </div>
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}

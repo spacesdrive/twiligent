@@ -37,7 +37,7 @@ export default function SegmentedChoice<T extends string>({
     <div
       className={cn(
         variant === 'segmented'
-          ? 'flex h-(--control-h) w-full gap-0.5 rounded-control bg-surface-sunken p-1 sm:w-fit'
+          ? 'flex h-(--control-h) w-full gap-0.5 rounded-control bg-surface-sunken p-0.5 sm:w-fit'
           : 'grid grid-cols-3 gap-2',
         className,
       )}

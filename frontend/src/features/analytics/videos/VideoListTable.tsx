@@ -29,7 +29,7 @@ function VideoRow({ video, rank, showChannel }: VideoRowProps) {
   return (
     <TableRow>
       <TableCell className="hidden text-right font-mono text-caption text-ink-faint sm:table-cell">{rank}</TableCell>
-      <TableCell className="sticky left-0 z-[1] bg-surface-raised">
+      <TableCell className="sticky left-0 z-[1] bg-surface">
         <div className="flex items-center gap-3">
           {video.thumbnail
             ? <img src={video.thumbnail} alt="" loading="lazy" className="hidden h-9 w-16 shrink-0 rounded-sm object-cover sm:block" />
@@ -67,7 +67,7 @@ export default function VideoListTable({ paged, sort, onSort, showChannel }: Vid
         <TableHeader>
           <TableRow>
             <TableHead className="hidden w-10 text-right sm:table-cell">#</TableHead>
-            <VideoSortHeader field="title" label="Video" sort={sort} onSort={onSort} className="sticky left-0 z-[1] bg-surface-raised" />
+            <VideoSortHeader field="title" label="Video" sort={sort} onSort={onSort} className="sticky left-0 z-[1] bg-surface" />
             {showChannel && <TableHead className="hidden lg:table-cell">Channel</TableHead>}
             <VideoSortHeader field="viewCount" label="Views" sort={sort} onSort={onSort} align="right" />
             <VideoSortHeader field="likeCount" label="Likes" sort={sort} onSort={onSort} align="right" className="hidden sm:table-cell" />

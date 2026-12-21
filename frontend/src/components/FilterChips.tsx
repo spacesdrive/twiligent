@@ -37,17 +37,17 @@ export default function FilterChips<V extends string = string>({ options, value,
             onClick={() => onChange(option.value)}
             onKeyDown={onKeyDown}
             className={cn(
-              'inline-flex h-(--control-h) items-center gap-1.5 rounded-field border px-3 text-sm font-medium transition-colors duration-(--duration-fast)',
+              'inline-flex h-(--control-h) items-center gap-1.5 rounded-control border px-2 text-sm font-medium transition-colors duration-(--duration-fast)',
               'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
               active
-                ? 'border-brand/40 bg-brand-soft text-brand-text'
-                : 'border-input bg-surface text-ink-muted hover:bg-surface-hover hover:text-ink',
+                ? 'border-line-control bg-surface-selected text-ink'
+                : 'border-line-control bg-surface-raised text-ink hover:bg-surface-hover',
             )}
           >
             {Icon && <Icon className="size-3.5 stroke-[1.75]" aria-hidden="true" />}
             {option.label}
             {option.count !== undefined && (
-              <span className={cn('tabular-nums', active ? 'text-brand-text/80' : 'text-ink-faint')}>{option.count}</span>
+              <span className={cn('tabular-nums', 'text-ink-faint')}>{option.count}</span>
             )}
           </button>
         );

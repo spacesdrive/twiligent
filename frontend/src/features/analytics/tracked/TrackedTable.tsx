@@ -23,7 +23,7 @@ export default function TrackedTable({ filtered, selection, refreshingIds, onRef
             <TableHead className="w-10">
               <Checkbox checked={selection.allSelected} onCheckedChange={selection.toggleAll} aria-label="Select all shown videos" />
             </TableHead>
-            <TableHead className="sticky left-0 z-[1] bg-surface-raised">Content</TableHead>
+            <TableHead className="sticky left-0 z-[1] bg-surface">Content</TableHead>
             <TableHead className="hidden w-32 lg:table-cell">Category</TableHead>
             <TableHead className="hidden w-24 text-right sm:table-cell">Views</TableHead>
             <TableHead className="w-28 text-right">Likes</TableHead>

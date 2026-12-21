@@ -1,0 +1,98 @@
+import React from 'react';
+import { Info } from 'lucide-react';
+import { Skeleton } from '@/components/ui/skeleton';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { cn } from '@/lib/utils';
+import { trendTone } from '@/lib/library';
+
+export interface Figure {
+  label: string;
+  // null shows a dash: missing data is never shown as zero
+  value: React.ReactNode | null;
+  // a change in percent beside the value, coloured by whether it is good and read aloud with its direction
+  change?: number;
+  // what the change compares against, read by screen readers ("vs the previous 28 days")
+  changeComparison?: string;
+  upIsGood?: boolean;
+  // the comparison in words when there is no change: a share, a rank, a limit or a total
+  context?: React.ReactNode;
+  // the explanation behind the small mark: what is measured and over what
+  info?: string;
+}
+
+export interface FigureStripProps {
+  figures: Figure[];
+  loading?: boolean;
+  className?: string;
+  'aria-busy'?: boolean;
+}
+
+// a two-column grid lets five figures fit a phone, the strip's full width shows up to five at once
+const COLUMNS: Record<number, string> = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5' };
+
+function Change({ change, comparison, upIsGood }: { change: number; comparison?: string; upIsGood: boolean }) {
+  const tone = trendTone(change, upIsGood);
+  return (
+    <span
+      className={cn(
+        'text-small tabular-nums',
+        tone === 'good' && 'text-success',
+        tone === 'bad' && 'text-danger',
+        tone === 'neutral' && 'text-ink-faint',
+      )}
+    >
+      <span className="sr-only">{change >= 0 ? 'Up' : 'Down'} </span>
+      <span aria-hidden="true">{change > 0 ? '+' : change < 0 ? '-' : '+'}</span>
+      {Math.abs(change)}%
+      {comparison && <span className="sr-only"> {comparison}</span>}
+    </span>
+  );
+}
+
+// three to five equal columns with lines between them, one box for the whole row
+export default function FigureStrip({ figures, loading = false, className, ...props }: FigureStripProps) {
+  return (
+    <dl
+      aria-busy={props['aria-busy']}
+      className={cn(
+        'grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-divider',
+        'max-lg:[&>div:last-child:nth-child(odd)]:col-span-2',
+        COLUMNS[figures.length],
+        className,
+      )}
+    >
+      {figures.map(figure => (
+        <div key={figure.label} className="flex min-w-0 flex-col gap-2 bg-surface px-4 py-3">
+          <dt className="flex min-w-0 items-center gap-1 text-small text-ink-faint">
+            <span className="truncate" title={figure.label}>{figure.label}</span>
+            {figure.info && (
+              <Tooltip>
+                <TooltipTrigger
+                  render={<button type="button" aria-label={`What ${figure.label} means`} className="flex size-4 shrink-0 items-center justify-center rounded-full text-ink-faint hover:text-ink" />}
+                >
+                  <Info className="size-3.5 stroke-[1.75]" aria-hidden="true" />
+                </TooltipTrigger>
+                <TooltipContent>{figure.info}</TooltipContent>
+              </Tooltip>
+            )}
+          </dt>
+          <dd className="flex min-w-0 items-baseline gap-2">
+            {loading ? (
+              <Skeleton className="h-[22px] w-20" />
+            ) : (
+              <>
+                <span className="truncate text-figure font-medium text-ink tabular-nums">
+                  {figure.value ?? <span aria-label="Not available">-</span>}
+                </span>
+                {figure.change !== undefined && (
+                  <Change change={figure.change} comparison={figure.changeComparison} upIsGood={figure.upIsGood ?? true} />
+                )}
+                {figure.context && <span className="truncate text-small text-ink-faint">{figure.context}</span>}
+              </>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}

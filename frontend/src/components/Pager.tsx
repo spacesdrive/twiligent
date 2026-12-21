@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { pageRangeLabel } from '@/lib/library';
+import { cn } from '@/lib/utils';
 
 export interface PagerProps {
   page: number;
@@ -12,9 +13,10 @@ export interface PagerProps {
   noun?: string;
   // the element that holds the results; a page change moves focus there so the new page is read from the top
   resultsId?: string;
+  className?: string;
 }
 
-export default function Pager({ page, pageCount, onPageChange, total, shown, pageSize, noun = 'items', resultsId }: PagerProps) {
+export default function Pager({ page, pageCount, onPageChange, total, shown, pageSize, noun = 'items', resultsId, className }: PagerProps) {
   const label = pageRangeLabel({ page, pageCount, total, shown, pageSize, noun });
 
   const goTo = (next: number) => {
@@ -30,15 +32,15 @@ export default function Pager({ page, pageCount, onPageChange, total, shown, pag
 
   if (pageCount <= 1) {
     return (
-      <p role="status" aria-live="polite" className="text-center text-caption text-ink-faint">
+      <p role="status" aria-live="polite" className={cn('text-small text-ink-faint', className)}>
         {total > 0 ? label : ''}
       </p>
     );
   }
   return (
-    <nav aria-label="Pagination" className="flex flex-wrap items-center justify-between gap-3">
-      <p role="status" aria-live="polite" className="text-caption text-ink-faint">{label}</p>
-      <div className="flex items-center gap-1.5">
+    <nav aria-label="Pagination" className={cn('flex flex-1 flex-wrap items-center justify-between gap-3', className)}>
+      <p role="status" aria-live="polite" className="text-small text-ink-faint">{label}</p>
+      <div className="flex items-center gap-1">
         <Button variant="outline" size="icon-sm" onClick={() => goTo(1)} disabled={page <= 1} aria-label="First page">
           <ChevronsLeft />
         </Button>

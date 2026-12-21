@@ -15,7 +15,7 @@ export interface SortSelectProps {
 export default function SortSelect({ options, value, onChange }: SortSelectProps) {
   return (
     <Select value={value} onValueChange={next => { if (next) onChange(next as string); }} items={[...options]}>
-      <SelectTrigger className="h-(--control-h-lg) w-48" aria-label="Sort by"><SelectValue /></SelectTrigger>
+      <SelectTrigger className="min-w-40" aria-label="Sort by"><SelectValue /></SelectTrigger>
       <SelectContent>
         <SelectGroup>
           {options.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}

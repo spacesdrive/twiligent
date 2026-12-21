@@ -6,14 +6,16 @@ export interface SectionHeaderProps {
   description?: React.ReactNode;
   actions?: React.ReactNode;
   className?: string;
+  headingId?: string;
 }
 
-export default function SectionHeader({ title, description, actions, className }: SectionHeaderProps) {
+// heading 16, then 2 px, then one grey line; actions stand level with the description
+export default function SectionHeader({ title, description, actions, className, headingId }: SectionHeaderProps) {
   return (
-    <div className={cn('flex flex-wrap items-end justify-between gap-3', className)}>
-      <div className="min-w-0">
-        <h2 className="font-heading text-section font-semibold text-ink">{title}</h2>
-        {description && <p className="mt-0.5 max-w-prose text-small text-ink-muted">{description}</p>}
+    <div className={cn('flex flex-wrap items-end justify-between gap-x-4 gap-y-2', className)}>
+      <div className="min-w-0 flex-1">
+        <h2 id={headingId} className="font-heading text-section font-semibold text-ink">{title}</h2>
+        {description && <p className="mt-0.5 truncate text-sm text-ink-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
