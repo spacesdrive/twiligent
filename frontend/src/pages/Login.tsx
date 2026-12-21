@@ -334,7 +334,7 @@ export default function Login() {
       <main className="relative flex min-h-svh items-center justify-center p-4">
         <section
           aria-labelledby="login-title"
-          className="w-full max-w-[26rem] animate-in rounded-dialog border border-line bg-popover p-8 text-popover-foreground shadow-lg duration-(--duration-overlay) fade-in zoom-in-95 sm:p-9"
+          className="w-full max-w-[30rem] animate-in rounded-dialog border border-line bg-popover p-8 text-popover-foreground shadow-lg duration-(--duration-overlay) fade-in zoom-in-95 sm:p-9"
         >
           <div key={view} className="flex animate-in flex-col duration-200 fade-in">
             <Logo className="mx-auto h-7" />
