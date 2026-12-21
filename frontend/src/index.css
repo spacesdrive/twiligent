@@ -22,67 +22,67 @@
 :root {
   color-scheme: light;
 
-  /* Surfaces */
-  --surface: #F7F3EF;
+  /* Surfaces: a near-white page, the page list one step darker, table heads and wells one more */
+  --surface: #FDFDFD;
   --surface-raised: #FFFFFF;
-  --surface-sunken: #EFE8E3;
-  --surface-sidebar: #F3EEE9;
+  --surface-sunken: #F6F6F6;
+  --surface-sidebar: #F8F8F8;
   --surface-overlay: #FFFFFF;
   /* one grey scale from the text colour: chosen 5 percent, hover 3 percent */
   --surface-hover: color-mix(in oklab, var(--ink) 3%, transparent);
   --surface-selected: color-mix(in oklab, var(--ink) 5%, transparent);
-  --surface-wash: color-mix(in oklab, var(--ink) 4.3%, transparent);
+  --surface-wash: color-mix(in oklab, var(--ink) 4%, transparent);
 
   /* Lines */
   --line: color-mix(in oklab, var(--ink) 8%, var(--surface));
   --line-control: color-mix(in oklab, var(--ink) 12%, var(--surface));
-  --line-strong: #8C7E83;
+  --line-strong: #8A8A8A;
   --divider: color-mix(in oklab, var(--ink) 5%, var(--surface));
 
   /* Text */
-  --ink: #140E10;
+  --ink: #171717;
   /* second text and hints mix the text colour into the page, so they keep 4.5:1 on every surface in both themes */
   --ink-muted: color-mix(in srgb, var(--ink) 64%, var(--surface));
   --ink-faint: color-mix(in srgb, var(--ink) 62%, var(--surface));
   --ink-inverse: #FFFFFF;
 
   /* Chips and scrims drawn over photos and video stay dark in both themes */
-  --media-scrim: #0C0809;
+  --media-scrim: #0C0C0C;
   --on-media: #FFFFFF;
 
-  /* Brand accent */
-  --brand: #C11F2F;
-  --brand-hover: #9A1423;
-  --brand-soft: #FBE7E8;
-  --brand-text: #B01C2B;
+  /* The main button is solid ink, links and focus are the one blue; colour means status, kind or better and worse */
+  --brand: #171717;
+  --brand-hover: #333333;
+  --brand-soft: #F1F1F1;
+  --brand-text: #1F5BBF;
   --on-brand: #FFFFFF;
-  --afterglow: #E8A33D;
+  --afterglow: #E08A1A;
 
   /* Status */
-  --success: #1E7349;
-  --success-soft: #E2F3E9;
-  --warning: #7F4C00;
-  --warning-soft: #FCEFD9;
-  --danger: #B01C2B;
-  --danger-soft: #FBE7E8;
-  --info: #2C5A99;
-  --info-soft: #E5EDF8;
+  --success: #08773E;
+  --success-soft: #E6F3EC;
+  --warning: #B3440A;
+  --warning-soft: #FBF3E6;
+  --danger: #C8372D;
+  --danger-soft: #FCF0EF;
+  --info: #1F5BBF;
+  --info-soft: #EAF1FC;
 
-  --focus-ring: #C11F2F;
+  --focus-ring: #2A6FDB;
 
-  /* Data visualisation, in the brand series order */
-  --chart-1: #C11F2F;
-  --chart-2: #5F5357;
-  --chart-3: #B5761A;
-  --chart-4: #2C5A99;
-  --chart-5: #5E0B14;
+  /* Data visualisation: blue for YouTube with a deep blue for its Shorts, orange for Instagram */
+  --chart-1: #2A6FDB;
+  --chart-2: #6B6B6B;
+  --chart-3: #C9760F;
+  --chart-4: #0D8F6E;
+  --chart-5: #173F86;
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px #140e100f, 0 1px 3px #140e1014;
-  --shadow-md: 0 4px 12px #140e1014, 0 1px 3px #140e100f;
-  --shadow-lg: 0 16px 40px #140e101f;
+  --shadow-sm: 0 1px 3px rgb(23 23 23 / 0.08), 0 0 0 1px rgb(23 23 23 / 0.06);
+  --shadow-md: 0 12px 32px rgb(23 23 23 / 0.12), 0 2px 6px rgb(23 23 23 / 0.06), 0 0 0 1px rgb(23 23 23 / 0.06);
+  --shadow-lg: 0 12px 32px rgb(23 23 23 / 0.12), 0 2px 6px rgb(23 23 23 / 0.06), 0 0 0 1px rgb(23 23 23 / 0.06);
 
-  --fold-gradient: linear-gradient(120deg, #C11F2F 0%, #C11F2F 35%, #9A1423 70%, #5E0B14 100%);
+  --fold-gradient: linear-gradient(120deg, #171717 0%, #2B2B2B 60%, #3D3D3D 100%);
 
   /* Shape */
   --radius: 0.625rem;
@@ -167,43 +167,49 @@
 .dark {
   color-scheme: dark;
 
-  --surface: #140E10;
-  --surface-raised: #1F1719;
-  --surface-sunken: #0C0809;
-  --surface-sidebar: #1A1214;
-  --surface-overlay: #1F1719;
+  --surface: #161616;
+  --surface-raised: #1C1C1C;
+  --surface-sunken: #1D1D1D;
+  --surface-sidebar: #0F0F0F;
+  --surface-overlay: #1C1C1C;
+  --surface-hover: color-mix(in oklab, var(--ink) 4%, transparent);
+  --surface-selected: color-mix(in oklab, var(--ink) 8%, transparent);
 
-  --line-strong: #86777C;
+  --line: color-mix(in oklab, var(--ink) 11%, var(--surface));
+  --line-control: color-mix(in oklab, var(--ink) 16%, var(--surface));
+  --line-strong: #7A7A7A;
+  --divider: color-mix(in oklab, var(--ink) 7%, var(--surface));
 
-  --ink: #F5EFEB;
-  --ink-inverse: #140E10;
+  --ink: #F5F5F5;
+  --ink-faint: color-mix(in srgb, var(--ink) 60%, var(--surface));
+  --ink-inverse: #171717;
 
-  --brand: #C11F2F;
-  --brand-hover: #D93444;
-  --brand-soft: #3A1419;
-  --brand-text: #FF7A82;
-  --on-brand: #FFFFFF;
+  --brand: #F5F5F5;
+  --brand-hover: #D9D9D9;
+  --brand-soft: #262626;
+  --brand-text: #7FABF5;
+  --on-brand: #171717;
 
-  --success: #5FCB95;
-  --success-soft: #12301F;
-  --warning: #F2B65E;
-  --warning-soft: #3A2A12;
-  --danger: #FF7A82;
-  --danger-soft: #3A1419;
-  --info: #8DB3EC;
-  --info-soft: #16243A;
+  --success: #4CC38A;
+  --success-soft: #12291D;
+  --warning: #FFA066;
+  --warning-soft: #33291A;
+  --danger: #F08379;
+  --danger-soft: #3A1D1A;
+  --info: #7FABF5;
+  --info-soft: #17243A;
 
-  --focus-ring: #FF7A82;
+  --focus-ring: #7FABF5;
 
-  --chart-1: #D93444;
-  --chart-2: #B8ABAF;
-  --chart-3: #E8A33D;
-  --chart-4: #8DB3EC;
-  --chart-5: #B4626E;
+  --chart-1: #7FABF5;
+  --chart-2: #A3A3A3;
+  --chart-3: #F0A050;
+  --chart-4: #4CC3A0;
+  --chart-5: #3D6FC4;
 
-  --shadow-sm: 0 1px 2px #00000066;
-  --shadow-md: 0 4px 16px #00000080;
-  --shadow-lg: 0 16px 48px #000000a6;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(245 245 245 / 0.1);
+  --shadow-md: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(245 245 245 / 0.12);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(245 245 245 / 0.12);
 }
 
 @theme inline {
