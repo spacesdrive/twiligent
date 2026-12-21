@@ -335,7 +335,7 @@ export function XAxis({
   const tick = layout === "horizontal" ? tickHorizontal : undefined
   return (
     <XAxisPrimitive
-      className={cn("text-muted-foreground text-xs **:[text]:fill-muted-foreground", className)}
+      className={cn("text-small font-medium text-ink-faint **:[text]:fill-ink-faint", className)}
       interval={displayEdgeLabelsOnly ? "preserveStartEnd" : intervalType}
       tick={tick}
       ticks={ticks}
@@ -369,7 +369,7 @@ export function YAxis({
 
   return (
     <YAxisPrimitive
-      className={cn("text-muted-foreground text-xs **:[text]:fill-muted-foreground", className)}
+      className={cn("text-small font-medium text-ink-faint **:[text]:fill-ink-faint", className)}
       width={width ?? (layout === "horizontal" ? 48 : 80)}
       domain={domain}
       tick={tick}
@@ -387,9 +387,10 @@ export function CartesianGrid({ className, ...props }: CartesianGridPrimitivePro
   const { layout } = useChart()
   return (
     <CartesianGridPrimitive
-      className={cn("stroke-1 stroke-muted", className)}
+      className={cn("stroke-1 stroke-line", className)}
       horizontal={layout !== "vertical"}
       vertical={layout === "vertical"}
+      strokeDasharray="4 4"
       {...props}
     />
   )
@@ -460,7 +461,7 @@ export function ChartTooltipContent<TValue extends ValueType, TName extends Name
     <div
       ref={ref}
       className={cn(
-        "grid min-w-48 items-start rounded-lg bg-overlay/70 p-3 py-2 text-overlay-foreground text-xs ring ring-current/10 backdrop-blur-lg",
+        "grid min-w-40 items-start rounded-xl bg-surface-raised px-3 py-2 text-ink text-small shadow-md",
         className
       )}
     >
@@ -592,9 +593,9 @@ export function ChartLegendContent({
             key={key}
             id={key}
             className={cn(
-              "flex items-center gap-2 rounded-sm px-2 py-1 text-muted-foreground *:[svg]:-mx-0.5 *:[svg]:size-2.5 *:[svg]:shrink-0 *:[svg]:text-muted-foreground",
-              "data-selected:bg-secondary/70 data-selected:text-secondary-foreground",
-              "hover:bg-secondary/70 hover:text-secondary-foreground"
+              "flex h-7 max-w-40 items-center gap-2 rounded-row bg-surface-hover px-2 text-sm text-ink *:[svg]:-mx-0.5 *:[svg]:size-2.5 *:[svg]:shrink-0",
+              "data-selected:bg-surface-selected",
+              "hover:bg-surface-selected"
             )}
           >
             {itemConfig?.icon && !hideIcon ? (

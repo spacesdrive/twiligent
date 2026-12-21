@@ -120,7 +120,7 @@ export function AreaChart({
           stackOffset={type === "percent" ? "expand" : undefined}
           {...chartProps}
         >
-          {!hideGridLines && <CartesianGrid {...cartesianGridProps} strokeDasharray="3 3" />}
+          {!hideGridLines && <CartesianGrid strokeDasharray="4 4" {...cartesianGridProps} />}
           <XAxis
             className="**:[text]:fill-muted-foreground"
             hide={hideXAxis}

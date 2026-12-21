@@ -197,15 +197,15 @@ export default function StackedBars({ title, subtitle, unit, series, views, heig
           )}
         </div>
         {points.length > 0 && (
-          <div className="flex justify-between text-caption text-ink-faint tabular-nums">
+          <div className="flex justify-between text-small font-medium text-ink-faint tabular-nums">
             <span>{points[0].short}</span>
             <span>{points[points.length - 1].short}</span>
           </div>
         )}
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-caption text-ink-muted">
+        <ul className="flex flex-wrap gap-1.5">
           {series.map(item => (
-            <li key={item.label} className="flex items-center gap-1.5">
-              <i className="size-2 rounded-xs" style={{ backgroundColor: item.color }} aria-hidden="true" />
+            <li key={item.label} className="inline-flex h-7 max-w-40 items-center gap-2 rounded-row bg-surface-hover px-2 text-sm text-ink">
+              <i className="size-2 rounded-full" style={{ backgroundColor: item.color }} aria-hidden="true" />
               {item.label}
             </li>
           ))}
