@@ -15,7 +15,7 @@ export default function ChannelAnalytics() {
 
 **One component per file.** Small helper sub-components can live in the same file if they are only used in that one file and are not exported.
 
-**Typed props.** Every component that receives props declares a `<Component>Props` interface in the same file; export it only when another file needs it. Children are `React.ReactNode`, icons are `LucideIcon`. No PropTypes. See `docs/guidelines/TYPESCRIPT.md`.
+**Typed props.** Every component that receives props declares a `<Component>Props` interface in the same file; export it only when another file needs it. Children are `React.ReactNode`, icons are `AppIcon` from `@/components/icons`. No PropTypes. See `docs/guidelines/TYPESCRIPT.md`.
 
 ```tsx
 interface AccountCardProps {

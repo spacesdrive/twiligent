@@ -80,7 +80,8 @@ Semantic tokens (light / dark):
 
 ## Icons and Motion
 
-- **Icons:** the guidelines name Lucide at 1.75 stroke. On the website the owner chose the Solar set instead (2026-10-15), as Activepieces uses it: the bold style for things and places, the linear style (1.5 stroke, round caps) for small controls. Solar is by 480 Design under CC BY 4.0, credited in `THIRD_PARTY_NOTICES.md` at the repository root (the owner removed the footer credit line on 2026-10-15). Sizes stay 18px in buttons, 20px in navigation, 24px standalone, in the colour of the text beside them. The app keeps Lucide. No emoji.
+- **Icons:** the guidelines name Lucide at 1.75 stroke. Since ADR-057 (2026-12-22) the site and the app both use the Hugeicons free set at a 1.7 stroke, as the reference interface does, credited in `THIRD_PARTY_NOTICES.md`. Icons take the colour of the text beside them. No emoji.
+- **Type:** the kit names Sora and Manrope. Since ADR-057 every interface text is Geist at 500 and 600, with no 700 and no uppercase; the kit's font files stay in `frontend/public/fonts` but are not loaded.
 - **The fold:** elements enter by sliding 8 to 16px along the 60 degree diagonal while fading in, 220ms, `cubic-bezier(0.2, 0.8, 0.2, 1)`.
 - **Hover and press:** colour changes only, 150ms. No bounces, no spinning the mark.
 - **Reduced motion:** movement becomes a plain fade.

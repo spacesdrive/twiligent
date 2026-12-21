@@ -19,9 +19,8 @@ These rules apply to all generated code, documentation, UI copy, commit messages
 
 - Never use emoji as icons in UI.
 - Use SVG icons only.
-- In the app (`frontend/`), prefer Lucide React icons (`lucide-react`) at a 1.75 stroke. Platform logos (YouTube, Instagram) come from `components/brand/platform-icons.tsx`.
-- If Lucide does not have an appropriate icon, use another open-source SVG icon library (e.g. Heroicons, Radix Icons).
-- On the public site (`site/`), use the Solar icons (480 Design, CC BY 4.0, credited in `THIRD_PARTY_NOTICES.md`) generated into `site/src/components/icons.tsx`: the bold style for things and places, the linear style for small controls. Add an icon to the list in `site/build/genIcons.ts` and run `npm run icons --workspace site`. Platform logos on the site come from `site/src/components/marks.tsx`. The owner chose Solar for the site on 2026-10-15; the app keeps Lucide.
+- In the app (`frontend/`), use the Hugeicons free icons (`@hugeicons/core-free-icons`, MIT) through `frontend/src/components/icons.tsx`, which names each icon by its job and draws it at a 1.7 stroke and 16 px (ADR-057). Import icons from `@/components/icons`, never from the package; to add one, add a line to that module. Platform logos (YouTube, Instagram) come from `components/brand/platform-icons.tsx`.
+- On the public site (`site/`), use the same Hugeicons set through `site/src/components/icons.tsx`, which draws each icon at `1em` in the text colour. Add an icon by adding a line there. Platform logos on the site come from `site/src/components/marks.tsx`.
 - All icons in the same UI context must have consistent size, stroke width, spacing, and visual weight.
 
 ---
@@ -117,7 +116,7 @@ Maintain:
 - Consistent vertical rhythm (`flex flex-col gap-6` between sections)
 - Consistent containers (`SurfaceBox`, `MetricBox`) and design tokens only, no palette colours
 - Consistent loading states (`PageSkeleton`, `Skeleton`), empty states (`EmptyState`), field errors under their field (`FieldRow error`), load failures in place (`ErrorState`) and request failures in toasts (`showToast`)
-- Consistent icon usage (Lucide, 1.75 stroke)
+- Consistent icon usage (Hugeicons from `@/components/icons`, 1.7 stroke)
 - Consistent button variants (default for the main action, outline for secondary, ghost for tertiary)
 - Small, frequent deletes act at once with an Undo toast (`deleteWithUndo`); removing an account and deleting everything confirm with `ConfirmDialog`, with a way to confirm that needs no press and hold
 - Sentence case in all UI copy, and no exclamation marks
