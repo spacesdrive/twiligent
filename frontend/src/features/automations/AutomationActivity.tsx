@@ -12,6 +12,7 @@ import FilterChips from '@/components/FilterChips';
 import LiveStatus from '@/components/LiveStatus';
 import RelativeTime from '@/components/RelativeTime';
 import RowAction from '@/components/RowAction';
+import Section from '@/components/Section';
 import SurfaceBox from '@/components/SurfaceBox';
 import { EmptyState, ErrorState } from '@/components/StateViews';
 import { cn } from '@/lib/utils';
@@ -154,112 +155,113 @@ export default function AutomationActivity({ activity, accounts, rules }: Automa
   const accountItems = [{ value: ALL, label: 'All accounts' }, ...accounts.map(account => ({ value: account.accountId, label: `@${account.username}` }))];
   const ruleItems = [{ value: ALL, label: 'All rules' }, ...rules.map(rule => ({ value: rule.id, label: rule.name }))];
   return (
-    <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="font-heading text-section font-semibold text-ink">Activity</h2>
-          <p className="max-w-prose text-small text-ink-muted">Every comment received on an account with an active rule, and what happened to its private and public replies. The status filter follows the private reply.</p>
-        </div>
+    <Section
+      title="Activity"
+      description="Every comment received on an account with an active rule, and what happened to its private and public replies. The status filter follows the private reply."
+      actions={(
         <Button size="sm" variant="outline" onClick={activity.load} disabled={activity.loading}>
           <Refresh data-icon="inline-start" className={cn(activity.loading && 'animate-spin')} />
           {activity.loading ? 'Refreshing' : 'Refresh'}
         </Button>
-      </div>
-      <LiveStatus message={status} />
-      {activity.error && items.length > 0 && (
-        <Alert variant="destructive" role="alert">
-          <AlertCircle />
-          <AlertDescription><span className="sr-only">Error: </span>{activity.error} The list below is from the last successful load.</AlertDescription>
-          <AlertAction><Button size="sm" variant="outline" onClick={activity.load}>Try again</Button></AlertAction>
-        </Alert>
       )}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <FilterChips label="Status" options={FILTER_OPTIONS} value={filters.filter} onChange={value => setFilter('filter', value)} />
-        <div className="flex flex-wrap gap-2">
-          <Select value={filters.accountId || ALL} onValueChange={value => setFilter('accountId', !value || value === ALL ? '' : value)} items={accountItems}>
-            <SelectTrigger size="sm" className="w-44" aria-label="Account"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {accountItems.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Select value={filters.ruleId || ALL} onValueChange={value => setFilter('ruleId', !value || value === ALL ? '' : value)} items={ruleItems}>
-            <SelectTrigger size="sm" className="w-44" aria-label="Rule"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {ruleItems.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Select value={filters.period} onValueChange={value => value && setFilter('period', value as StatsPeriod)} items={PERIOD_OPTIONS}>
-            <SelectTrigger size="sm" className="w-40" aria-label="Period"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {PERIOD_OPTIONS.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
+    >
+      <div className="flex flex-col gap-3">
+        <LiveStatus message={status} />
+        {activity.error && items.length > 0 && (
+          <Alert variant="destructive" role="alert">
+            <AlertCircle />
+            <AlertDescription><span className="sr-only">Error: </span>{activity.error} The list below is from the last successful load.</AlertDescription>
+            <AlertAction><Button size="sm" variant="outline" onClick={activity.load}>Try again</Button></AlertAction>
+          </Alert>
+        )}
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <FilterChips label="Status" options={FILTER_OPTIONS} value={filters.filter} onChange={value => setFilter('filter', value)} />
+          <div className="flex flex-wrap gap-2">
+            <Select value={filters.accountId || ALL} onValueChange={value => setFilter('accountId', !value || value === ALL ? '' : value)} items={accountItems}>
+              <SelectTrigger size="sm" className="w-44" aria-label="Account"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {accountItems.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            <Select value={filters.ruleId || ALL} onValueChange={value => setFilter('ruleId', !value || value === ALL ? '' : value)} items={ruleItems}>
+              <SelectTrigger size="sm" className="w-44" aria-label="Rule"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {ruleItems.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+            <Select value={filters.period} onValueChange={value => value && setFilter('period', value as StatsPeriod)} items={PERIOD_OPTIONS}>
+              <SelectTrigger size="sm" className="w-40" aria-label="Period"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {PERIOD_OPTIONS.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
         </div>
-      </div>
-      <SurfaceBox content={false} className="overflow-hidden">
-        <Table aria-label="Reply activity" aria-busy={activity.loading || undefined}>
-          <TableHeader>
-            <TableRow>
-              <TableHead>When</TableHead>
-              <TableHead>Account</TableHead>
-              <TableHead>Comment</TableHead>
-              <TableHead>Rule</TableHead>
-              <TableHead>Replies</TableHead>
-              <TableHead className="text-right"><span className="sr-only">Actions</span></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {items.map(item => (
-              <ActivityRow
-                key={item.id}
-                item={item}
-                now={activity.checkedAt}
-                ruleName={ruleName(item.ruleId)}
-                username={username(item.accountId)}
-                retrying={activity.retrying?.id === item.id ? activity.retrying.action : null}
-                onRetry={handleRetry}
-                onRetryPublic={activity.retryPublic}
-              />
-            ))}
-            {items.length === 0 && (
-              <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={6}>
-                  {activity.loading
-                    ? <div className="flex items-center justify-center gap-2 py-8 text-small text-ink-muted"><Spinner className="size-5" />Loading activity</div>
-                    : activity.error
-                      ? <ErrorState title="The reply activity could not load" description={activity.error} onRetry={activity.load} />
-                      : <EmptyState compact icon={<History />} title="No activity for these filters" description="Comments appear here as Instagram sends them. Choose All, a longer period or all accounts to see more." />}
-                </TableCell>
+        <SurfaceBox content={false} className="overflow-hidden">
+          <Table aria-label="Reply activity" aria-busy={activity.loading || undefined}>
+            <TableHeader>
+              <TableRow>
+                <TableHead>When</TableHead>
+                <TableHead>Account</TableHead>
+                <TableHead>Comment</TableHead>
+                <TableHead>Rule</TableHead>
+                <TableHead>Replies</TableHead>
+                <TableHead className="text-right"><span className="sr-only">Actions</span></TableHead>
               </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </SurfaceBox>
-      {activity.nextBefore && (
-        <Button variant="outline" size="sm" className="self-center" onClick={activity.loadMore} disabled={activity.loadingMore}>
-          {activity.loadingMore && <Spinner className="size-4" />}
-          {activity.loadingMore ? 'Loading older activity' : 'Show older activity'}
-        </Button>
-      )}
-      <ConfirmDialog
-        open={Boolean(pendingResend)}
-        onOpenChange={open => { if (!open) setPendingResend(null); }}
-        icon={<Send />}
-        title="Send the private reply again?"
-        description={`Instagram did not confirm the first one, so it may have arrived. If it did, @${pendingResend?.fromUsername ?? 'this person'} gets the message twice. Check the conversation in Instagram first.`}
-        cancelLabel="Do not send"
-        confirmLabel="Send again"
-        onConfirm={() => {
-          if (pendingResend) activity.retry(pendingResend);
-          setPendingResend(null);
-        }}
-      />
-    </section>
+            </TableHeader>
+            <TableBody>
+              {items.map(item => (
+                <ActivityRow
+                  key={item.id}
+                  item={item}
+                  now={activity.checkedAt}
+                  ruleName={ruleName(item.ruleId)}
+                  username={username(item.accountId)}
+                  retrying={activity.retrying?.id === item.id ? activity.retrying.action : null}
+                  onRetry={handleRetry}
+                  onRetryPublic={activity.retryPublic}
+                />
+              ))}
+              {items.length === 0 && (
+                <TableRow className="hover:bg-transparent">
+                  <TableCell colSpan={6}>
+                    {activity.loading
+                      ? <div className="flex items-center justify-center gap-2 py-8 text-small text-ink-muted"><Spinner className="size-5" />Loading activity</div>
+                      : activity.error
+                        ? <ErrorState title="The reply activity could not load" description={activity.error} onRetry={activity.load} />
+                        : <EmptyState compact icon={<History />} title="No activity for these filters" description="Comments appear here as Instagram sends them. Choose All, a longer period or all accounts to see more." />}
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </SurfaceBox>
+        {activity.nextBefore && (
+          <Button variant="outline" size="sm" className="self-center" onClick={activity.loadMore} disabled={activity.loadingMore}>
+            {activity.loadingMore && <Spinner className="size-4" />}
+            {activity.loadingMore ? 'Loading older activity' : 'Show older activity'}
+          </Button>
+        )}
+        <ConfirmDialog
+          open={Boolean(pendingResend)}
+          onOpenChange={open => { if (!open) setPendingResend(null); }}
+          icon={<Send />}
+          title="Send the private reply again?"
+          description={`Instagram did not confirm the first one, so it may have arrived. If it did, @${pendingResend?.fromUsername ?? 'this person'} gets the message twice. Check the conversation in Instagram first.`}
+          cancelLabel="Do not send"
+          confirmLabel="Send again"
+          onConfirm={() => {
+            if (pendingResend) activity.retry(pendingResend);
+            setPendingResend(null);
+          }}
+        />
+      </div>
+    </Section>
   );
 }
