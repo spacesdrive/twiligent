@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import RelativeTime from '@/components/RelativeTime';
+import Section from '@/components/Section';
 import SurfaceBox from '@/components/SurfaceBox';
 import { EmptyState } from '@/components/StateViews';
 import { STATE_DISPLAY, uploadPercent } from './youtubeUploadData';
@@ -23,6 +24,11 @@ const BADGE: Record<StateTone, 'secondary' | 'success' | 'warning' | 'destructiv
 };
 const CANCELLABLE: YouTubeUploadState[] = ['queued', 'uploading', 'waiting_quota', 'needs_reconnect', 'failed', 'needs_review'];
 const RETRYABLE: YouTubeUploadState[] = ['failed', 'needs_review'];
+
+function uploadsDescription(count: number): string {
+  if (count === 0) return 'Queued videos appear here with their progress';
+  return `${count} ${count === 1 ? 'video' : 'videos'}, newest first`;
+}
 
 function UploadRow({ upload, busy, onAskCancel, onRetry }: { upload: YouTubeUploadSummary; busy: boolean; onAskCancel: () => void; onRetry: () => void }) {
   const display = STATE_DISPLAY[upload.state];
@@ -73,7 +79,8 @@ export default function YouTubeUploadList({ uploads, busyId, onCancel, onRetry }
   const [pending, setPending] = useState<YouTubeUploadSummary | null>(null);
 
   return (
-    <SurfaceBox title="Your uploads" headingLevel="h2" content={false}>
+    <Section title="Your uploads" description={uploadsDescription(uploads.length)}>
+    <SurfaceBox content={false}>
       {uploads.length === 0 ? (
         <EmptyState compact icon={<Upload />} title="No uploads yet" description="Queue a video above; it appears here with its progress." />
       ) : (
@@ -103,5 +110,6 @@ export default function YouTubeUploadList({ uploads, busyId, onCancel, onRetry }
         }}
       />
     </SurfaceBox>
+    </Section>
   );
 }

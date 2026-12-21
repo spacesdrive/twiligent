@@ -13,6 +13,7 @@ import { useCloudinaryConfig } from '../../hooks/use-cloudinary-config';
 import YouTubeComposer from './YouTubeComposer';
 import YouTubeUploadList from './YouTubeUploadList';
 import { useYouTubePublishing } from './useYouTubePublishing';
+import { youtubeUploadsTitle } from './youtubeUploadData';
 
 const DESCRIPTION = 'Upload videos and Shorts to your YouTube channels verified for publishing.';
 
@@ -27,15 +28,17 @@ export default function YouTubeUploads() {
       <div role="status" className="flex flex-col gap-6">
         <PageHeader title="YouTube uploads" description={DESCRIPTION} />
         <span className="sr-only">Loading YouTube uploads</span>
-        <Skeleton className="h-64 rounded-card" />
+        <Skeleton className="h-96 w-full max-w-[42rem] rounded-card" />
         <Skeleton className="h-40 rounded-card" />
       </div>
     );
   }
 
+  const title = youtube.error || !youtube.configured ? 'YouTube uploads' : youtubeUploadsTitle(youtube.uploads);
+
   return (
     <div className="flex flex-col gap-6">
-      <PageHeader title="YouTube uploads" description={DESCRIPTION} />
+      <PageHeader title={title} description={DESCRIPTION} />
 
       {youtube.error ? (
         <SurfaceBox><ErrorState title="YouTube uploads could not load" description={youtube.error} onRetry={() => { void youtube.reload(); }} /></SurfaceBox>
@@ -50,6 +53,7 @@ export default function YouTubeUploads() {
       ) : active.length === 0 ? (
         <SurfaceBox>
           <EmptyState
+            sample
             icon={<Check />}
             title={youtube.connections.length > 0 ? 'Your channel needs a new sign-in' : 'Verify a YouTube channel first'}
             description="On the Accounts page, choose Verify on the channel's card and sign in with the Google account that manages it. Twiligent can then upload to it, never change or delete videos already there."

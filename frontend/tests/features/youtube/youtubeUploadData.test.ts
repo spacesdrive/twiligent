@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  STATE_DISPLAY, anyActive, composerProblem, parseTags, readYouTubeReturn, uploadPercent,
+  STATE_DISPLAY, anyActive, composerProblem, parseTags, readYouTubeReturn, uploadPercent, youtubeUploadsTitle,
 } from '../../../src/features/youtube/youtubeUploadData.ts';
 import type { ComposerValues } from '../../../src/features/youtube/youtubeUploadData.ts';
 
@@ -47,4 +47,13 @@ test('the composer names the first missing field, including YouTube\'s required 
 test('the sign-in return is read from the fragment', () => {
   assert.deepEqual(readYouTubeReturn('#yt_code=abc&yt_state=s1'), { code: 'abc', state: 's1' });
   assert.equal(readYouTubeReturn('#ig_code=abc'), null);
+});
+
+test('the uploads title names what needs a person first, then what is moving, then what landed', () => {
+  assert.equal(youtubeUploadsTitle([]), 'YouTube uploads');
+  assert.equal(youtubeUploadsTitle([{ state: 'cancelled' }]), 'YouTube uploads');
+  assert.equal(youtubeUploadsTitle([{ state: 'done' }]), '1 upload is on YouTube');
+  assert.equal(youtubeUploadsTitle([{ state: 'done' }, { state: 'done' }]), '2 uploads are on YouTube');
+  assert.equal(youtubeUploadsTitle([{ state: 'done' }, { state: 'queued' }, { state: 'uploading' }]), '2 uploads are on the way to YouTube');
+  assert.equal(youtubeUploadsTitle([{ state: 'queued' }, { state: 'failed' }]), '1 upload needs your attention');
 });

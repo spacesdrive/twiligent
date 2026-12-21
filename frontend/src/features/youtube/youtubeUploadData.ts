@@ -108,3 +108,20 @@ export function readYouTubeReturn(hash: string): YouTubeOAuthReturn | null {
   const state = params.get('yt_state');
   return code && state ? { code, state } : null;
 }
+
+const NEEDS_ATTENTION: YouTubeUploadState[] = ['needs_reconnect', 'needs_review', 'failed'];
+
+function uploadsLabel(count: number, one: string, many: string): string {
+  return count === 1 ? `1 upload ${one}` : `${count} uploads ${many}`;
+}
+
+// the page title says what needs a person first, then what is moving, then what landed
+export function youtubeUploadsTitle(uploads: readonly Pick<YouTubeUploadSummary, 'state'>[]): string {
+  const stuck = uploads.filter(upload => NEEDS_ATTENTION.includes(upload.state)).length;
+  if (stuck > 0) return uploadsLabel(stuck, 'needs your attention', 'need your attention');
+  const moving = uploads.filter(upload => STATE_DISPLAY[upload.state].active).length;
+  if (moving > 0) return uploadsLabel(moving, 'is on the way to YouTube', 'are on the way to YouTube');
+  const done = uploads.filter(upload => upload.state === 'done').length;
+  if (done > 0) return uploadsLabel(done, 'is on YouTube', 'are on YouTube');
+  return 'YouTube uploads';
+}
