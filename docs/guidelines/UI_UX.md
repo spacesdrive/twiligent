@@ -97,7 +97,7 @@ Don't cite these as rules: "7 plus or minus 2" as a menu limit, the 400 ms figur
 
 ## Reference dashboard patterns
 
-The Activepieces platform dashboard was studied on 4 Nov 2026 in a signed-in browser, using read-only actions only. Its 27 pages were measured with Chrome DevTools, the same way `docs/design-reference.md` records the ElevenLabs reference. Take its structure and behaviour where Twiligent has no pattern of its own. Never take its colours, logo, typeface or wording, and never change a Twiligent token to match it.
+The Activepieces platform dashboard was studied on 4 Nov 2026 in a signed-in browser, using read-only actions only. Its 27 pages were measured with Chrome DevTools, the same way `docs/design-reference.md` records the ElevenLabs reference. Take its structure and behaviour where Twiligent has no pattern of its own. Never take its colours, logo, typeface or wording, and never change a Twiligent token to match it. The colours come from the owner's own Spotlit reference instead (ADR-056).
 
 | Pattern | What the reference does | How it maps here |
 |---|---|---|

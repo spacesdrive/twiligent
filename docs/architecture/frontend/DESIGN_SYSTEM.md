@@ -1,6 +1,6 @@
 # Frontend Design System
 
-The interface follows one rule: **structure** (layout, density, shapes, states, motion) comes from the measured layout system (ADR-055, `docs/design-reference.md` section 7), and **skin** (colour, type, logo, accent, copy voice) comes from the Twiligent brand kit in `frontend/public/`. Every value and its source is recorded in `docs/design-reference.md`.
+The interface follows one rule: **structure** (layout, density, shapes, states, motion) comes from the measured layout system (ADR-055, `docs/design-reference.md` section 7), and **skin** comes from two places: the colours from the owner's Spotlit reference (ADR-056), and the logo, type and copy voice from the Twiligent brand kit in `frontend/public/`. Every value and its source is recorded in `docs/design-reference.md`.
 
 ## Tokens
 
@@ -12,8 +12,8 @@ All tokens live in `frontend/src/index.css`: raw values on `:root` and `.dark`, 
 | Lines | `border-line`, `border-line-control`, `border-line-strong`, `border-divider` | Hairlines, control borders, text input borders (3:1), dividers inside boxes |
 | Text | `text-ink`, `text-ink-muted`, `text-ink-faint`, `text-ink-inverse` | All pass WCAG AA on every surface in both themes |
 | Media overlays | `bg-media-scrim` (with an opacity such as `/75`), `from-media-scrim/80`, `text-on-media` | Chips, scrims and buttons drawn over photos and video; the same in both themes, because the image behind them does not change with the theme |
-| Brand | `bg-brand`, `hover:bg-brand-hover`, `bg-brand-soft`, `text-brand-text`, `text-on-brand` | Red as text is always `text-brand-text` |
-| Status | `success`, `warning`, `danger`, `info`, each with `-soft` | Errors share the brand red, so they always carry an icon and the word "Error" |
+| Brand | `bg-brand`, `hover:bg-brand-hover`, `bg-brand-soft`, `text-brand-text`, `text-on-brand` | The brand fill is solid ink; `text-brand-text` is the one blue for links and chosen items |
+| Status | `success`, `warning`, `danger`, `info`, each with `-soft` | Status is the only colour in the interface; each still carries an icon or a word |
 | Charts | `var(--chart-1)` to `var(--chart-5)` via `lib/chart.ts` `SERIES` | Brand series order; platforms map to series in `lib/accounts.ts` |
 | Type | `font-heading` (Sora), `font-sans` (Manrope), `font-mono` (JetBrains Mono); `text-page-title` (and `text-display`) 20, `text-section` 16, `text-label` 14/600, `text-sm` 14/500, `text-small` 13, `text-caption` 12, `text-figure` 16, `text-metric` 18, `text-body` 16 | One 20 px line per page, the title; nothing larger. Interface text, cells, buttons and menus are `text-sm`; section descriptions `text-sm` in `text-ink-muted`; column names, hints and changes `text-small`; paragraphs of help and form inputs `text-body` (16 px) in `max-w-prose`. Weights 500 and 600 only, figures tabular everywhere. Show importance with weight and grey before size. Fonts are self-hosted from `frontend/public/fonts` and preloaded in `index.html` |
 | Radius | `rounded-row` 8, `rounded-control` 8, `rounded-field` 8, `rounded-menu` 12, `rounded-card` 14, `rounded-panel` 20, `rounded-dialog` 20, `rounded-pill` | Buttons, inputs and chips are rounded rectangles; badges keep the brand capsule |
