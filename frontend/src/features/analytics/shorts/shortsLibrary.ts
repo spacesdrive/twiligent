@@ -1,5 +1,6 @@
 import { VIEW_TIERS, filterByTier, matchesText } from '../../../lib/library.ts';
 import { fmtNum } from '../../../utils/formatters.ts';
+import { TOP_VIDEO_COUNT } from '../videos/videoLibrary.ts';
 import type { LibraryVideo } from '../videos/videoLibrary.ts';
 
 export type ShortsSortField = 'viewCount' | 'likeCount' | 'commentCount' | 'engagementRate' | 'publishedAt';
@@ -54,4 +55,11 @@ export function filterAndSortShorts(shorts: LibraryVideo[], { channelFilter, sea
 export function shortsDescription(loading: boolean, shortCount: number, channelCount: number): string {
   if (loading) return 'Loading Shorts from your channels';
   return `${fmtNum(shortCount)} Shorts across ${channelCount} channel${channelCount === 1 ? '' : 's'}`;
+}
+
+// the page title states the finding, not the page name
+export function shortsTitle(shortCount: number, views: number, topShare: number | null): string {
+  if (shortCount === 0) return 'No Shorts match these filters';
+  if (topShare === null) return `${fmtNum(shortCount)} Short${shortCount === 1 ? '' : 's'} with ${fmtNum(views)} views`;
+  return `Your top ${TOP_VIDEO_COUNT} Shorts bring ${topShare}% of all Shorts views`;
 }
