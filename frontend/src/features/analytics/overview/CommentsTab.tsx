@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import SurfaceBox from '@/components/SurfaceBox';
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import Num from '@/components/Num';
 import MetricAreaChart from '@/components/MetricAreaChart';
 import { EmptyState } from '@/components/StateViews';
@@ -12,7 +12,7 @@ import { CATEGORY_SERIES } from './overviewCharts.ts';
 import { pluralWord } from './overviewLabels.ts';
 import type { OverviewStats } from './useOverviewStats';
 
-const { comments: Comments, videos: Videos, instagram: Instagram, median: PerItem } = METRIC_ICONS;
+const { comments: Comments } = METRIC_ICONS;
 
 export interface CommentsTabProps {
   stats: OverviewStats;
@@ -23,12 +23,14 @@ export default function CommentsTab({ stats }: CommentsTabProps) {
   const { totalComments, totalContent } = summary;
   return (
     <>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <MetricBox icon={<Comments />} label="Total comments"    value={<Num value={totalComments} />}                 period="Loaded content" subtitle={totalComments > 0 ? 'Across all platforms' : 'Open an analytics page to load'} highlight />
-        <MetricBox icon={<Videos />}   label="YouTube comments"  value={<Num value={summary.ytComments} />}            period="Loaded videos"  subtitle={`${fmtPercent(summary.commentShare.youtube)} of all comments`} />
-        <MetricBox icon={<Instagram />} label="Instagram comments" value={<Num value={cacheTotals.igComments} />}      period="Loaded posts"   subtitle={`${fmtPercent(summary.commentShare.instagram)} of all comments`} />
-        <MetricBox icon={<PerItem />}  label="Comments per item" value={<Num value={summary.avgCommentsPerContent} />} subtitle={`Average across ${fmtNum(totalContent)} ${pluralWord(totalContent, 'item')}`} />
-      </div>
+      <FigureStrip
+        figures={[
+          { label: 'Total comments', value: <Num value={totalComments} />, context: totalComments > 0 ? 'across all platforms' : 'open an analytics page to load', info: 'Comments on the loaded content.' },
+          { label: 'YouTube comments', value: <Num value={summary.ytComments} />, context: `${fmtPercent(summary.commentShare.youtube)} of all comments`, info: 'Comments on the loaded videos.' },
+          { label: 'Instagram comments', value: <Num value={cacheTotals.igComments} />, context: `${fmtPercent(summary.commentShare.instagram)} of all comments`, info: 'Comments on the loaded posts.' },
+          { label: 'Comments per item', value: <Num value={summary.avgCommentsPerContent} />, context: `average across ${fmtNum(totalContent)} ${pluralWord(totalContent, 'item')}` },
+        ]}
+      />
 
       {totalComments === 0 ? (
         <SurfaceBox>
