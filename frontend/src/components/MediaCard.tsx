@@ -73,7 +73,7 @@ export default function MediaCard({
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-3">
         {title && <p className="line-clamp-2 text-small font-medium leading-snug text-ink" title={typeof title === 'string' ? title : undefined}>{title}</p>}
-        {meta && <div className="mt-auto flex items-center gap-3 text-caption text-ink-faint tabular-nums [&_svg]:size-3 [&_svg]:stroke-[1.75]">{meta}</div>}
+        {meta && <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-ink-faint tabular-nums [&_svg]:size-3 [&_svg]:stroke-[1.75]">{meta}</div>}
       </div>
     </Element>
   );

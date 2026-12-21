@@ -77,7 +77,7 @@ export default function FigureStrip({ figures, loading = false, className, ...pr
               </Tooltip>
             )}
           </dt>
-          <dd className="flex min-w-0 items-baseline gap-2">
+          <dd className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
             {loading ? (
               <Skeleton className="h-6 w-20" />
             ) : (
@@ -88,7 +88,7 @@ export default function FigureStrip({ figures, loading = false, className, ...pr
                 {figure.change !== undefined && (
                   <Change change={figure.change} comparison={figure.changeComparison} upIsGood={figure.upIsGood ?? true} />
                 )}
-                {figure.context && <span className="min-w-0 truncate text-small text-ink-faint" title={typeof figure.context === 'string' ? figure.context : undefined}>{figure.context}</span>}
+                {figure.context && <span className="min-w-0 text-small text-pretty text-ink-faint">{figure.context}</span>}
               </>
             )}
           </dd>
