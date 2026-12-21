@@ -4,6 +4,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import PageHeader from '@/components/PageHeader';
 import { useAppContext } from '../../context/AppContext';
 import { useServerSettings } from './useServerSettings';
+import SettingsSection from './SettingsSection';
 import AppearanceSection from './AppearanceSection';
 import PasswordSection from './PasswordSection';
 import ServerKeysSection from './ServerKeysSection';
@@ -38,8 +39,11 @@ export default function Settings() {
       <PageHeader title="Settings" description="Appearance, password, connections and setup guides" />
 
       <div className="flex flex-col gap-6">
-        <AppearanceSection />
-        <PasswordSection />
+        {/* both are personal, so they share a section and keep the page to six */}
+        <SettingsSection id="account" title="Appearance and password">
+          <AppearanceSection />
+          <PasswordSection />
+        </SettingsSection>
         <ServerKeysSection serverStatus={serverStatus} refreshAll={refreshAll} refreshingAll={refreshingAll} />
         <ClaudeSection />
         <SchedulingSection github={github} />

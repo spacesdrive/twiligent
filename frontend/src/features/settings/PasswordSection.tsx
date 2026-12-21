@@ -11,7 +11,6 @@ import { passwordErrorMessage } from '@/lib/authErrors';
 import type { AuthErrorLike } from '@/lib/authErrors';
 import { useAuth } from '../../context/AuthContext';
 import { useAppContext } from '../../context/AppContext';
-import SettingsSection from './SettingsSection';
 
 export default function PasswordSection() {
   const { user, updatePassword } = useAuth();
@@ -48,45 +47,45 @@ export default function PasswordSection() {
   }
 
   return (
-    <SettingsSection
+    <SurfaceBox
       id="password"
       title="Password"
-      description="Sign in with your email and a password. If you joined with Google, this adds a password to the same account."
+      headingLevel="h3"
+      subheader="Sign in with your email and a password. If you joined with Google, this adds a password to the same account."
+      className="scroll-mt-20"
     >
-      <SurfaceBox>
-        <form onSubmit={handleSave} noValidate className="flex flex-col gap-4">
-          {/* lets password managers save the new password against the right account */}
-          <input type="email" name="username" autoComplete="username" value={user?.email ?? ''} readOnly hidden />
-          <FieldRow label="New password" htmlFor="new-password" hint={`At least ${PASSWORD_MIN_LENGTH} characters.`} error={problem?.field === 'password' ? problem.message : undefined}>
-            <Input
-              id="new-password"
-              type="password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              autoComplete="new-password"
-              minLength={PASSWORD_MIN_LENGTH}
-              required
-              className="max-w-sm"
-            />
-          </FieldRow>
-          <FieldRow label="Confirm the new password" htmlFor="confirm-password" error={problem?.field === 'confirmation' ? problem.message : undefined}>
-            <Input
-              id="confirm-password"
-              type="password"
-              value={confirmation}
-              onChange={e => setConfirmation(e.target.value)}
-              autoComplete="new-password"
-              minLength={PASSWORD_MIN_LENGTH}
-              required
-              className="max-w-sm"
-            />
-          </FieldRow>
-          <Button type="submit" variant="outline" className="self-start" disabled={saving}>
-            {saving ? <Spinner className="size-4" /> : <Key data-icon="inline-start" />}
-            {saving ? 'Saving password' : 'Save password'}
-          </Button>
-        </form>
-      </SurfaceBox>
-    </SettingsSection>
+      <form onSubmit={handleSave} noValidate className="flex flex-col gap-4">
+        {/* lets password managers save the new password against the right account */}
+        <input type="email" name="username" autoComplete="username" value={user?.email ?? ''} readOnly hidden />
+        <FieldRow label="New password" htmlFor="new-password" hint={`At least ${PASSWORD_MIN_LENGTH} characters.`} error={problem?.field === 'password' ? problem.message : undefined}>
+          <Input
+            id="new-password"
+            type="password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            autoComplete="new-password"
+            minLength={PASSWORD_MIN_LENGTH}
+            required
+            className="max-w-sm"
+          />
+        </FieldRow>
+        <FieldRow label="Confirm the new password" htmlFor="confirm-password" error={problem?.field === 'confirmation' ? problem.message : undefined}>
+          <Input
+            id="confirm-password"
+            type="password"
+            value={confirmation}
+            onChange={e => setConfirmation(e.target.value)}
+            autoComplete="new-password"
+            minLength={PASSWORD_MIN_LENGTH}
+            required
+            className="max-w-sm"
+          />
+        </FieldRow>
+        <Button type="submit" variant="outline" className="self-start" disabled={saving}>
+          {saving ? <Spinner className="size-4" /> : <Key data-icon="inline-start" />}
+          {saving ? 'Saving password' : 'Save password'}
+        </Button>
+      </form>
+    </SurfaceBox>
   );
 }

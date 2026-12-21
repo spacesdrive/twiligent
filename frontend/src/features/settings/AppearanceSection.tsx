@@ -4,7 +4,6 @@ import SurfaceBox from '@/components/SurfaceBox';
 import SegmentedChoice from '@/components/SegmentedChoice';
 import { FieldRow } from '@/components/DetailPanel';
 import { useSmoothTheme } from '@/hooks/use-smooth-theme';
-import SettingsSection from './SettingsSection';
 
 type ThemeChoice = 'light' | 'dark' | 'system';
 
@@ -18,9 +17,8 @@ const THEMES = [
 export default function AppearanceSection() {
   const { theme, setTheme } = useSmoothTheme();
   return (
-    <SettingsSection id="appearance" title="Appearance" description="Choose a theme or follow your system setting.">
-      <SurfaceBox>
-        <FieldRow label="Theme" htmlFor="theme" group hint="System follows the light or dark setting of your device. The change applies at once.">
+    <SurfaceBox id="appearance" title="Appearance" headingLevel="h3" subheader="Choose a theme or follow your system setting." className="scroll-mt-20">
+      <FieldRow label="Theme" htmlFor="theme" group hint="System follows the light or dark setting of your device. The change applies at once.">
           <SegmentedChoice<ThemeChoice>
             name="theme"
             options={THEMES}
@@ -28,7 +26,6 @@ export default function AppearanceSection() {
             onChange={setTheme}
           />
         </FieldRow>
-      </SurfaceBox>
-    </SettingsSection>
+    </SurfaceBox>
   );
 }
