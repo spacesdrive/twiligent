@@ -49,9 +49,9 @@ export default function AccountCard({ acct, platform, refreshing, onRefresh, onD
         ))}
       </dl>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-ink-faint">
-        {acct.lastUpdated && <span>Updated <RelativeTime date={acct.lastUpdated} /></span>}
-      </div>
+      {acct.lastUpdated && (
+        <p className="text-small text-ink-faint">Updated <RelativeTime date={acct.lastUpdated} /></p>
+      )}
 
       {extra}
 
