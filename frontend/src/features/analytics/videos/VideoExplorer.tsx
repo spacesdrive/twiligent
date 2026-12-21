@@ -8,6 +8,7 @@ import PageHeader from '@/components/PageHeader';
 import FigureStrip from '@/components/FigureStrip';
 import type { Figure } from '@/components/FigureStrip';
 import FilterBar from '@/components/FilterBar';
+import PageSkeleton from '@/components/PageSkeleton';
 import Section from '@/components/Section';
 import Num from '@/components/Num';
 import SurfaceBox from '@/components/SurfaceBox';
@@ -142,23 +143,14 @@ export default function VideoExplorer() {
 
   if (loading) {
     return (
-      <>
-        <FilterBar actions={refreshButton}>
-          <Skeleton className="h-(--control-h-lg) w-full lg:w-60" />
-          <Skeleton className="h-(--control-h) w-40" />
-          <Skeleton className="h-(--control-h) w-32" />
-        </FilterBar>
-        <div className="flex flex-col gap-6">
-          <PageHeader title="Videos" description={meaning} />
-          <FigureStrip loading figures={FIGURE_LABELS.map(label => ({ label, value: null }))} />
-          <Section title="Uploads" description="Videos and Shorts published, newest on the right">
-            <Skeleton className="h-60 rounded-card" />
-          </Section>
-          <Section title="All videos" description="Loading">
-            <Skeleton className="h-96 rounded-card" />
-          </Section>
-        </div>
-      </>
+      <PageSkeleton header={<PageHeader title="Videos" description={meaning} />} actions={refreshButton} filters="library" figureLabels={FIGURE_LABELS}>
+        <Section title="Uploads" description="Videos and Shorts published, newest on the right">
+          <Skeleton className="h-60 rounded-card" />
+        </Section>
+        <Section title="All videos" description="Loading">
+          <Skeleton className="h-96 rounded-card" />
+        </Section>
+      </PageSkeleton>
     );
   }
 

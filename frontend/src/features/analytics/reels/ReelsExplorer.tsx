@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import PageHeader from '@/components/PageHeader';
 import FigureStrip from '@/components/FigureStrip';
 import FilterBar from '@/components/FilterBar';
+import PageSkeleton from '@/components/PageSkeleton';
 import Section from '@/components/Section';
 import SurfaceBox from '@/components/SurfaceBox';
 import Pager from '@/components/Pager';
@@ -96,22 +97,13 @@ export default function ReelsExplorer() {
 
   if (loading) {
     return (
-      <>
-        <FilterBar actions={refreshButton}>
-          <Skeleton className="h-(--control-h-lg) w-full lg:w-60" />
-          <Skeleton className="h-(--control-h) w-36" />
-          <Skeleton className="h-(--control-h) w-32" />
-        </FilterBar>
-        <div className="flex flex-col gap-6">
-          <PageHeader title="Instagram content" description={meaning} />
-          <FigureStrip loading figures={REELS_FIGURE_LABELS.map(label => ({ label, value: null }))} />
-          <Section title="All content" description="Loading">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-              {Array.from({ length: 10 }).map((_, i) => <Skeleton key={i} className="aspect-square rounded-card" />)}
-            </div>
-          </Section>
-        </div>
-      </>
+      <PageSkeleton header={<PageHeader title="Instagram content" description={meaning} />} actions={refreshButton} filters="library" figureLabels={REELS_FIGURE_LABELS}>
+        <Section title="All content" description="Loading">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+            {Array.from({ length: 10 }).map((_, i) => <Skeleton key={i} className="aspect-square rounded-card" />)}
+          </div>
+        </Section>
+      </PageSkeleton>
     );
   }
 

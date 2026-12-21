@@ -8,6 +8,7 @@ import PageHeader from '@/components/PageHeader';
 import FigureStrip from '@/components/FigureStrip';
 import type { Figure } from '@/components/FigureStrip';
 import FilterBar from '@/components/FilterBar';
+import PageSkeleton from '@/components/PageSkeleton';
 import Section from '@/components/Section';
 import Num from '@/components/Num';
 import SurfaceBox from '@/components/SurfaceBox';
@@ -94,22 +95,13 @@ export default function ShortsExplorer() {
 
   if (loading) {
     return (
-      <>
-        <FilterBar actions={refreshButton}>
-          <Skeleton className="h-(--control-h-lg) w-full lg:w-60" />
-          <Skeleton className="h-(--control-h) w-40" />
-          <Skeleton className="h-(--control-h) w-32" />
-        </FilterBar>
-        <div className="flex flex-col gap-6">
-          <PageHeader title="Shorts" description={meaning} />
-          <FigureStrip loading figures={FIGURE_LABELS.map(label => ({ label, value: null }))} />
-          <Section title="All Shorts" description="Loading">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
-              {Array.from({ length: 12 }).map((_, i) => <Skeleton key={i} className="aspect-[9/16] rounded-card" />)}
-            </div>
-          </Section>
-        </div>
-      </>
+      <PageSkeleton header={<PageHeader title="Shorts" description={meaning} />} actions={refreshButton} filters="library" figureLabels={FIGURE_LABELS}>
+        <Section title="All Shorts" description="Loading">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+            {Array.from({ length: 12 }).map((_, i) => <Skeleton key={i} className="aspect-[9/16] rounded-card" />)}
+          </div>
+        </Section>
+      </PageSkeleton>
     );
   }
 
