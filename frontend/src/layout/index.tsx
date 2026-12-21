@@ -9,6 +9,7 @@ import TopBar from './Header';
 import { routeTitle } from './navigation';
 import { documentTitle } from './routes';
 import { requestHeadingFocus } from './routeFocus';
+import { sidebarOpenFromCookie } from '@/lib/sidebarState';
 import type { ShellOutletContext } from './shellContext';
 import { useAppContext } from '../context/AppContext';
 import { useAuth } from '../context/AuthContext';
@@ -40,7 +41,7 @@ export default function AppShell() {
   }, [signOut, navigate]);
 
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={sidebarOpenFromCookie(document.cookie)} className="h-svh overflow-hidden">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-pill focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-ink-inverse"
@@ -48,10 +49,11 @@ export default function AppShell() {
         Skip to content
       </a>
       <AppSidebar categories={categories} onOpenPalette={openPalette} onSignOut={handleSignOut} />
-      <SidebarInset className="min-w-0">
+      <SidebarInset className="h-svh min-w-0 overflow-hidden">
         <TopBar onOpenPalette={openPalette} />
-        <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
-          <div className="mx-auto w-full max-w-(--content-max) px-4 py-6 sm:px-5">
+        {/* the content is the only part that scrolls; the page list and the title bar stay still */}
+        <main id="main-content" tabIndex={-1} className="min-h-0 flex-1 scroll-pt-(--focus-clearance) overflow-y-auto outline-none">
+          <div className="w-full px-(--page-pad) pt-(--page-top) pb-(--page-end)">
             <Suspense fallback={<PageSkeleton />}>
               <Outlet context={{ openPalette } satisfies ShellOutletContext} />
             </Suspense>
@@ -83,7 +85,8 @@ function useRouteAnnouncement() {
       return;
     }
     requestHeadingFocus();
-    document.getElementById('main-content')?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0 });
+    const main = document.getElementById('main-content');
+    main?.focus({ preventScroll: true });
+    main?.scrollTo({ top: 0 });
   }, [pathname]);
 }
