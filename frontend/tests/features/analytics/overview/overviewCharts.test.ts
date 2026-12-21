@@ -16,14 +16,20 @@ const categoryStats = [
 
 test('audience chart shortens names and counts subscribers and followers', () => {
   assert.deepEqual(audienceChartDataOf(groups), [
-    { name: 'A channel wi…', value: 10, type: 'youtube' },
-    { name: 'fold', value: 5, type: 'instagram' },
-    { name: 'Paper', value: 0, type: 'instagram' },
+    { key: 'youtube-0', name: 'A channel wi…', value: 10, type: 'youtube' },
+    { key: 'instagram-0', name: 'fold', value: 5, type: 'instagram' },
+    { key: 'instagram-1', name: 'Paper', value: 0, type: 'instagram' },
   ]);
 });
 
+test('a channel and an Instagram account with the same name keep separate points', () => {
+  const points = audienceChartDataOf({ youtube: [{ title: 'Kitchen' }], instagram: [{ title: 'Kitchen' }] });
+  assert.deepEqual(points.map(point => point.key), ['youtube-0', 'instagram-0']);
+  assert.deepEqual(points.map(point => point.name), ['Kitchen', 'Kitchen']);
+});
+
 test('the audience description names what each point counts, in full', () => {
-  const points = [{ name: 'Kitchen', value: 12345, type: 'youtube' as const }, { name: 'Fold', value: 40, type: 'instagram' as const }];
+  const points = [{ key: 'youtube-0', name: 'Kitchen', value: 12345, type: 'youtube' as const }, { key: 'instagram-0', name: 'Fold', value: 40, type: 'instagram' as const }];
   assert.equal(audienceDescription(points), 'Kitchen, YouTube subscribers: 12,345. Fold, Instagram followers: 40.');
   assert.equal(audienceDescription([]), 'No data yet.');
 });

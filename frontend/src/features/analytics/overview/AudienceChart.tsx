@@ -32,16 +32,19 @@ function renderAudienceDot({ cx, cy, payload, index }: DotItemDotProps) {
 }
 
 export default function AudienceChart({ data, legend }: AudienceChartProps) {
+  const nameOf = (key: unknown) => data.find(point => point.key === key)?.name ?? String(key);
   return (
     <>
       <ChartFigure label="Audience by account" description={audienceDescription(data)}>
         <AreaChart
           data={data.map(point => ({ ...point }))}
-          dataKey="name"
+          dataKey="key"
           config={CONFIG}
           containerHeight={260}
           legend={false}
-          tooltip={<ExactTooltip labelOf={audienceKind} />}
+          tooltip={<ExactTooltip labelOf={audienceKind} labelFormatter={nameOf} />}
+          // room for the last name: centred on the right edge it would overflow, and the axis would then hide every name but the first
+          xAxisProps={{ tickFormatter: nameOf, padding: { left: 0, right: 48 } }}
           valueFormatter={fmtNum}
           areaProps={{ type: 'monotone', dot: renderAudienceDot, activeDot: { r: 6 } }}
         />
