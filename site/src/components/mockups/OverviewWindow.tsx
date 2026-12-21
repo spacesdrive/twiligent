@@ -172,7 +172,7 @@ export function OverviewWindow({ className }: { className?: string }) {
                 </div>
                 <span className="flex gap-3 text-[10px] text-ink-muted">
                   <span className="flex items-center gap-1">
-                    <span className="size-2 rounded-full bg-accent" />
+                    <span className="size-2 rounded-full bg-info" />
                     YouTube
                   </span>
                   <span className="flex items-center gap-1">
@@ -209,7 +209,7 @@ export function OverviewWindow({ className }: { className?: string }) {
                       </div>
                       <span className="ml-5.5 h-1 overflow-hidden rounded-full bg-surface-sunken">
                         <span
-                          className={cn('grow-x block h-full rounded-full', i === 0 ? 'bg-accent' : 'bg-line-strong')}
+                          className={cn('grow-x block h-full rounded-full', i === 0 ? 'bg-info' : 'bg-line-strong')}
                           style={{ width: `${(account.audience / top) * 100}%`, ...delay(800 + i * 110) }}
                         />
                       </span>

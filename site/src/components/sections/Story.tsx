@@ -288,7 +288,7 @@ function Wire({ wire, progress }: { wire: WireLayout; progress: MotionValue<numb
         fill="none"
         strokeWidth="1.5"
         strokeLinecap="round"
-        className={wire.accent ? 'stroke-accent' : 'stroke-line-strong'}
+        className={wire.accent ? 'stroke-info' : 'stroke-line-strong'}
         style={{ pathLength: length, opacity: shown }}
       />
       <motion.circle

@@ -30,7 +30,7 @@ export function YouTubeStudioWindow() {
         {bars.map((h, i) => (
           <span
             key={i}
-            className={cn('flex-1 rounded-t-sm', i === bars.length - 1 ? 'bg-accent/70' : 'bg-line-strong/40')}
+            className={cn('flex-1 rounded-t-sm', i === bars.length - 1 ? 'bg-info/70' : 'bg-line-strong/40')}
             style={{ height: `${h}%` }}
           />
         ))}
@@ -68,7 +68,7 @@ export function InstagramWindow() {
             key={i}
             className={cn(
               'aspect-square rounded-sm',
-              i % 3 === 0 ? 'bg-accent/25' : i % 3 === 1 ? 'bg-afterglow/30' : 'bg-surface-sunken',
+              i % 3 === 0 ? 'bg-info/25' : i % 3 === 1 ? 'bg-afterglow/30' : 'bg-surface-sunken',
             )}
           />
         ))}

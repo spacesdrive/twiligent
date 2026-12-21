@@ -29,7 +29,7 @@ export interface AreaChartProps {
 }
 
 const TONES: Record<ChartTone, { stroke: string; fill: string; color: string }> = {
-  accent: { stroke: 'stroke-accent', fill: 'fill-accent', color: 'var(--accent)' },
+  accent: { stroke: 'stroke-info', fill: 'fill-info', color: 'var(--info)' },
   afterglow: { stroke: 'stroke-afterglow', fill: 'fill-afterglow', color: 'var(--color-afterglow)' },
 };
 
