@@ -32,7 +32,15 @@ export default function PageHeader({
   className,
 }: PageHeaderProps) {
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const liveRef = useRef<HTMLParagraphElement>(null);
+  const shownTitle = useRef<string | null>(null);
   useEffect(() => { takeHeadingFocus(headingRef.current); }, []);
+  // a title that states a finding changes with the filters; focus reads the first one, this reads the ones after it
+  useEffect(() => {
+    const text = headingRef.current?.textContent ?? '';
+    if (shownTitle.current !== null && text !== shownTitle.current && liveRef.current) liveRef.current.textContent = text;
+    shownTitle.current = text;
+  }, [title]);
   return (
     <header className={cn('flex flex-col gap-2', className)}>
       {back && (
@@ -61,6 +69,7 @@ export default function PageHeader({
               {title}
             </h1>
             {description && <div className="mt-1 max-w-prose text-sm text-ink-muted">{description}</div>}
+            <p ref={liveRef} className="sr-only" aria-live="polite" aria-atomic="true" />
           </div>
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
