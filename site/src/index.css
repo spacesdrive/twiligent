@@ -39,13 +39,16 @@
   --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
+  /* the reference's corners: 8 px controls, 14 px cards, 20 px panels */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-panel: 32px;
+  --radius-md: 8px;
+  --radius-control: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 14px;
+  --radius-card: 14px;
+  --radius-panel: 20px;
 
-  --ease-fold: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-fold: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-panel: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
