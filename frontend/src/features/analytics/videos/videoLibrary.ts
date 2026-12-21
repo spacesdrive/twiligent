@@ -143,3 +143,49 @@ export function videosDescription(loading: boolean, videoCount: number, channelC
   if (loading) return 'Loading videos from your channels';
   return `${fmtNum(videoCount)} videos across ${channelCount} channel${channelCount === 1 ? '' : 's'}`;
 }
+
+// the title measures how much of the views the most viewed videos carry; ten is a page of a typical library
+export const TOP_VIDEO_COUNT = 10;
+
+export interface VideoInsights {
+  medianViews: number | null;
+  // percent of all views that the most viewed videos earn, or null when there is nothing to compare
+  topShare: number | null;
+  // likes as a percent of views, one decimal
+  likeRate: number | null;
+  commentsPerThousandViews: number | null;
+}
+
+function oneDecimal(value: number): number {
+  return Math.round(value * 10) / 10;
+}
+
+// each figure gets a comparison, so a number is never shown alone; null when the data cannot support one
+export function videoInsightsOf(videos: Pick<YouTubeVideo, 'viewCount' | 'likeCount' | 'commentCount'>[]): VideoInsights {
+  const views = videos.map(video => video.viewCount || 0).sort((a, b) => b - a);
+  const totalViews = views.reduce((total, value) => total + value, 0);
+  const middle = Math.floor(views.length / 2);
+  const medianViews = views.length === 0 ? null
+    : views.length % 2 ? views[middle] : Math.round((views[middle - 1] + views[middle]) / 2);
+  const topViews = views.slice(0, TOP_VIDEO_COUNT).reduce((total, value) => total + value, 0);
+  const likes = videos.reduce((total, video) => total + (video.likeCount || 0), 0);
+  const comments = videos.reduce((total, video) => total + (video.commentCount || 0), 0);
+  return {
+    medianViews,
+    topShare: views.length > TOP_VIDEO_COUNT && totalViews > 0 ? Math.round((topViews / totalViews) * 100) : null,
+    likeRate: totalViews > 0 ? oneDecimal((likes / totalViews) * 100) : null,
+    commentsPerThousandViews: totalViews > 0 ? oneDecimal((comments / totalViews) * 1000) : null,
+  };
+}
+
+// the page title states the finding, not the page name
+export function videosTitle(videoCount: number, views: number, topShare: number | null): string {
+  if (videoCount === 0) return 'No videos match these filters';
+  if (topShare === null) return `${fmtNum(videoCount)} video${videoCount === 1 ? '' : 's'} with ${fmtNum(views)} views`;
+  return `Your top ${TOP_VIDEO_COUNT} videos bring ${topShare}% of all views`;
+}
+
+// a share that rounds to zero while something was counted reads as "<0.1%", never as none
+export function shareLabel(rate: number, count: number): string {
+  return rate === 0 && count > 0 ? '<0.1%' : `${rate}%`;
+}
