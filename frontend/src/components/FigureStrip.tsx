@@ -4,6 +4,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { trendTone } from '@/lib/library';
+import { figureColumns } from '@/lib/figureStrip';
 
 export interface Figure {
   label: string;
@@ -27,8 +28,14 @@ export interface FigureStripProps {
   'aria-busy'?: boolean;
 }
 
-// a two-column grid lets five figures fit a phone, the strip's full width shows up to five at once
-const COLUMNS: Record<number, string> = { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4', 5: 'lg:grid-cols-5' };
+// a two-column grid lets five figures fit a phone; on wider screens each column count draws its own lines between columns and rows
+const COLUMNS: Record<number, string> = {
+  1: 'lg:grid-cols-1 lg:[&>div:nth-child(n+2)]:border-t',
+  2: 'lg:grid-cols-2 lg:[&>div:not(:nth-child(2n+1))]:border-l lg:[&>div:nth-child(n+3)]:border-t',
+  3: 'lg:grid-cols-3 lg:[&>div:not(:nth-child(3n+1))]:border-l lg:[&>div:nth-child(n+4)]:border-t',
+  4: 'lg:grid-cols-4 lg:[&>div:not(:nth-child(4n+1))]:border-l lg:[&>div:nth-child(n+5)]:border-t',
+  5: 'lg:grid-cols-5 lg:[&>div:not(:nth-child(5n+1))]:border-l lg:[&>div:nth-child(n+6)]:border-t',
+};
 
 function Change({ change, comparison, upIsGood }: { change: number; comparison?: string; upIsGood: boolean }) {
   const tone = trendTone(change, upIsGood);
@@ -57,8 +64,7 @@ export default function FigureStrip({ figures, loading = false, className, ...pr
       className={cn(
         'grid grid-cols-2 overflow-hidden rounded-card bg-surface-raised shadow-sm',
         'max-lg:[&>div:last-child:nth-child(odd)]:col-span-2 max-lg:[&>div:nth-child(even)]:border-l max-lg:[&>div]:border-b max-lg:[&>div:last-child]:border-b-0 max-lg:[&>div:nth-last-child(2):nth-child(odd)]:border-b-0',
-        'lg:[&>div:not(:first-child)]:border-l',
-        COLUMNS[figures.length],
+        COLUMNS[figureColumns(figures.length)],
         className,
       )}
     >
