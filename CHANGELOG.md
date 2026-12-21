@@ -7,6 +7,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.12.0] - 2026-12-22
+
+The app and the website take a new look: a calmer neutral palette, the Geist typeface, a new icon set and a measured layout. What an instance owner must do: nothing; deploy as usual.
+
+### Changed
+
+- Every page sits on one measured layout: a 232 px page list that stays put and remembers whether it is open, a 48 px title bar, 20 px content padding, one 20 px title per page and sections that read heading, description, then box (#202, #203)
+- The Videos page leads with what the numbers say, such as the share of views your top ten videos bring, shows four figures with a comparison each, and lists every video under "All videos"; the tier chips became one dropdown (#204)
+- Both themes of the app and the website use a neutral palette: near-white and near-black grounds, solid black (white in dark mode) main buttons, one blue for links, focus and the first chart series, and a separate red for errors. The logo keeps its colours (#207)
+- Every interface text is set in Geist, and every icon comes from the Hugeicons set, in the app and on the website (#208)
+- Charts draw dashed grid lines, larger axis labels, a raised tooltip and legend chips; the figure strip sits on one lifted box with larger figures; secondary buttons and filter menus are raised instead of outlined (#208)
+
 ## [3.11.0] - 2026-11-20
 
 Claude can upload images and videos from your computer. What an instance owner must do: nothing; deploy as usual.
