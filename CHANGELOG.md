@@ -7,6 +7,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.13.2] - 2026-12-22
+
+Screen readers now hear a page title that changes, and the shared page parts are built once. What an instance owner must do: nothing; deploy as usual.
+
+### Changed
+
+- A page title that changes after the page opens, such as Instagram publishing once its posts load, is read out by screen readers (#213)
+- A figure strip with more than five figures wraps into even rows of three to five instead of squeezing into one (#213)
+- Every filter and sort dropdown, and the loading state of every analytics page, now comes from one shared component, so they look and behave the same everywhere (#213)
+
 ## [3.13.1] - 2026-12-22
 
 The last pages that broke the layout rules now follow them, and a few phone-width problems are fixed. What an instance owner must do: nothing; deploy as usual.
