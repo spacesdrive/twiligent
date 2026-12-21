@@ -41,7 +41,7 @@ export default function DocsLayout() {
       <ScrollManager />
       <a
         href="#doc-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-surface-raised focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-control focus:bg-surface-raised focus:px-4 focus:py-2"
       >
         Skip to content
       </a>
@@ -49,7 +49,7 @@ export default function DocsLayout() {
         <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 md:px-8">
           <Link to="/docs" aria-label="Twiligent docs home" className="flex shrink-0 items-center gap-2">
             <Logo className="h-6" />
-            <span className="rounded-full bg-surface-sunken px-2 py-0.5 text-xs font-semibold text-ink-muted">
+            <span className="rounded-md bg-surface-sunken px-1.5 py-0.5 text-xs font-medium text-ink-muted">
               Docs
             </span>
           </Link>
@@ -59,14 +59,14 @@ export default function DocsLayout() {
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink lg:flex"
+              className="hidden h-9 items-center gap-2 rounded-control px-3 text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-surface-sunken hover:text-ink lg:flex"
             >
               <GitHubIcon className="size-4" />
               GitHub
             </a>
             <Link
               to="/"
-              className="hidden rounded-full px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink lg:block"
+              className="hidden h-9 items-center rounded-control px-3 text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-surface-sunken hover:text-ink lg:flex"
             >
               Twiligent home
             </Link>
@@ -91,7 +91,7 @@ export default function DocsLayout() {
                 to={first.slug ? `/docs/${first.slug}` : '/docs'}
                 aria-current={t.id === tab.id ? 'true' : undefined}
                 className={cn(
-                  'border-b-2 pb-3 text-[15px] font-medium transition-colors',
+                  'border-b-2 pb-3 text-sm font-medium transition-colors duration-150',
                   t.id === tab.id ? 'border-accent text-ink' : 'border-transparent text-ink-muted hover:text-ink',
                 )}
               >
@@ -108,7 +108,7 @@ export default function DocsLayout() {
             aria-label="Open the docs menu"
             aria-expanded={drawer}
             aria-controls="docs-menu"
-            className="flex size-9 items-center justify-center rounded-md text-ink hover:bg-surface-sunken"
+            className="flex size-9 items-center justify-center rounded-control text-ink transition-colors duration-150 hover:bg-surface-sunken"
           >
             <HamburgerMenu className="size-5" />
           </button>
@@ -138,9 +138,9 @@ export default function DocsLayout() {
                 autoFocus
                 onClick={() => setDrawer(false)}
                 aria-label="Close the docs menu"
-                className="flex size-9 items-center justify-center rounded-md text-ink hover:bg-surface-sunken"
+                className="flex size-9 items-center justify-center rounded-control text-ink transition-colors duration-150 hover:bg-surface-sunken"
               >
-                <CloseCircle className="size-6" />
+                <CloseCircle className="size-5" />
               </button>
             </div>
             <Search className="px-3" />
@@ -154,10 +154,10 @@ export default function DocsLayout() {
                     onClick={() => setDrawer(false)}
                     aria-current={t.id === tab.id ? 'true' : undefined}
                     className={cn(
-                      'rounded-full px-3 py-1 text-sm',
+                      'flex h-8 items-center rounded-control px-3 text-sm font-medium',
                       t.id === tab.id
-                        ? 'bg-accent-soft font-medium text-accent-text'
-                        : 'bg-surface-sunken text-ink-muted',
+                        ? 'bg-accent-soft text-ink'
+                        : 'text-ink-muted hover:bg-surface-sunken',
                     )}
                   >
                     {t.label}
