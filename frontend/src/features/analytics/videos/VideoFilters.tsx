@@ -1,4 +1,4 @@
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import FilterSelect from '@/components/FilterSelect';
 import SearchField from '@/components/SearchField';
 import SortSelect from '@/components/SortSelect';
 import type { SortOption } from '@/components/SortSelect';
@@ -14,21 +14,8 @@ export interface ChannelSelectProps {
 }
 
 export function ChannelSelect({ channels, value, onChange }: ChannelSelectProps) {
-  return (
-    <Select
-      value={value}
-      onValueChange={next => { if (next) onChange(next as string); }}
-      items={[{ value: 'all', label: 'All channels' }, ...channels.map(channel => ({ value: channel.id, label: channel.title }))]}
-    >
-      <SelectTrigger className="min-w-40 max-w-56" aria-label="Channel"><SelectValue /></SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectItem value="all">All channels</SelectItem>
-          {channels.map(channel => <SelectItem key={channel.id} value={channel.id}>{channel.title}</SelectItem>)}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  );
+  const choices = [{ value: 'all', label: 'All channels' }, ...channels.map(channel => ({ value: channel.id, label: channel.title }))];
+  return <FilterSelect label="Channel" className="min-w-40 max-w-56" choices={choices} value={value} onChange={onChange} />;
 }
 
 export interface VideoFiltersProps {
@@ -53,16 +40,7 @@ export interface TierSelectProps {
 
 // a dropdown instead of chips, so the whole filter row fits the 48 px filter bar
 export function TierSelect({ value, onChange }: TierSelectProps) {
-  return (
-    <Select value={value} onValueChange={next => { if (next) onChange(next as string); }} items={[...VIEW_TIERS]}>
-      <SelectTrigger className="min-w-32" aria-label="Views"><SelectValue /></SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {VIEW_TIERS.map(tier => <SelectItem key={tier.value} value={tier.value}>{tier.label}</SelectItem>)}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  );
+  return <FilterSelect label="Views" className="min-w-32" choices={VIEW_TIERS} value={value} onChange={onChange} />;
 }
 
 // the filters of the Videos filter bar, left to right: search, channel, views, sort, layout
