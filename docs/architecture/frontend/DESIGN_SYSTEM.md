@@ -30,11 +30,13 @@ Shared components live in `frontend/src/components/`. Reach for these before wri
 
 | Component | Use it for |
 |---|---|
-| `PageHeader` | The one title block per page: optional back link, eyebrow, avatar media, description and actions |
+| `PageHeader` | The one title block per page: optional back link, eyebrow, avatar media, description and actions; a title that changes after the page opens is read out through a polite live region |
 | `SurfaceBox` | The one box: 14 px corner, hairline, page background, no shadow. Optional 48 px header with a 14 px title, `subheader` and `secondary` controls, a 16 px body, and an optional 40 px `footer` (a legend, a pager). The title is an `h2` (pass `headingLevel="h3"` inside a section), and a `Table` inside takes its accessible name from it. Never put one inside another |
 | `Section`, `SectionHeader` | Every group of content on a page: a 16 px heading, one grey line of description, optional `tabs`, then the card 14 px below; `actions` stand level with the description. Sections are 24 px apart, at most six per page |
-| `FigureStrip` | The page's headline figures: three to five equal columns in one box, label, value and its comparison (`change` or `context`), a dash for missing data, and an explanation behind a small mark (`info`) |
-| `FilterBar` | The 48 px bar under the title bar on a page that filters: filters on the left, page actions on the right, the main button last; it stays put while the content scrolls and wraps on phones |
+| `FigureStrip` | The page's headline figures: three to five equal columns in one box (`figureColumns` in `lib/figureStrip.ts` wraps a longer strip into even rows), label, value and its comparison (`change` or `context`), a dash for missing data, and an explanation behind a small mark (`info`) |
+| `FilterBar` | The 48 px bar under the title bar on a page that filters: filters on the left, page actions on the right, the main button last; it stays put while the content scrolls and wraps on phones; a page with nothing to filter passes only `actions` |
+| `FilterSelect` | The one filter dropdown for filter bars and tables, named for screen readers by `label`; `SortSelect` is a `FilterSelect` named Sort by |
+| `PageSkeleton` | The loading page of the analytics pages: filter bar placeholders (`library` or `tabs`), the real `PageHeader`, the figure strip with its labels, then the page's sections in their loading state |
 | `MetricBox` | A single metric: icon, label, tabular value, one line of context. `highlight` marks the page's lead metric, `period` states the time frame, and `upIsGood` colours a trend by whether it is good (read aloud as "Up 12%"). A number, a formatted string or a `Num` as the value rolls with `RollingNumber` when it changes. Icons come from `lib/metricIcons.ts`, one meaning each |
 | `MetricDetails` | The secondary figures of a page as a compact list, so the tile row keeps a few headline numbers |
 | `ListRow`, `RankNumber` | Dense clickable rows and mono rank numbers |
