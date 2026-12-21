@@ -3,6 +3,7 @@ import { PlayCircle } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import SurfaceBox from '@/components/SurfaceBox';
+import Section from '@/components/Section';
 import MetricAreaChart from '@/components/MetricAreaChart';
 import RelativeTime from '@/components/RelativeTime';
 import Num from '@/components/Num';
@@ -58,38 +59,42 @@ export default function CategoryYouTubeSection({ items }: CategoryYouTubeSection
   const sorted = useMemo(() => sortedByViews(items), [items]);
   const chartData = chartDataOf(sorted, 'views', item => item.viewCount ?? 0);
   return (
-    <section className="flex flex-col gap-4">
+    <>
       {chartData.length > 1 && (
-        <SurfaceBox title="Video views" subheader={`Top ${chartData.length} videos in this category ranked by views`}>
-          <MetricAreaChart
-            data={chartData}
-            dataKey="views"
-            label="Views"
-            title="Video views"
-            description={rankingSummary(pointsOf(chartData, 'name', 'views'), fmtNumFull, 'views')}
-            color={PLATFORM_META.youtube.series}
-            height={260}
-          />
-        </SurfaceBox>
+        <Section title="Video views" description={`Top ${chartData.length} videos in this category ranked by views`}>
+          <SurfaceBox>
+            <MetricAreaChart
+              data={chartData}
+              dataKey="views"
+              label="Views"
+              title="Video views"
+              description={rankingSummary(pointsOf(chartData, 'name', 'views'), fmtNumFull, 'views')}
+              color={PLATFORM_META.youtube.series}
+              height={260}
+            />
+          </SurfaceBox>
+        </Section>
       )}
-      <SurfaceBox title="All videos in this category" content={false} className="overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="w-10 text-right">#</TableHead>
-              <TableHead>Video</TableHead>
-              <TableHead className="w-32 text-right">Views</TableHead>
-              <TableHead className="hidden w-24 text-right sm:table-cell">Likes</TableHead>
-              <TableHead className="hidden w-24 text-right sm:table-cell">Comments</TableHead>
-              <TableHead className="hidden w-28 text-right md:table-cell">Fetched</TableHead>
-              <TableHead className="w-10"><span className="sr-only">Open</span></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {sorted.map((item, i) => <VideoRow key={item.id} item={item} rank={i + 1} />)}
-          </TableBody>
-        </Table>
-      </SurfaceBox>
-    </section>
+      <Section title="All videos in this category" description={`${sorted.length} ${sorted.length === 1 ? 'video' : 'videos'}, most viewed first`}>
+        <SurfaceBox content={false} className="overflow-hidden">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="w-10 text-right">#</TableHead>
+                <TableHead>Video</TableHead>
+                <TableHead className="w-32 text-right">Views</TableHead>
+                <TableHead className="hidden w-24 text-right sm:table-cell">Likes</TableHead>
+                <TableHead className="hidden w-24 text-right sm:table-cell">Comments</TableHead>
+                <TableHead className="hidden w-28 text-right md:table-cell">Fetched</TableHead>
+                <TableHead className="w-10"><span className="sr-only">Open</span></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {sorted.map((item, i) => <VideoRow key={item.id} item={item} rank={i + 1} />)}
+            </TableBody>
+          </Table>
+        </SurfaceBox>
+      </Section>
+    </>
   );
 }

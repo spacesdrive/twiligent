@@ -16,7 +16,7 @@ export interface TrackedTableProps {
 
 export default function TrackedTable({ filtered, selection, refreshingIds, onRefresh, onEdit, onDelete }: TrackedTableProps) {
   return (
-    <SurfaceBox title="Tracked videos" content={false} className="overflow-hidden">
+    <SurfaceBox content={false} className="overflow-hidden">
       <Table>
         <TableHeader>
           <TableRow>

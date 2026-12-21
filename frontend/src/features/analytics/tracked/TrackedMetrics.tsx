@@ -1,31 +1,38 @@
-import MetricBox from '@/components/MetricBox';
-import { METRIC_ICONS } from '@/lib/metricIcons';
-import { countLabel, pluralize } from './trackedList.ts';
+import Num from '@/components/Num';
+import type { Figure } from '@/components/FigureStrip';
+import { fmtNum } from '../../../utils/formatters';
 import type { TrackedStats } from './trackedList.ts';
+import { shareOf } from './trackedCategoryStats.ts';
+import type { YouTubeCategoryStats } from './trackedCategoryStats.ts';
 
-const { tracked: Tracked, category: Category, regularVideos: Videos, shorts: Shorts } = METRIC_ICONS;
+export const TRACKED_FIGURE_LABELS = ['Tracked videos', 'Views', 'Videos', 'Shorts'];
 
-function categoriesSubtitle(count: number): string {
-  if (count === 0) return 'None assigned yet';
-  return countLabel(count, 'group');
-}
-
-function trackedSubtitle(count: number, emptyText: string, word: string): string {
-  if (count === 0) return emptyText;
-  return `${pluralize(count, word)} tracked`;
-}
-
-export interface TrackedMetricsProps {
-  stats: TrackedStats;
-}
-
-export default function TrackedMetrics({ stats }: TrackedMetricsProps) {
-  return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      <MetricBox icon={<Tracked />}  label="Tracked videos" value={stats.total}      subtitle="Across all categories" highlight />
-      <MetricBox icon={<Category />} label="Categories"     value={stats.categories} subtitle={categoriesSubtitle(stats.categories)} />
-      <MetricBox icon={<Videos />}   label="Videos"         value={stats.videos}     subtitle={trackedSubtitle(stats.videos, 'No videos tracked', 'Video')} />
-      <MetricBox icon={<Shorts />}   label="Shorts"         value={stats.shorts}     subtitle={trackedSubtitle(stats.shorts, 'No Shorts tracked', 'Short')} />
-    </div>
-  );
+// counts over everything tracked, each with a comparison: its categories, views per video, or its part of the list
+export function trackedFigures(stats: TrackedStats, youtube: YouTubeCategoryStats): Figure[] {
+  return [
+    {
+      label: 'Tracked videos',
+      value: <Num value={stats.total} />,
+      context: stats.categories === 0 ? 'No categories yet' : `in ${stats.categories} ${stats.categories === 1 ? 'category' : 'categories'}`,
+      info: 'Every YouTube video and Short you follow here.',
+    },
+    {
+      label: 'Views',
+      value: <Num value={youtube.views} />,
+      context: stats.total ? `${fmtNum(youtube.avgViews)} per video` : undefined,
+      info: 'Views of every tracked video, as YouTube last reported them.',
+    },
+    {
+      label: 'Videos',
+      value: <Num value={stats.videos} />,
+      context: `${shareOf(stats.videos, stats.total)}% of tracked`,
+      info: 'Tracked videos longer than 60 seconds.',
+    },
+    {
+      label: 'Shorts',
+      value: <Num value={stats.shorts} />,
+      context: `${shareOf(stats.shorts, stats.total)}% of tracked`,
+      info: 'Tracked Shorts, 60 seconds or less.',
+    },
+  ];
 }
