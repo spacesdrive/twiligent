@@ -1,6 +1,6 @@
 # Frontend Design System
 
-The interface follows one rule: **structure** (layout, density, shapes, states, motion) comes from a measured reference interface, and **skin** (colour, type, logo, accent, copy voice) comes from the Twiligent brand kit in `frontend/public/`. Every value and its source is recorded in `docs/design-reference.md`.
+The interface follows one rule: **structure** (layout, density, shapes, states, motion) comes from the measured layout system (ADR-055, `docs/design-reference.md` section 7), and **skin** (colour, type, logo, accent, copy voice) comes from the Twiligent brand kit in `frontend/public/`. Every value and its source is recorded in `docs/design-reference.md`.
 
 ## Tokens
 
@@ -15,10 +15,10 @@ All tokens live in `frontend/src/index.css`: raw values on `:root` and `.dark`, 
 | Brand | `bg-brand`, `hover:bg-brand-hover`, `bg-brand-soft`, `text-brand-text`, `text-on-brand` | Red as text is always `text-brand-text` |
 | Status | `success`, `warning`, `danger`, `info`, each with `-soft` | Errors share the brand red, so they always carry an icon and the word "Error" |
 | Charts | `var(--chart-1)` to `var(--chart-5)` via `lib/chart.ts` `SERIES` | Brand series order; platforms map to series in `lib/accounts.ts` |
-| Type | `font-heading` (Sora), `font-sans` (Manrope), `font-mono` (JetBrains Mono); `text-display`, `text-page-title`, `text-metric`, `text-section`, `text-body`, `text-small`, `text-caption` | Reading text (page descriptions, help, settings copy) and inputs are `text-body`, 16 px with a 1.5 line height; tables, navigation, chips and labels use `text-sm` (14 px); nothing readable is below `text-caption` (12 px). Paragraphs of help keep `max-w-prose`. Fonts are self-hosted from `frontend/public/fonts` and preloaded in `index.html` |
-| Radius | `rounded-row` 10, `rounded-control` 10, `rounded-field` 12, `rounded-card` 16, `rounded-panel` 24, `rounded-dialog` 24, `rounded-pill` | Buttons, inputs and chips are rounded rectangles; badges keep the brand capsule |
-| Sizes | `h-(--control-h-sm)` 32, `h-(--control-h)` 36, `h-(--control-h-lg)` 40, `--nav-row-h` 32, `--topbar-h` 50, `--sidebar-w` 256 | On a touch screen (`pointer: coarse`) controls and nav rows grow to 44 px (small controls to 40) so a finger can hit them; `--focus-clearance` keeps a focused element clear of the sticky top bar |
-| Motion | `duration-(--duration-fast)` 75ms, `--duration-base` 150ms, `--duration-overlay` 200ms, `animate-fold-in` 220ms | `prefers-reduced-motion` collapses all motion |
+| Type | `font-heading` (Sora), `font-sans` (Manrope), `font-mono` (JetBrains Mono); `text-page-title` (and `text-display`) 20, `text-section` 16, `text-label` 14/600, `text-sm` 14/500, `text-small` 13, `text-caption` 12, `text-figure` 16, `text-metric` 18, `text-body` 16 | One 20 px line per page, the title; nothing larger. Interface text, cells, buttons and menus are `text-sm`; section descriptions `text-sm` in `text-ink-muted`; column names, hints and changes `text-small`; paragraphs of help and form inputs `text-body` (16 px) in `max-w-prose`. Weights 500 and 600 only, figures tabular everywhere. Show importance with weight and grey before size. Fonts are self-hosted from `frontend/public/fonts` and preloaded in `index.html` |
+| Radius | `rounded-row` 8, `rounded-control` 8, `rounded-field` 8, `rounded-menu` 12, `rounded-card` 14, `rounded-panel` 20, `rounded-dialog` 20, `rounded-pill` | Buttons, inputs and chips are rounded rectangles; badges keep the brand capsule |
+| Sizes | `h-(--control-h)` 28 (buttons, filters, selects, icon buttons), `h-(--control-h-lg)` 32 (search), `h-(--field-h)` 36 (form fields), `--nav-row-h` 28, `--topbar-h` and `--filterbar-h` 48, `--sidebar-w` 232, `--card-header-h` 48, `--card-footer-h` 40, `--table-head-h` 38, `--table-row-h` 41; `px-(--page-pad)` 20 (16 on phones), `--page-top` 14, `--page-end` 64; `max-w-(--content-gallery)` 1024, `--content-form` 672, `--content-text` 736 | On a touch screen (`pointer: coarse`) controls, fields and nav rows grow to 44 px so a finger can hit them; `--focus-clearance` keeps a focused element clear of the filter bar |
+| Motion | `duration-(--duration-fast)`, `--duration-base` and `--duration-overlay` 150ms, `--duration-fold` 200ms, `--duration-expand` 250ms; `ease-(--ease-out)` `cubic-bezier(0.22, 1, 0.36, 1)`, `ease-(--ease-panel)` for the page list | Menus and dialogs grow from 95 percent and fade in during 150 ms, then close at once; tooltips appear after 150 ms without a fade; nothing bounces; `prefers-reduced-motion` collapses all motion |
 
 `TabsList` has three variants: `default` (underline tabs), `segmented` (a pill control) and `none` (no list styling, for layouts such as the Overview metric tiles that style each trigger themselves).
 
@@ -31,10 +31,12 @@ Shared components live in `frontend/src/components/`. Reach for these before wri
 | Component | Use it for |
 |---|---|
 | `PageHeader` | The one title block per page: optional back link, eyebrow, avatar media, description and actions |
-| `SurfaceBox` | Any grouped content. Optional title row with `subheader` and `secondary` actions. The title is an `h2` (pass `headingLevel="h3"` inside a section), and a `Table` inside takes its accessible name from it |
+| `SurfaceBox` | The one box: 14 px corner, hairline, page background, no shadow. Optional 48 px header with a 14 px title, `subheader` and `secondary` controls, a 16 px body, and an optional 40 px `footer` (a legend, a pager). The title is an `h2` (pass `headingLevel="h3"` inside a section), and a `Table` inside takes its accessible name from it. Never put one inside another |
+| `Section`, `SectionHeader` | Every group of content on a page: a 16 px heading, one grey line of description, optional `tabs`, then the card 14 px below; `actions` stand level with the description. Sections are 24 px apart, at most six per page |
+| `FigureStrip` | The page's headline figures: three to five equal columns in one box, label, value and its comparison (`change` or `context`), a dash for missing data, and an explanation behind a small mark (`info`) |
+| `FilterBar` | The 48 px bar under the title bar on a page that filters: filters on the left, page actions on the right, the main button last; it stays put while the content scrolls and wraps on phones |
 | `MetricBox` | A single metric: icon, label, tabular value, one line of context. `highlight` marks the page's lead metric, `period` states the time frame, and `upIsGood` colours a trend by whether it is good (read aloud as "Up 12%"). A number, a formatted string or a `Num` as the value rolls with `RollingNumber` when it changes. Icons come from `lib/metricIcons.ts`, one meaning each |
 | `MetricDetails` | The secondary figures of a page as a compact list, so the tile row keeps a few headline numbers |
-| `SectionHeader` | A heading between groups of boxes |
 | `ListRow`, `RankNumber` | Dense clickable rows and mono rank numbers |
 | `RowAction` | An icon button with a tooltip at the end of a table or list row; `danger` for removal |
 | `AccountSelect` | Choosing one Instagram account, with its avatar and handle |
@@ -97,7 +99,7 @@ The interface follows the UI/UX Design Intelligence system: the Laws of UX, WCAG
 - Dialogs become full-width bottom sheets below `sm`. Link-styled buttons are always underlined, and a link that opens a new tab says so to screen readers.
 - `cn()` knows the token text sizes and radii, so a size and a colour class never cancel each other; add any new `--text-*` or `--radius-*` token to `lib/utils.ts`.
 
-- One `PageHeader` per page. Gaps between page sections are `gap-6`, or `gap-8` on pages with large sections.
+- One `PageHeader` per page; its title states the page's finding and it is the only 20 px line. Sections are `gap-6` (24 px) apart on every page; parts of one block are 12 to 16 px apart, things that belong together 2 to 8.
 - Small deletes use `deleteWithUndo`; removing an account and deleting everything go through `ConfirmDialog` with `hold`.
 - Every async action disables its trigger, shows a spinner or progress, and ends in a toast that names what happened.
 - Sentence case in all UI copy. No exclamation marks. Errors say what happened and what to do.

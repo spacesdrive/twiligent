@@ -16,7 +16,7 @@ export default function DetailPanel({ title, description, children, footer, clas
   return (
     <aside
       className={cn(
-        'flex flex-col rounded-card border border-line bg-surface-raised lg:sticky lg:top-[calc(var(--topbar-h)+1.5rem)] lg:max-h-[calc(100dvh-var(--topbar-h)-3rem)]',
+        'flex flex-col rounded-card border border-line bg-surface lg:sticky lg:top-6 lg:max-h-[calc(100dvh-var(--topbar-h)-3rem)]',
         className,
       )}
     >

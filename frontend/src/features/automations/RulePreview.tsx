@@ -43,7 +43,7 @@ export default function RulePreview({ rule }: RulePreviewProps) {
     .filter(Boolean)
     .join(' and ');
   return (
-    <div className="flex flex-col gap-4 self-start rounded-card border border-line bg-surface-sunken p-4 lg:sticky lg:top-[calc(var(--topbar-h)+1.5rem)]">
+    <div className="flex flex-col gap-4 self-start rounded-card border border-line bg-surface-sunken p-4 lg:sticky lg:top-6">
       {form.publicReplyEnabled && (
         <div className="flex flex-col gap-2">
           <p className="text-small font-medium text-ink">Under the comment</p>

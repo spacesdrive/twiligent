@@ -19,7 +19,7 @@ export default function InstagramTopPostsTable({ posts }: InstagramTopPostsTable
         <TableHeader>
           <TableRow>
             <TableHead className="w-10 text-right">#</TableHead>
-            <TableHead className="sticky left-0 z-10 bg-surface-raised">Caption</TableHead>
+            <TableHead className="sticky left-0 z-10 bg-surface">Caption</TableHead>
             <TableHead className="hidden sm:table-cell">Type</TableHead>
             <TableHead className="hidden text-right md:table-cell">Views</TableHead>
             <TableHead className="text-right">Likes</TableHead>
@@ -33,7 +33,7 @@ export default function InstagramTopPostsTable({ posts }: InstagramTopPostsTable
           {posts.slice(0, 10).map((post, i) => (
             <TableRow key={post.id}>
               <TableCell className="text-right font-mono text-caption text-ink-faint">{i + 1}</TableCell>
-              <TableCell className="sticky left-0 z-10 max-w-56 bg-surface-raised whitespace-normal">
+              <TableCell className="sticky left-0 z-10 max-w-56 bg-surface whitespace-normal">
                 <p className="line-clamp-2 text-sm text-ink" title={post.caption || undefined}>{post.caption || 'No caption'}</p>
               </TableCell>
               <TableCell className="hidden sm:table-cell"><TypeBadge type={post.contentType} /></TableCell>

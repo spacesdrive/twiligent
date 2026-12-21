@@ -28,7 +28,7 @@ export default function ActiveFilters({ countLabel, filters, onClearAll }: Activ
                 type="button"
                 onClick={filter.onRemove}
                 aria-label={`Remove filter: ${filter.label}`}
-                className="inline-flex h-7 items-center gap-1 rounded-pill border border-line-strong/50 bg-surface-raised pr-2 pl-2.5 text-caption font-medium text-ink transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex h-6 items-center gap-1 rounded-pill border border-line-control bg-surface-raised pr-1.5 pl-2 text-caption font-medium text-ink transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {filter.label}
                 <X className="size-3 stroke-[1.75] text-ink-muted" aria-hidden="true" />

@@ -23,7 +23,7 @@ const LAYOUTS: LayoutOption[] = [{ value: 'table', label: 'List', Icon: List }, 
 export default function LayoutToggle({ value, onChange }: LayoutToggleProps) {
   const { onKeyDown, tabIndexOf } = useRovingRadio(LAYOUT_MODES, value, onChange);
   return (
-    <div role="radiogroup" aria-label="Layout" className="flex h-(--control-h-lg) items-center gap-0.5 rounded-field border border-input p-1">
+    <div role="radiogroup" aria-label="Layout" className="flex h-(--control-h) items-center gap-0.5 rounded-control border border-line-control bg-surface-raised p-0.5">
       {LAYOUTS.map(layout => {
         const { Icon } = layout;
         return (
@@ -37,11 +37,11 @@ export default function LayoutToggle({ value, onChange }: LayoutToggleProps) {
             onClick={() => onChange(layout.value)}
             onKeyDown={onKeyDown}
             className={cn(
-              'flex size-8 items-center justify-center rounded-control transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+              'flex h-full w-7 items-center justify-center rounded-[6px] transition-colors pointer-coarse:w-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
               value === layout.value ? 'bg-surface-selected text-ink' : 'text-ink-muted hover:text-ink',
             )}
           >
-            <Icon className="size-4 stroke-[1.75]" aria-hidden="true" />
+            <Icon className="size-[15px] stroke-[1.75]" aria-hidden="true" />
           </button>
         );
       })}

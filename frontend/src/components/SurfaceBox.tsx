@@ -7,6 +7,7 @@ export interface SurfaceBoxProps extends Omit<React.ComponentProps<'section'>, '
   title?: React.ReactNode;
   subheader?: React.ReactNode;
   secondary?: React.ReactNode;
+  footer?: React.ReactNode;
   content?: boolean;
   contentClassName?: string;
   className?: string;
@@ -14,12 +15,13 @@ export interface SurfaceBoxProps extends Omit<React.ComponentProps<'section'>, '
   headingLevel?: 'h2' | 'h3';
 }
 
-// the one container for grouped content; without a title it is a plain panel
+// the one container for grouped content: a 48 px header, 16 px body and an optional 40 px footer; never nested
 export default function SurfaceBox({
   children,
   title,
   subheader,
   secondary,
+  footer,
   content = true,
   contentClassName = '',
   className = '',
@@ -31,22 +33,27 @@ export default function SurfaceBox({
   return (
     <SurfaceTitleContext.Provider value={title ? titleId : undefined}>
       <section
-        className={cn('flex flex-col rounded-card border border-line bg-surface-raised text-ink', className)}
+        className={cn('flex min-w-0 flex-col overflow-hidden rounded-card border border-line bg-surface text-ink', className)}
         {...props}
       >
         {title && (
-          <header className="flex items-start justify-between gap-4 border-b border-divider px-5 py-4">
+          <header className="flex min-h-(--card-header-h) items-center justify-between gap-3 border-b border-divider px-4 py-2">
             <div className="min-w-0">
-              <Heading id={titleId} className="font-heading text-section font-semibold">{title}</Heading>
-              {subheader && <div className="mt-0.5 max-w-prose text-small text-ink-muted">{subheader}</div>}
+              <Heading id={titleId} className="truncate font-sans text-label font-semibold">{title}</Heading>
+              {subheader && <div className="mt-0.5 max-w-prose text-small text-ink-faint">{subheader}</div>}
             </div>
-            {secondary && <div className="shrink-0">{secondary}</div>}
+            {secondary && <div className="flex shrink-0 items-center gap-2">{secondary}</div>}
           </header>
         )}
         {content ? (
-          <div className={cn('px-5 py-4', noPadding && 'p-0', contentClassName)}>{children}</div>
+          <div className={cn('p-4', noPadding && 'p-0', contentClassName)}>{children}</div>
         ) : (
           children
+        )}
+        {footer && (
+          <footer className="flex min-h-(--card-footer-h) items-center gap-3 border-t border-divider px-4 py-2 text-small text-ink-faint">
+            {footer}
+          </footer>
         )}
       </section>
     </SurfaceTitleContext.Provider>

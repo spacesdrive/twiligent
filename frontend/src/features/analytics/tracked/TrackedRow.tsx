@@ -27,7 +27,7 @@ export default function TrackedRow({ item, isSelected, isRefreshing, onToggle, o
       <TableCell>
         <Checkbox checked={isSelected} onCheckedChange={() => onToggle(item.id)} aria-label={`Select ${title}`} />
       </TableCell>
-      <TableCell className="sticky left-0 z-[1] bg-surface-raised whitespace-normal">
+      <TableCell className="sticky left-0 z-[1] bg-surface whitespace-normal">
         <div className="flex max-w-56 items-start gap-3 sm:max-w-sm">
           <TrackedThumbnail item={item} />
           <div className="min-w-0">

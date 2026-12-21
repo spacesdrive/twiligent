@@ -25,7 +25,7 @@ function VideoRow({ video, rank }: VideoRowProps) {
   return (
     <TableRow>
       <TableCell className="text-right font-mono text-caption text-ink-faint">{rank}</TableCell>
-      <TableCell className="sticky left-0 z-[1] max-w-56 bg-surface-raised sm:max-w-72">
+      <TableCell className="sticky left-0 z-[1] max-w-56 bg-surface sm:max-w-72">
         <a href={watchUrl(video.videoId)} target="_blank" rel="noopener noreferrer" title={video.title} className="block truncate text-sm font-medium text-ink underline-offset-4 hover:underline">
           {video.title}<span className="sr-only"> (opens on YouTube in a new tab)</span>
         </a>
@@ -56,10 +56,10 @@ export default function ChannelVideoTable({ title, videos }: ChannelVideoTablePr
   return (
     <SurfaceBox title={title} content={false} className="overflow-hidden">
       <Table containerClassName="max-h-[30rem] overflow-y-auto">
-        <TableHeader className="sticky top-0 z-[2] bg-surface-raised">
+        <TableHeader className="sticky top-0 z-[2] bg-surface">
           <TableRow>
             <TableHead className="w-10 text-right">#</TableHead>
-            <TableHead className="sticky left-0 z-[1] bg-surface-raised">Video</TableHead>
+            <TableHead className="sticky left-0 z-[1] bg-surface">Video</TableHead>
             <TableHead className="text-right">Views</TableHead>
             <TableHead className="hidden text-right sm:table-cell">Likes</TableHead>
             <TableHead className="hidden text-right md:table-cell">Comments</TableHead>

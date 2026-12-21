@@ -40,7 +40,7 @@ export default function SearchField({ value, onChange, placeholder = 'Search', c
 
   return (
     <div className={cn('relative flex min-w-0 items-center', className)}>
-      <Search className="pointer-events-none absolute left-3.5 size-4 stroke-[1.75] text-ink-faint" aria-hidden="true" />
+      <Search className="pointer-events-none absolute left-2.5 size-[15px] stroke-[1.75] text-ink-faint" aria-hidden="true" />
       <input
         type="search"
         value={draft}
@@ -48,7 +48,7 @@ export default function SearchField({ value, onChange, placeholder = 'Search', c
         placeholder={placeholder}
         aria-label={props['aria-label'] || placeholder}
         className={cn(
-          'h-(--control-h-lg) w-full min-w-0 rounded-field border border-input bg-surface pr-9 pl-10 text-base text-ink transition-colors duration-(--duration-fast) outline-none',
+          'h-(--control-h-lg) w-full min-w-0 rounded-field border border-line-control bg-surface-raised pr-8 pl-8 text-base text-ink md:text-sm transition-colors duration-(--duration-fast) outline-none',
           'placeholder:text-ink-faint hover:border-ink-muted focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/15',
           '[&::-webkit-search-cancel-button]:appearance-none',
           inputClassName,
@@ -60,7 +60,7 @@ export default function SearchField({ value, onChange, placeholder = 'Search', c
           type="button"
           onClick={clear}
           aria-label="Clear search"
-          className="absolute right-2 flex size-6 items-center justify-center rounded-full text-ink-faint transition-colors hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-ring"
+          className="absolute right-1.5 flex size-6 items-center justify-center rounded-full text-ink-faint transition-colors hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-ring"
         >
           <X className="size-3.5" aria-hidden="true" />
         </button>
