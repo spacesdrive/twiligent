@@ -25,7 +25,10 @@ export default function Pager({ page, pageCount, onPageChange, total, shown, pag
     requestAnimationFrame(() => {
       const results = document.getElementById(resultsId);
       if (!results) return;
-      results.scrollIntoView({ block: 'start' });
+      // scroll only the content area: scrollIntoView would also move the frames around it
+      const main = document.getElementById('main-content');
+      if (main) main.scrollTo({ top: results.getBoundingClientRect().top - main.getBoundingClientRect().top + main.scrollTop - 16 });
+      else results.scrollIntoView({ block: 'start' });
       results.focus({ preventScroll: true });
     });
   };

@@ -41,7 +41,8 @@ export default function AppShell() {
   }, [signOut, navigate]);
 
   return (
-    <SidebarProvider defaultOpen={sidebarOpenFromCookie(document.cookie)} className="h-svh overflow-hidden">
+    // clip, not hidden: a hidden box can still be scrolled by scrollIntoView, which would push the title bar out of view
+    <SidebarProvider defaultOpen={sidebarOpenFromCookie(document.cookie)} className="h-svh overflow-clip">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-pill focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-ink-inverse"
@@ -49,7 +50,7 @@ export default function AppShell() {
         Skip to content
       </a>
       <AppSidebar categories={categories} onOpenPalette={openPalette} onSignOut={handleSignOut} />
-      <SidebarInset className="h-svh min-w-0 overflow-hidden">
+      <SidebarInset className="h-svh min-w-0 overflow-clip">
         <TopBar onOpenPalette={openPalette} />
         {/* the content is the only part that scrolls; the page list and the title bar stay still */}
         <main id="main-content" tabIndex={-1} className="min-h-0 flex-1 scroll-pt-(--focus-clearance) overflow-y-auto outline-none">
