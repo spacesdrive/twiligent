@@ -120,7 +120,7 @@ export function InlineCode(props: ComponentPropsWithoutRef<'code'>) {
     return <code {...props} />;
   return (
     <code
-      className="rounded-sm border border-line bg-surface-sunken px-1.5 py-0.5 font-mono text-[0.85em] text-ink"
+      className="rounded-sm border border-line bg-surface-sunken px-1.5 py-0.5 font-mono text-[0.85em] text-ink [overflow-wrap:anywhere]"
       {...props}
     />
   );

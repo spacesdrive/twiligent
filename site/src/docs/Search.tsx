@@ -107,7 +107,7 @@ export function Search({ className }: SearchProps) {
       className={cn('relative', className)}
       onBlur={event => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
     >
-      <label className="flex h-9 items-center gap-2 rounded-md border border-line bg-surface-raised px-3 text-sm text-ink-muted transition-colors focus-within:border-line-strong has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-(--focus-ring)">
+      <label className="flex h-8 items-center gap-2 rounded-control border border-line bg-surface-raised px-3 text-sm text-ink-muted transition-colors focus-within:border-line-strong has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-(--focus-ring)">
         <Magnifer className="size-4 shrink-0" />
         <span className="sr-only">Search the docs</span>
         <input
@@ -128,7 +128,7 @@ export function Search({ className }: SearchProps) {
           placeholder="Search..."
           className="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-muted [&::-webkit-search-cancel-button]:hidden"
         />
-        <kbd className="hidden shrink-0 font-sans text-xs font-semibold text-ink-muted sm:inline">
+        <kbd className="hidden shrink-0 font-sans text-xs font-medium text-ink-muted sm:inline">
           {IS_MAC ? 'Cmd K' : 'Ctrl K'}
         </kbd>
       </label>
@@ -160,7 +160,7 @@ export function Search({ className }: SearchProps) {
             >
               <Hashtag className="mt-0.5 size-4 shrink-0 text-ink-muted" />
               <span className="flex min-w-0 flex-col">
-                <span className="truncate text-sm font-semibold text-ink">{result.title}</span>
+                <span className="truncate text-sm font-medium text-ink">{result.title}</span>
                 {result.title !== result.page && (
                   <span className="flex items-center gap-1 truncate text-xs text-ink-muted">
                     {result.page}

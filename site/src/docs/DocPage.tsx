@@ -52,8 +52,8 @@ export default function DocPage() {
     return (
       <article id="doc-content" className="min-w-0 flex-1 py-12">
         <p className="eyebrow text-accent-text">Error 404</p>
-        <h1 className="display mt-3 text-[36px] leading-[42px] text-ink">This docs page is not here.</h1>
-        <p className="mt-4 text-lg text-ink-muted">
+        <h1 className="display mt-3 text-[32px] leading-[38px] text-ink">This docs page is not here.</h1>
+        <p className="mt-3 text-base text-ink-muted">
           The link may be old. Use the search above, or{' '}
           <Link to="/docs" className="font-medium text-accent-text underline underline-offset-4">
             start from the docs home
@@ -70,15 +70,15 @@ export default function DocPage() {
   return (
     <>
       <article id="doc-content" ref={setArticle} className="min-w-0 flex-1 py-10 lg:max-w-[46rem]">
-        {entry && <p className="text-sm font-semibold text-accent-text">{entry.group.label}</p>}
+        {entry && <p className="eyebrow text-ink-muted">{entry.group.label}</p>}
         <h1 className="display mt-2 text-[32px] leading-[40px] text-ink md:text-[36px] md:leading-[44px]">
           {module?.meta.title ?? entry?.title}
         </h1>
         {/* until the page arrives, its space is held so nothing below it jumps */}
         {module ? (
-          <p className="mt-3 text-lg leading-7 text-ink-muted">{module.meta.description}</p>
+          <p className="mt-2 text-base leading-6 text-ink-muted">{module.meta.description}</p>
         ) : (
-          <div className="mt-3 h-7" aria-hidden="true" />
+          <div className="mt-2 h-6" aria-hidden="true" />
         )}
         <Toc article={article} pageKey={`${file}:${module ? 'ready' : 'loading'}`} variant="inline" />
         <div className="mt-8" aria-busy={!Content}>
@@ -105,7 +105,7 @@ export default function DocPage() {
                 href={`${DOCS_EDIT_URL}${editPath}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm text-ink-muted hover:border-line-strong hover:text-ink"
+                className="inline-flex h-8 items-center gap-2 rounded-control bg-surface-raised px-3 text-sm font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-surface-sunken"
               >
                 <Pen className="size-4" />
                 Suggest edits
@@ -115,7 +115,7 @@ export default function DocPage() {
                 href={`${ISSUES_URL}?title=${encodeURIComponent(`Docs: ${entry?.title ?? slug}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm text-ink-muted hover:border-line-strong hover:text-ink"
+                className="inline-flex h-8 items-center gap-2 rounded-control bg-surface-raised px-3 text-sm font-medium text-ink shadow-sm transition-colors duration-150 hover:bg-surface-sunken"
               >
                 <DangerTriangleLine className="size-4" />
                 Raise issue
