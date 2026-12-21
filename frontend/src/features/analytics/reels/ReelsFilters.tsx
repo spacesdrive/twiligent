@@ -1,4 +1,5 @@
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import FilterSelect from '@/components/FilterSelect';
+import type { FilterChoice } from '@/components/FilterSelect';
 import SearchField from '@/components/SearchField';
 import SortSelect from '@/components/SortSelect';
 import { LIKE_TIERS } from '@/lib/library';
@@ -32,34 +33,8 @@ export interface ReelsFiltersProps {
   handlers: ReelsFilterHandlers;
 }
 
-interface Choice {
-  value: string;
-  label: string;
-}
-
-interface FilterSelectProps {
-  label: string;
-  choices: Choice[];
-  value: string;
-  onChange: (value: string) => void;
-  className?: string;
-}
-
-function FilterSelect({ label, choices, value, onChange, className }: FilterSelectProps) {
-  return (
-    <Select value={value} onValueChange={next => { if (next) onChange(next as string); }} items={choices}>
-      <SelectTrigger className={className} aria-label={label}><SelectValue /></SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {choices.map(choice => <SelectItem key={choice.value} value={choice.value}>{choice.label}</SelectItem>)}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  );
-}
-
 // the counts stay in the labels, so the dropdown still tells how many of each type there are
-function typeChoicesOf(itemCount: number, typeTotals: MediaTypeTotals): Choice[] {
+function typeChoicesOf(itemCount: number, typeTotals: MediaTypeTotals): FilterChoice[] {
   return [
     { value: 'all', label: `All types (${fmtNum(itemCount)})` },
     ...IG_CONTENT_TYPES.map(type => ({ value: type, label: `${IG_CONTENT_TYPE_META[type].plural} (${fmtNum(typeTotals[type].count)})` })),

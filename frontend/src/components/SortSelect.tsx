@@ -1,9 +1,7 @@
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import FilterSelect from '@/components/FilterSelect';
+import type { FilterChoice } from '@/components/FilterSelect';
 
-export interface SortOption {
-  value: string;
-  label: string;
-}
+export type SortOption = FilterChoice;
 
 export interface SortSelectProps {
   options: readonly SortOption[];
@@ -13,14 +11,5 @@ export interface SortSelectProps {
 
 // the one sort control for every library, in grid and list alike
 export default function SortSelect({ options, value, onChange }: SortSelectProps) {
-  return (
-    <Select value={value} onValueChange={next => { if (next) onChange(next as string); }} items={[...options]}>
-      <SelectTrigger className="min-w-40" aria-label="Sort by"><SelectValue /></SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {options.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  );
+  return <FilterSelect label="Sort by" className="min-w-40" choices={options} value={value} onChange={onChange} />;
 }

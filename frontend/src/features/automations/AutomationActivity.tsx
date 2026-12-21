@@ -4,10 +4,10 @@ import { AlertCircle, History, Comment, Refresh, RotateLeft, Send } from '@/comp
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import ConfirmDialog from '@/components/ConfirmDialog';
+import FilterSelect from '@/components/FilterSelect';
 import FilterChips from '@/components/FilterChips';
 import LiveStatus from '@/components/LiveStatus';
 import RelativeTime from '@/components/RelativeTime';
@@ -177,30 +177,9 @@ export default function AutomationActivity({ activity, accounts, rules }: Automa
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <FilterChips label="Status" options={FILTER_OPTIONS} value={filters.filter} onChange={value => setFilter('filter', value)} />
           <div className="flex flex-wrap gap-2">
-            <Select value={filters.accountId || ALL} onValueChange={value => setFilter('accountId', !value || value === ALL ? '' : value)} items={accountItems}>
-              <SelectTrigger size="sm" className="w-44" aria-label="Account"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {accountItems.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-            <Select value={filters.ruleId || ALL} onValueChange={value => setFilter('ruleId', !value || value === ALL ? '' : value)} items={ruleItems}>
-              <SelectTrigger size="sm" className="w-44" aria-label="Rule"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {ruleItems.map(item => <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>)}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
-            <Select value={filters.period} onValueChange={value => value && setFilter('period', value as StatsPeriod)} items={PERIOD_OPTIONS}>
-              <SelectTrigger size="sm" className="w-40" aria-label="Period"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectGroup>
-                  {PERIOD_OPTIONS.map(option => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
-                </SelectGroup>
-              </SelectContent>
-            </Select>
+            <FilterSelect size="sm" className="w-44" label="Account" choices={accountItems} value={filters.accountId || ALL} onChange={value => setFilter('accountId', value === ALL ? '' : value)} />
+            <FilterSelect size="sm" className="w-44" label="Rule" choices={ruleItems} value={filters.ruleId || ALL} onChange={value => setFilter('ruleId', value === ALL ? '' : value)} />
+            <FilterSelect size="sm" className="w-40" label="Period" choices={PERIOD_OPTIONS} value={filters.period} onChange={value => setFilter('period', value as StatsPeriod)} />
           </div>
         </div>
         <SurfaceBox content={false} className="overflow-hidden">

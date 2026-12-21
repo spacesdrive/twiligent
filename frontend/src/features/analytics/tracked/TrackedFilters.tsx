@@ -1,4 +1,4 @@
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import FilterSelect from '@/components/FilterSelect';
 import SearchField from '@/components/SearchField';
 import SortSelect from '@/components/SortSelect';
 import { SORT_OPTIONS, typeChipsOf } from './trackedList.ts';
@@ -6,32 +6,6 @@ import type { TrackedFilters as TrackedFiltersState } from './useTrackedFilters'
 
 export interface TrackedFiltersProps {
   filters: TrackedFiltersState;
-}
-
-interface Choice {
-  value: string;
-  label: string;
-}
-
-interface FilterSelectProps {
-  label: string;
-  choices: Choice[];
-  value: string;
-  onChange: (value: string) => void;
-  className?: string;
-}
-
-function FilterSelect({ label, choices, value, onChange, className }: FilterSelectProps) {
-  return (
-    <Select value={value} onValueChange={next => { if (next) onChange(next as string); }} items={choices}>
-      <SelectTrigger className={className} aria-label={label}><SelectValue /></SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          {choices.map(choice => <SelectItem key={choice.value} value={choice.value}>{choice.label}</SelectItem>)}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
-  );
 }
 
 // the filters of the Tracked content filter bar: search, category, video type, sort; the type counts stay in the labels
