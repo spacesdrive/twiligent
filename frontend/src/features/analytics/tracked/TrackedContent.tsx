@@ -5,6 +5,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import PageHeader from '@/components/PageHeader';
 import FigureStrip from '@/components/FigureStrip';
 import FilterBar from '@/components/FilterBar';
+import PageSkeleton from '@/components/PageSkeleton';
 import Section from '@/components/Section';
 import SurfaceBox from '@/components/SurfaceBox';
 import ActiveFilters from '@/components/ActiveFilters';
@@ -65,20 +66,11 @@ export default function TrackedContent() {
   let content: React.ReactNode;
   if (tracked.loading) {
     content = (
-      <>
-        <FilterBar actions={trackButton}>
-          <Skeleton className="h-(--control-h-lg) w-full lg:w-64" />
-          <Skeleton className="h-(--control-h) w-36" />
-          <Skeleton className="h-(--control-h) w-32" />
-        </FilterBar>
-        <div className="flex flex-col gap-6">
-          <PageHeader title="Tracked content" description={description} />
-          <FigureStrip loading figures={TRACKED_FIGURE_LABELS.map(label => ({ label, value: null }))} />
-          <Section title="All tracked videos" description="Loading">
-            <Skeleton className="h-72 rounded-card" />
-          </Section>
-        </div>
-      </>
+      <PageSkeleton header={<PageHeader title="Tracked content" description={description} />} actions={trackButton} filters="library" figureLabels={TRACKED_FIGURE_LABELS}>
+        <Section title="All tracked videos" description="Loading">
+          <Skeleton className="h-72 rounded-card" />
+        </Section>
+      </PageSkeleton>
     );
   } else if (tracked.error) {
     content = (

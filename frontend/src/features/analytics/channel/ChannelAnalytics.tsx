@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import PageHeader from '@/components/PageHeader';
 import FilterBar from '@/components/FilterBar';
+import PageSkeleton from '@/components/PageSkeleton';
 import FigureStrip from '@/components/FigureStrip';
 import type { Figure } from '@/components/FigureStrip';
 import Num from '@/components/Num';
@@ -69,16 +70,14 @@ export default function ChannelAnalytics() {
 
   if (initialLoading) {
     return (
-      <>
-        <FilterBar actions={<RefreshButton refreshing={false} onRefresh={refresh} disabled />}>
-          <Skeleton className="h-(--control-h) w-full max-w-xl" />
-        </FilterBar>
-        <div className="flex flex-col gap-6">
-          <PageHeader eyebrow={account?.title} title={account?.title || 'YouTube channel'} back={BACK} />
-          <FigureStrip loading figures={FIGURE_LABELS.map(label => ({ label, value: null }))} />
-          <Skeleton className="h-96 rounded-card" />
-        </div>
-      </>
+      <PageSkeleton
+        header={<PageHeader eyebrow={account?.title} title={account?.title || 'YouTube channel'} back={BACK} />}
+        actions={<RefreshButton refreshing={false} onRefresh={refresh} disabled />}
+        filters="tabs"
+        figureLabels={FIGURE_LABELS}
+      >
+        <Skeleton className="h-96 rounded-card" />
+      </PageSkeleton>
     );
   }
 

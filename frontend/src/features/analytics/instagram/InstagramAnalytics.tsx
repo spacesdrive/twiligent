@@ -5,6 +5,7 @@ import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
 import FilterBar from '@/components/FilterBar';
+import PageSkeleton from '@/components/PageSkeleton';
 import FigureStrip from '@/components/FigureStrip';
 import RefreshButton from '@/components/RefreshButton';
 import SurfaceBox from '@/components/SurfaceBox';
@@ -54,15 +55,10 @@ export default function InstagramAnalytics() {
 
   if (initialLoading) {
     return (
-      <>
-        <FilterBar actions={refreshButton} />
-        <div className="flex flex-col gap-6">
-          <PageHeader title={accountName(account) || 'Instagram account'} back={BACK} />
-          <FigureStrip loading figures={FIGURE_LABELS.map(label => ({ label, value: null }))} />
-          <Skeleton className="h-72 rounded-card" />
-          <Skeleton className="h-72 rounded-card" />
-        </div>
-      </>
+      <PageSkeleton header={<PageHeader title={accountName(account) || 'Instagram account'} back={BACK} />} actions={refreshButton} figureLabels={FIGURE_LABELS}>
+        <Skeleton className="h-72 rounded-card" />
+        <Skeleton className="h-72 rounded-card" />
+      </PageSkeleton>
     );
   }
 
