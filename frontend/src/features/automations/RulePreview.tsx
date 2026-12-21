@@ -1,4 +1,4 @@
-import { FlaskConical } from 'lucide-react';
+import { Flask } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
@@ -77,7 +77,7 @@ export default function RulePreview({ rule }: RulePreviewProps) {
         <div className="flex gap-2">
           <Input id="rule-test" value={rule.sampleComment} onChange={e => rule.setSampleComment(e.target.value)} placeholder="Send me the guide" />
           <Button type="button" variant="outline" onClick={rule.runTest} disabled={rule.testing || !canTest}>
-            {rule.testing ? <Spinner className="size-4" /> : <FlaskConical data-icon="inline-start" />}
+            {rule.testing ? <Spinner className="size-4" /> : <Flask data-icon="inline-start" />}
             {rule.testing ? 'Testing' : 'Test'}
           </Button>
         </div>

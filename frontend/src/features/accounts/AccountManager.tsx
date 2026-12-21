@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Plus, RefreshCw } from 'lucide-react';
+import { Add, Refresh } from '@/components/icons';
+
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
@@ -77,12 +78,12 @@ export default function AccountManager() {
           <>
             {accounts.length > 0 && (
               <Button variant="outline" onClick={refreshAll} disabled={refreshingAll}>
-                <RefreshCw data-icon="inline-start" className={cn(refreshingAll && 'animate-spin')} />
+                <Refresh data-icon="inline-start" className={cn(refreshingAll && 'animate-spin')} />
                 {refreshingAll ? 'Refreshing' : 'Refresh all'}
               </Button>
             )}
             <Button onClick={() => addFlow.setDialogOpen(true)}>
-              <Plus data-icon="inline-start" />
+              <Add data-icon="inline-start" />
               Add account
             </Button>
           </>

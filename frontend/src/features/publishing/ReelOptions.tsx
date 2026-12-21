@@ -1,4 +1,4 @@
-import { Camera, Clock, Music, X } from 'lucide-react';
+import { Camera, Clock, Music, Close } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { FieldRow } from '@/components/DetailPanel';
@@ -17,7 +17,7 @@ function CoverPicker({ form }: ReelOptionsProps) {
         <div className="flex items-center gap-3 rounded-control border border-line p-2">
           <img src={form.coverPreview as string} alt="Chosen cover" className="size-10 rounded-sm object-cover" />
           <span className="min-w-0 flex-1 truncate text-small text-ink" title={coverFile.name}>{coverFile.name}</span>
-          <Button variant="ghost" size="icon-sm" onClick={form.clearCover} aria-label={`Remove the cover ${coverFile.name}`}><X /></Button>
+          <Button variant="ghost" size="icon-sm" onClick={form.clearCover} aria-label={`Remove the cover ${coverFile.name}`}><Close /></Button>
         </div>
       ) : (
         <Button variant="outline" onClick={() => coverInputRef.current?.click()} className="justify-start">

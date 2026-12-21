@@ -1,5 +1,5 @@
 import type { FormEvent, ReactNode } from 'react';
-import { RotateCw } from 'lucide-react';
+import { RotateRight } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
@@ -53,7 +53,7 @@ export default function LoginCodeForm({
         {loading ? copy.busy : copy.submit}
       </Button>
       <Button type="button" variant="ghost" size="sm" className="self-center" onClick={onResend} disabled={resending || resendIn > 0}>
-        {resending ? <Spinner className="size-4" /> : <RotateCw data-icon="inline-start" />}
+        {resending ? <Spinner className="size-4" /> : <RotateRight data-icon="inline-start" />}
         {resending ? 'Sending a new code' : resendIn > 0 ? `Send a new code in ${resendIn}s` : 'Send a new code'}
       </Button>
       {resendIn > 0 && <p className="-mt-2 text-center text-small text-ink-muted">Email providers allow one code a minute.</p>}

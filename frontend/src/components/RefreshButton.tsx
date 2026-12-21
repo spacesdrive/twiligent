@@ -1,4 +1,5 @@
-import { RefreshCw } from 'lucide-react';
+import { Refresh } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -19,7 +20,7 @@ export default function RefreshButton({ refreshing, onRefresh, disabled = false,
       disabled={refreshing || disabled}
       aria-label={target ? `${refreshing ? 'Refreshing' : 'Refresh'} ${target}` : undefined}
     >
-      <RefreshCw data-icon="inline-start" className={cn(refreshing && 'animate-spin')} aria-hidden="true" />
+      <Refresh data-icon="inline-start" className={cn(refreshing && 'animate-spin')} aria-hidden="true" />
       {refreshing ? 'Refreshing' : 'Refresh'}
     </Button>
   );

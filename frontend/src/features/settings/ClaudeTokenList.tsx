@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KeyRound, Trash2 } from 'lucide-react';
+import { Key, Delete } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import RelativeTime from '@/components/RelativeTime';
@@ -34,7 +34,7 @@ function TokenRow({ token, onAskRevoke }: { token: McpAccessTokenSummary; onAskR
         </p>
       </div>
       <RowAction label="Revoke" target={token.label} onClick={onAskRevoke} danger>
-        <Trash2 />
+        <Delete />
       </RowAction>
     </li>
   );
@@ -47,7 +47,7 @@ export default function ClaudeTokenList({ tokens, revokingId, onRevoke }: Claude
     return (
       <EmptyState
         compact
-        icon={<KeyRound />}
+        icon={<Key />}
         title="No access tokens yet"
         description="Create one above to connect Claude Code, or any client that sends a token."
       />

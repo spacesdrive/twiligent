@@ -1,5 +1,5 @@
 import React from 'react';
-import { GitFork, KeyRound, Lock, PlayCircle, Power } from 'lucide-react';
+import { Branch, Key, Lock, PlayCircle, Power } from '@/components/icons';
 import CopyChip from './CopyChip';
 import GuideLinkButton from './GuideLinkButton';
 import RepoLinkButton from './RepoLinkButton';
@@ -21,7 +21,7 @@ export default function SchedulingSetupSteps({ done, toggle, base }: SchedulingS
     <ol className="flex flex-col gap-3">
       <SetupStep
         number={1}
-        icon={GitFork}
+        icon={Branch}
         title="Make your own copy of Twiligent on GitHub"
         done={Boolean(done.fork)}
         onToggle={toggle('fork')}
@@ -33,7 +33,7 @@ export default function SchedulingSetupSteps({ done, toggle, base }: SchedulingS
 
       <SetupStep
         number={2}
-        icon={KeyRound}
+        icon={Key}
         title="Copy two values from Supabase"
         done={Boolean(done.supabase)}
         onToggle={toggle('supabase')}

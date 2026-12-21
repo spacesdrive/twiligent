@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { AppIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { useRovingRadio } from './useRovingRadio';
 
@@ -7,7 +7,7 @@ import { useRovingRadio } from './useRovingRadio';
 export interface FilterChipOption<V extends string = string> {
   value: V;
   label: React.ReactNode;
-  icon?: LucideIcon;
+  icon?: AppIcon;
   count?: number;
 }
 

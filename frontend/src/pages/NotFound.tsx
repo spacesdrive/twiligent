@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation, useOutletContext } from 'react-router-dom';
-import { LayoutDashboard, Search } from 'lucide-react';
+import { Dashboard, Search } from '@/components/icons';
 import PageHeader from '@/components/PageHeader';
 import { Button } from '@/components/ui/button';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -27,7 +27,7 @@ export default function NotFound() {
       />
       <div className="flex flex-wrap gap-2">
         <Button render={<Link to="/" />}>
-          <LayoutDashboard data-icon="inline-start" />Go to the overview
+          <Dashboard data-icon="inline-start" />Go to the overview
         </Button>
         {onOpenSearch && (
           <Button variant="outline" onClick={onOpenSearch}>

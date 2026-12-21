@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AppWindow, Trash2 } from 'lucide-react';
+import { Browser, Delete } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import RelativeTime from '@/components/RelativeTime';
@@ -30,7 +30,7 @@ function ClientRow({ client, onAskRemove }: { client: McpClientGrantSummary; onA
         </p>
       </div>
       <RowAction label="Remove" target={client.clientName} onClick={onAskRemove} danger>
-        <Trash2 />
+        <Delete />
       </RowAction>
     </li>
   );
@@ -43,7 +43,7 @@ export default function ClaudeClientList({ clients, oauthEnabled, revokingId, on
     return (
       <EmptyState
         compact
-        icon={<AppWindow />}
+        icon={<Browser />}
         title="No apps approved yet"
         description={oauthEnabled
           ? 'Add Twiligent as a custom connector in Claude. You approve it here when Claude asks.'

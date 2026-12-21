@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, External } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { DialogFooter } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
@@ -32,7 +32,7 @@ export default function AddAccountFooter({ flow }: AddAccountFooterProps) {
       )}
       {platform === 'instagram' && (
         <Button id="add-account-primary" onClick={instagram.handleConnectInstagram} disabled={connecting}>
-          {connecting ? <Spinner className="size-4" /> : <ExternalLink data-icon="inline-start" />}
+          {connecting ? <Spinner className="size-4" /> : <External data-icon="inline-start" />}
           {connecting ? 'Opening Instagram' : 'Continue to Instagram'}
         </Button>
       )}

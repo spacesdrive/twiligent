@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Square, Upload } from 'lucide-react';
+import { Square, Upload } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Spinner } from '@/components/ui/spinner';

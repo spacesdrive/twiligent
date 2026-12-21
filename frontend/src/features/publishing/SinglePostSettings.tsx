@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AtSign, Calendar, ChevronRight, Image as ImageIcon, MapPin, Send, UserPlus } from 'lucide-react';
+import { At, Calendar, ChevronRight, Image as ImageIcon, Location, Send, UserAdd } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import DetailPanel, { FieldRow } from '@/components/DetailPanel';
@@ -79,7 +79,7 @@ export default function SinglePostSettings({ form, publish, igAccounts, selected
         </summary>
         <div className="mt-4 flex flex-col gap-5">
           <FieldRow label="Collaborators" optional hint="Instagram user names, separated by commas. An @ or a profile link works too." htmlFor="collaborators">
-            <IconInput id="collaborators" icon={UserPlus} value={fields.collaborators} onChange={e => setField('collaborators', e.target.value)} placeholder="username1, username2" />
+            <IconInput id="collaborators" icon={UserAdd} value={fields.collaborators} onChange={e => setField('collaborators', e.target.value)} placeholder="username1, username2" />
           </FieldRow>
           <FieldRow
             label="Tagged people"
@@ -87,7 +87,7 @@ export default function SinglePostSettings({ form, publish, igAccounts, selected
             hint="User names, separated by commas. Tags sit in the middle of the photo; to place one, add two numbers from 0 to 1 after the name, across then down, such as @ann 0.2 0.8."
             htmlFor="user-tags"
           >
-            <IconInput id="user-tags" icon={AtSign} value={fields.userTags} onChange={e => setField('userTags', e.target.value)} placeholder="@username1, @username2" />
+            <IconInput id="user-tags" icon={At} value={fields.userTags} onChange={e => setField('userTags', e.target.value)} placeholder="@username1, @username2" />
           </FieldRow>
           <FieldRow
             label="Location"
@@ -95,7 +95,7 @@ export default function SinglePostSettings({ form, publish, igAccounts, selected
             hint="Instagram identifies a place by the ID of its Facebook Page. Open the place's Facebook Page, choose About, and copy the Page ID."
             htmlFor="location-id"
           >
-            <IconInput id="location-id" icon={MapPin} inputMode="numeric" value={fields.locationId} onChange={e => setField('locationId', e.target.value.trim())} placeholder="Facebook Page ID" />
+            <IconInput id="location-id" icon={Location} inputMode="numeric" value={fields.locationId} onChange={e => setField('locationId', e.target.value.trim())} placeholder="Facebook Page ID" />
           </FieldRow>
         </div>
       </details>

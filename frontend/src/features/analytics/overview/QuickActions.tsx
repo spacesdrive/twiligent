@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { Bookmark, Plus, Send } from 'lucide-react';
+import { Bookmark, Add, Send } from '@/components/icons';
 
 // only actions start here; the library pages are already one click away in the sidebar
 const QUICK_ACTIONS = [
   { to: '/publish',         label: 'Instagram publishing', icon: Send },
-  { to: '/accounts?add=1',  label: 'Add account',   icon: Plus },
+  { to: '/accounts?add=1',  label: 'Add account',   icon: Add },
   { to: '/tracked-content', label: 'Track content', icon: Bookmark },
 ];
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle } from '@/components/icons';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { ADMIN_EMAIL, adminMailto } from '@/lib/contact';
 import { overdueLead } from './scheduleHelpers.ts';

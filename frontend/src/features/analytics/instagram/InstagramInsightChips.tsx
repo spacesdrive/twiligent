@@ -1,11 +1,10 @@
-import { Clock, Star, Activity } from 'lucide-react';
+import { Clock, Star, Activity, type AppIcon } from '@/components/icons';
 import type { ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
 import { fmtNum } from '../../../utils/formatters';
 import type { InstagramAnalytics } from '@shared/types/instagram.ts';
 
 interface InsightChipProps {
-  icon: LucideIcon;
+  icon: AppIcon;
   children: ReactNode;
 }
 

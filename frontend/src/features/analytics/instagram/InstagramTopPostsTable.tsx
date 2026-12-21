@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { External } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import SurfaceBox from '@/components/SurfaceBox';
@@ -45,7 +45,7 @@ export default function InstagramTopPostsTable({ posts }: InstagramTopPostsTable
               <TableCell>
                 {post.permalink && (
                   <Button variant="ghost" size="icon-xs" render={<a href={post.permalink} target="_blank" rel="noopener noreferrer" aria-label={`Open post ${i + 1} on Instagram (opens in a new tab)`} />}>
-                    <ExternalLink aria-hidden="true" />
+                    <External aria-hidden="true" />
                   </Button>
                 )}
               </TableCell>

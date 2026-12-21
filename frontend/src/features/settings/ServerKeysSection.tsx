@@ -1,5 +1,5 @@
 import React from 'react';
-import { Activity, AlertTriangle, CheckCircle2, RefreshCw } from 'lucide-react';
+import { Activity, AlertTriangle, CheckCircle, Refresh } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -30,7 +30,7 @@ function StatusRow({ label, ok, hint }: StatusRowProps) {
         {hint && <p className="text-caption text-ink-faint">{hint}</p>}
       </div>
       {ok ? (
-        <Badge variant="success"><CheckCircle2 />Configured</Badge>
+        <Badge variant="success"><CheckCircle />Configured</Badge>
       ) : (
         <Badge variant="warning"><AlertTriangle />Not set</Badge>
       )}
@@ -57,13 +57,13 @@ export default function ServerKeysSection({ serverStatus, refreshAll, refreshing
           {testing ? 'Checking API' : 'Check API health'}
         </Button>
         <Button variant="outline" onClick={refreshAll} disabled={refreshingAll}>
-          <RefreshCw data-icon="inline-start" className={cn(refreshingAll && 'animate-spin')} />
+          <Refresh data-icon="inline-start" className={cn(refreshingAll && 'animate-spin')} />
           {refreshingAll ? 'Refreshing accounts' : 'Refresh all accounts'}
         </Button>
       </div>
       {testResult && (
         <Alert variant={testResult.success ? 'success' : 'destructive'} role={testResult.success ? 'status' : 'alert'}>
-          {testResult.success ? <CheckCircle2 /> : <AlertTriangle />}
+          {testResult.success ? <CheckCircle /> : <AlertTriangle />}
           <AlertDescription>{!testResult.success && <span className="sr-only">Error: </span>}{testResult.message}</AlertDescription>
         </Alert>
       )}

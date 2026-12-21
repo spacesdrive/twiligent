@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { Search, Close } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 // typing stays instant while filtering, the page reset and the address update wait for a pause
@@ -62,7 +62,7 @@ export default function SearchField({ value, onChange, placeholder = 'Search', c
           aria-label="Clear search"
           className="absolute right-1.5 flex size-6 items-center justify-center rounded-full text-ink-faint transition-colors hover:bg-surface-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-ring"
         >
-          <X className="size-3.5" aria-hidden="true" />
+          <Close className="size-3.5" aria-hidden="true" />
         </button>
       )}
     </div>

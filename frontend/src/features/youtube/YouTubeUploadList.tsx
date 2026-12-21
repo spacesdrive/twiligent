@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, RotateCcw, Upload, X } from 'lucide-react';
+import { External, RotateLeft, Upload, Close } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -45,19 +45,19 @@ function UploadRow({ upload, busy, onAskCancel, onRetry }: { upload: YouTubeUplo
         <div className="flex flex-wrap gap-2">
           {upload.videoId && (
             <Button variant="outline" size="sm" render={<a href={`https://www.youtube.com/watch?v=${encodeURIComponent(upload.videoId)}`} target="_blank" rel="noopener noreferrer" />}>
-              <ExternalLink data-icon="inline-start" />
+              <External data-icon="inline-start" />
               Open on YouTube<span className="sr-only"> (opens in a new tab)</span>
             </Button>
           )}
           {RETRYABLE.includes(upload.state) && (
             <Button variant="outline" size="sm" onClick={onRetry} disabled={busy} aria-label={`Try again: ${upload.title}`}>
-              <RotateCcw data-icon="inline-start" />
+              <RotateLeft data-icon="inline-start" />
               Try again
             </Button>
           )}
           {CANCELLABLE.includes(upload.state) && (
             <Button variant="ghost" size="sm" onClick={onAskCancel} disabled={busy} aria-label={`Cancel upload: ${upload.title}`}>
-              <X data-icon="inline-start" />
+              <Close data-icon="inline-start" />
               Cancel
             </Button>
           )}

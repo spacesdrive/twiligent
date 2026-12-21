@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Clock, Server, Users } from 'lucide-react';
+import { ArrowRight, Clock, Server, Users } from '@/components/icons';
 import SurfaceBox from '@/components/SurfaceBox';
 import { ADMIN_EMAIL, adminMailto } from '@/lib/contact';
 import SettingsSection from './SettingsSection';

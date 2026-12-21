@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { UserX } from 'lucide-react';
+import { UserRemove } from '@/components/icons';
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
@@ -38,7 +38,7 @@ export default function InstagramAnalytics() {
       <div className="flex flex-col gap-6">
         <PageHeader title="Instagram account" back={BACK} />
         <SurfaceBox>
-          <EmptyState icon={<UserX />} title="Account not found" description="It may have been removed. Choose another account from the sidebar." />
+          <EmptyState icon={<UserRemove />} title="Account not found" description="It may have been removed. Choose another account from the sidebar." />
         </SurfaceBox>
       </div>
     );

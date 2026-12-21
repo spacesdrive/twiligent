@@ -8,7 +8,7 @@ import { IG_TYPE_ICONS } from '@/lib/metricIcons';
 import { IG_CONTENT_TYPES, IG_CONTENT_TYPE_META } from '../../../utils/instagramContent';
 import type { AppAccount } from '../../../utils/formatters';
 import type { InstagramContentType } from '@shared/types/instagram.ts';
-import type { LucideIcon } from 'lucide-react';
+import type { AppIcon } from '@/components/icons';
 import { MEDIA_SORT_OPTIONS } from './reelsLibrary.ts';
 import type { MediaSortField, MediaTypeTotals } from './reelsLibrary.ts';
 
@@ -36,7 +36,7 @@ export interface ReelsFiltersProps {
   handlers: ReelsFilterHandlers;
 }
 
-const CONTENT_TYPE_ICONS: Record<InstagramContentType, LucideIcon> = IG_TYPE_ICONS;
+const CONTENT_TYPE_ICONS: Record<InstagramContentType, AppIcon> = IG_TYPE_ICONS;
 
 function typeChipsOf(itemCount: number, typeTotals: MediaTypeTotals): FilterChipOption[] {
   return [

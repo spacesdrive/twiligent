@@ -1,4 +1,4 @@
-import { Hash } from 'lucide-react';
+import { Hash } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import SurfaceBox from '@/components/SurfaceBox';
 import { fmtNum } from '../../../utils/formatters';

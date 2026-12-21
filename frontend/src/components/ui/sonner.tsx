@@ -3,7 +3,7 @@
 import type * as React from "react"
 import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner";
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import { CheckCircle as CircleCheckIcon, Info as InfoIcon, AlertTriangle as TriangleAlertIcon, CloseCircle as OctagonXIcon, Loader as Loader2Icon } from "@/components/icons"
 
 const Toaster = ({
   ...props

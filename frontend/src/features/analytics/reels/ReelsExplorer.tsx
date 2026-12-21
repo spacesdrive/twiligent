@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus } from 'lucide-react';
+import { Add } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import PageHeader from '@/components/PageHeader';
@@ -86,7 +87,7 @@ export default function ReelsExplorer() {
             icon={<InstagramIcon />}
             title="No Instagram accounts yet"
             description="Connect a Business or Creator account to browse its reels, posts and videos."
-            action={<Button render={<Link to="/accounts?add=1" />}><Plus data-icon="inline-start" aria-hidden="true" />Add account</Button>}
+            action={<Button render={<Link to="/accounts?add=1" />}><Add data-icon="inline-start" aria-hidden="true" />Add account</Button>}
           />
         </SurfaceBox>
       </div>

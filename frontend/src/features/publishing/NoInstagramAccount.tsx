@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Plus } from 'lucide-react';
+import { Add } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
 import SurfaceBox from '@/components/SurfaceBox';
@@ -15,7 +16,7 @@ export default function NoInstagramAccount() {
           icon={<InstagramIcon />}
           title="Connect an Instagram account to publish"
           description="Publishing works with Instagram Business and Creator accounts. YouTube publishing is not available yet."
-          action={<Button render={<Link to="/accounts?add=1" />}><Plus data-icon="inline-start" />Add account</Button>}
+          action={<Button render={<Link to="/accounts?add=1" />}><Add data-icon="inline-start" />Add account</Button>}
         />
       </SurfaceBox>
     </div>

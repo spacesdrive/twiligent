@@ -1,4 +1,4 @@
-import { AlertCircle, Calendar, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, Calendar, CheckCircle } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import SurfaceBox from '@/components/SurfaceBox';
@@ -15,7 +15,7 @@ export default function BulkResults({ stats, processing }: BulkResultsProps) {
     <SurfaceBox title={processing ? 'Working through the files' : 'Results'}>
       <div className="flex flex-wrap gap-1.5">
         <Badge variant="outline">{stats.total} total</Badge>
-        {stats.done > 0 && <Badge variant="success"><CheckCircle2 />{stats.done} published</Badge>}
+        {stats.done > 0 && <Badge variant="success"><CheckCircle />{stats.done} published</Badge>}
         {stats.scheduled > 0 && <Badge variant="warning"><Calendar />{stats.scheduled} scheduled</Badge>}
         {stats.errors > 0 && <Badge variant="destructive"><AlertCircle />{stats.errors} failed</Badge>}
         {stats.pending > 0 && <Badge variant="secondary">{stats.pending} pending</Badge>}

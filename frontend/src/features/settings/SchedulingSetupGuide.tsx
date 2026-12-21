@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, ChevronDown } from 'lucide-react';
+import { Docs, ChevronDown } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import SurfaceBox from '@/components/SurfaceBox';
 import { cn } from '@/lib/utils';
@@ -59,7 +59,7 @@ export default function SchedulingSetupGuide({
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" render={<a href={docsUrl('/self-host/github')} target="_blank" rel="noopener noreferrer" />}>
-            <BookOpen data-icon="inline-start" />
+            <Docs data-icon="inline-start" />
             Read the full guide
           </Button>
           {completed > 0 && <span className="text-small text-ink-faint tabular-nums">{completed} of 5 done</span>}

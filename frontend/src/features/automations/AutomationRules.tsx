@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Copy, ListChecks, Pencil, Plus, Trash2 } from 'lucide-react';
+import { Copy, Checklist, Edit, Add, Delete } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
@@ -80,10 +80,10 @@ function RuleRow({ rule, username, busy, automations, onEdit, onDelete }: RuleRo
             onCheckedChange={checked => automations.setRuleEnabled(rule, checked)}
           />
         </div>
-        <RowAction label={`Edit ${rule.name}`} onClick={() => onEdit(rule)} disabled={busy}><Pencil /></RowAction>
+        <RowAction label={`Edit ${rule.name}`} onClick={() => onEdit(rule)} disabled={busy}><Edit /></RowAction>
         <RowAction label={`Copy ${rule.name}`} onClick={() => automations.duplicateRule(rule)} disabled={busy}><Copy /></RowAction>
         <span className="ml-2 border-l border-divider pl-2">
-          <RowAction label={`Delete ${rule.name}`} onClick={() => onDelete(rule)} disabled={busy} danger><Trash2 /></RowAction>
+          <RowAction label={`Delete ${rule.name}`} onClick={() => onDelete(rule)} disabled={busy} danger><Delete /></RowAction>
         </span>
       </div>
     </li>
@@ -144,10 +144,10 @@ export default function AutomationRules({ rules, accounts, automations, newRuleP
       {rules.length === 0 ? (
         <EmptyState
           compact
-          icon={<ListChecks />}
+          icon={<Checklist />}
           title="No rules yet"
           description="Create a rule with a keyword, such as GUIDE, and how to answer anyone who comments it: a private reply, a public reply or both."
-          action={<Button render={<Link to={newRulePath} />}><Plus data-icon="inline-start" />New rule</Button>}
+          action={<Button render={<Link to={newRulePath} />}><Add data-icon="inline-start" />New rule</Button>}
         />
       ) : shownRules.length === 0 ? (
         <NoResults noun="rules" query={filters.query} onClear={clearFilters} />

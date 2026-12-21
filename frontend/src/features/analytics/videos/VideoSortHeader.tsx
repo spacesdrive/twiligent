@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { ArrowDown, ArrowUp, Sort } from '@/components/icons';
+
 import { TableHead } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 import { ariaSortOf } from './videoLibrary.ts';
@@ -16,7 +17,7 @@ export interface VideoSortHeaderProps {
 // aria-sort belongs on the column header, so the header cell is part of this component, not just the button
 export default function VideoSortHeader({ field, label, sort, onSort, align = 'left', className }: VideoSortHeaderProps) {
   const active = sort.field === field;
-  const Arrow = !active ? ArrowUpDown : sort.order === 'asc' ? ArrowUp : ArrowDown;
+  const Arrow = !active ? Sort : sort.order === 'asc' ? ArrowUp : ArrowDown;
   const state = active ? `, sorted ${sort.order === 'asc' ? 'ascending' : 'descending'}` : '';
   return (
     <TableHead aria-sort={ariaSortOf(sort, field) ?? 'none'} className={cn(align === 'right' && 'text-right', className)}>

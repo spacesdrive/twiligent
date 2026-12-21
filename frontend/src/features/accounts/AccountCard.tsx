@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, RefreshCw, Trash2 } from 'lucide-react';
+import { ArrowUpRight, Refresh, Delete } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { AccountAvatar } from '@/components/platform';
@@ -57,12 +57,12 @@ export default function AccountCard({ acct, platform, refreshing, onRefresh, onD
 
       <div className="mt-auto flex gap-2">
         <Button variant="outline" size="sm" className="flex-1" onClick={onRefresh} disabled={refreshing}>
-          <RefreshCw data-icon="inline-start" className={cn(refreshing && 'animate-spin')} />
+          <Refresh data-icon="inline-start" className={cn(refreshing && 'animate-spin')} />
           {refreshing ? 'Refreshing' : 'Refresh'}<span className="sr-only"> {accountName(acct)}</span>
         </Button>
         <Tooltip>
           <TooltipTrigger render={<Button variant="ghost" size="icon-sm" onClick={onDelete} aria-label={`Remove ${accountName(acct)}`} className="ml-2 text-ink-muted hover:bg-danger-soft hover:text-danger" />}>
-            <Trash2 />
+            <Delete />
           </TooltipTrigger>
           <TooltipContent>Remove account</TooltipContent>
         </Tooltip>

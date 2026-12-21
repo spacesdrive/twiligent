@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
-import { AlertCircle, Calendar, CheckCircle2, ExternalLink, Plus } from 'lucide-react';
+import { AlertCircle, Calendar, CheckCircle, External, Add } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import type { AppAccount } from '../../utils/formatters';
@@ -28,15 +28,15 @@ export default function PublishResult({ progress, selectedType, selectedAcct, sc
   if (publishStatus === 'done') {
     return (
       <>
-        <span className="flex size-12 items-center justify-center rounded-full bg-success-soft text-success"><CheckCircle2 className="size-6" aria-hidden="true" /></span>
+        <span className="flex size-12 items-center justify-center rounded-full bg-success-soft text-success"><CheckCircle className="size-6" aria-hidden="true" /></span>
         <ResultHeading>Published</ResultHeading>
         <p className="text-sm text-ink-muted">Your {selectedType?.label?.toLowerCase()} is live on Instagram.</p>
         {publishedMediaId && <Badge variant="outline" className="font-mono">Media ID {publishedMediaId}</Badge>}
         <div className="mt-2 flex flex-wrap justify-center gap-2">
-          <Button onClick={onReset}><Plus data-icon="inline-start" />Publish another</Button>
+          <Button onClick={onReset}><Add data-icon="inline-start" />Publish another</Button>
           {selectedAcct?.username && (
             <Button variant="outline" render={<a href={`https://instagram.com/${selectedAcct.username}`} target="_blank" rel="noopener noreferrer" />}>
-              <ExternalLink data-icon="inline-start" />View profile<span className="sr-only"> (opens in a new tab)</span>
+              <External data-icon="inline-start" />View profile<span className="sr-only"> (opens in a new tab)</span>
             </Button>
           )}
         </div>
@@ -51,7 +51,7 @@ export default function PublishResult({ progress, selectedType, selectedAcct, sc
         <ResultHeading>Post scheduled</ResultHeading>
         <p className="text-sm text-ink-muted">{statusMessage}</p>
         <p className="max-w-md text-small text-ink-muted">The server publishes it within 15 minutes after that time, even when this browser is closed. Track it under Scheduled posts below.</p>
-        <Button onClick={onReset} className="mt-2"><Plus data-icon="inline-start" />Schedule another</Button>
+        <Button onClick={onReset} className="mt-2"><Add data-icon="inline-start" />Schedule another</Button>
       </>
     );
   }

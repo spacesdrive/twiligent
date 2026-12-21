@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { Close } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Spinner } from '@/components/ui/spinner';
@@ -45,7 +45,7 @@ export default function BulkFileItem({ item, position, processing, onCaptionChan
         {isActive && <Spinner className="size-3.5 text-brand" />}
         <StatusBadge status={item.status} map={BULK_STATUS} />
         {item.status === 'pending' && !processing && (
-          <Button variant="ghost" size="icon-sm" onClick={() => onRemove(item.id)} aria-label={`Remove ${item.file.name}`}><X /></Button>
+          <Button variant="ghost" size="icon-sm" onClick={() => onRemove(item.id)} aria-label={`Remove ${item.file.name}`}><Close /></Button>
         )}
       </div>
     </li>

@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Tag } from 'lucide-react';
+import { Tag } from '@/components/icons';
 import ListRow from '@/components/ListRow';
 import type { ReactNode } from 'react';
 import { categoryMeta } from './overviewLabels.ts';

@@ -1,4 +1,5 @@
-import { Plus, X } from 'lucide-react';
+import { Add, Close } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import RowAction from '@/components/RowAction';
@@ -40,7 +41,7 @@ export default function RuleReplyVariants({ texts, onChange, linkUrl, error }: R
                 aria-invalid={bytes > MAX_MESSAGE_BYTES ? true : undefined}
                 aria-describedby={`${id}-size`}
               />
-              <RowAction label={`Remove other wording ${index + 1}`} onClick={() => remove(index)}><X /></RowAction>
+              <RowAction label={`Remove other wording ${index + 1}`} onClick={() => remove(index)}><Close /></RowAction>
             </div>
             <p id={`${id}-size`} className={cn('text-caption', bytes > MAX_MESSAGE_BYTES ? 'text-danger' : 'text-ink-faint')}>
               {bytes} of {MAX_MESSAGE_BYTES} bytes{linkUrl ? ' with the link' : ''}
@@ -51,7 +52,7 @@ export default function RuleReplyVariants({ texts, onChange, linkUrl, error }: R
       {error && <p className="text-sm text-danger" role="alert"><span className="sr-only">Error: </span>{error}</p>}
       {texts.length < MAX_REPLY_VARIANTS && (
         <Button type="button" size="sm" variant="ghost" className="self-start" onClick={() => onChange([...texts, ''])}>
-          <Plus data-icon="inline-start" />Add a wording
+          <Add data-icon="inline-start" />Add a wording
         </Button>
       )}
     </div>

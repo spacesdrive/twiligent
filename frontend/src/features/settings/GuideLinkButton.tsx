@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink } from 'lucide-react';
+import { External } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 
 export type ButtonVariant = React.ComponentProps<typeof Button>['variant'];
@@ -18,7 +18,7 @@ export default function GuideLinkButton({ href, children, disabled, variant = 'o
   return (
     <Button variant={variant} size="sm" render={<a href={href} target="_blank" rel="noopener noreferrer" />}>
       {children}
-      <ExternalLink data-icon="inline-end" />
+      <External data-icon="inline-end" />
     </Button>
   );
 }

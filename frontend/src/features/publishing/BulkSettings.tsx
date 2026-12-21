@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AtSign, Calendar, ChevronRight, Copy, MapPin, Send, Square, UserPlus } from 'lucide-react';
+import { At, Calendar, ChevronRight, Copy, Location, Send, Square, UserAdd } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
@@ -94,13 +94,13 @@ export default function BulkSettings({ bulk, igAccounts, pending, processing, on
         </summary>
         <div className="mt-4 flex flex-col gap-5">
           <FieldRow label="Collaborators" optional hint="Applied to every post. User names separated by commas; an @ or a profile link works too." htmlFor="bulk-collaborators">
-            <IconInput id="bulk-collaborators" icon={UserPlus} value={settings.collaborators} onChange={e => setSetting('collaborators', e.target.value)} placeholder="username1, username2" disabled={processing} />
+            <IconInput id="bulk-collaborators" icon={UserAdd} value={settings.collaborators} onChange={e => setSetting('collaborators', e.target.value)} placeholder="username1, username2" disabled={processing} />
           </FieldRow>
           <FieldRow label="Tagged people" optional hint="Applied to every post. User names separated by commas." htmlFor="bulk-tags">
-            <IconInput id="bulk-tags" icon={AtSign} value={settings.userTags} onChange={e => setSetting('userTags', e.target.value)} placeholder="@username1, @username2" disabled={processing} />
+            <IconInput id="bulk-tags" icon={At} value={settings.userTags} onChange={e => setSetting('userTags', e.target.value)} placeholder="@username1, @username2" disabled={processing} />
           </FieldRow>
           <FieldRow label="Location" optional hint="Applied to every post. The ID of the place's Facebook Page, from the About section of that Page." htmlFor="bulk-location">
-            <IconInput id="bulk-location" icon={MapPin} inputMode="numeric" value={settings.locationId} onChange={e => setSetting('locationId', e.target.value.trim())} placeholder="Facebook Page ID" disabled={processing} />
+            <IconInput id="bulk-location" icon={Location} inputMode="numeric" value={settings.locationId} onChange={e => setSetting('locationId', e.target.value.trim())} placeholder="Facebook Page ID" disabled={processing} />
           </FieldRow>
         </div>
       </details>

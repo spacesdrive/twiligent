@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KeyRound } from 'lucide-react';
+import { Key } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
@@ -82,7 +82,7 @@ export default function PasswordSection() {
             />
           </FieldRow>
           <Button type="submit" variant="outline" className="self-start" disabled={saving}>
-            {saving ? <Spinner className="size-4" /> : <KeyRound data-icon="inline-start" />}
+            {saving ? <Spinner className="size-4" /> : <Key data-icon="inline-start" />}
             {saving ? 'Saving password' : 'Save password'}
           </Button>
         </form>

@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
@@ -39,7 +39,7 @@ export default function ScheduledPostEditRow({ editor }: ScheduledPostEditRowPro
           <div className="flex justify-end gap-2">
             <Button type="button" size="sm" variant="outline" onClick={editor.cancelEdit}>Cancel</Button>
             <Button type="submit" size="sm" disabled={savingEdit}>
-              {savingEdit ? <Spinner className="size-3.5" /> : <CheckCircle2 data-icon="inline-start" />}
+              {savingEdit ? <Spinner className="size-3.5" /> : <CheckCircle data-icon="inline-start" />}
               {savingEdit ? 'Saving' : 'Save changes'}
             </Button>
           </div>

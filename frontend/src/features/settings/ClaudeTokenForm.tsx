@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Add } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -73,7 +73,7 @@ export default function ClaudeTokenForm({ creating, onCreate }: ClaudeTokenFormP
         </Select>
       </FieldRow>
       <Button type="submit" variant="outline" className="self-start" disabled={creating}>
-        {creating ? <Spinner className="size-4" /> : <Plus data-icon="inline-start" />}
+        {creating ? <Spinner className="size-4" /> : <Add data-icon="inline-start" />}
         {creating ? 'Creating token' : 'Create token'}
       </Button>
     </form>

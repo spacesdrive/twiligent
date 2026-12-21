@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Plus } from 'lucide-react';
+import { Add } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 
 export default function GettingStarted() {
@@ -10,7 +11,7 @@ export default function GettingStarted() {
         <p className="eyebrow text-brand-text">Getting started</p>
         <h2 id="getting-started-title" className="font-heading text-page-title font-semibold text-ink">Bring your channels into one picture.</h2>
         <p className="max-w-prose text-ink-muted">Add a YouTube channel or connect an Instagram Business or Creator account. Analytics start filling in as soon as an account is added.</p>
-        <div><Button render={<Link to="/accounts?add=1" />}><Plus data-icon="inline-start" aria-hidden="true" />Add account</Button></div>
+        <div><Button render={<Link to="/accounts?add=1" />}><Add data-icon="inline-start" aria-hidden="true" />Add account</Button></div>
       </div>
     </section>
   );
