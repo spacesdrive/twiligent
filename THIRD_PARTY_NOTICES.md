@@ -2,13 +2,13 @@
 
 Twiligent includes work by others under their own licences. This file gives the credit those licences ask for.
 
-## Solar icons
+## Hugeicons free icons
 
-- **Used in:** the public site (`site/`), generated into `site/src/components/icons.tsx` by `site/build/genIcons.ts`
-- **Author:** 480 Design
-- **Source:** [Solar Icons Set](https://www.figma.com/community/file/1166831539721848736), through the `@iconify-json/solar` package
-- **Licence:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
-- **Changes:** a selection of the icons, converted to React components that draw in the current text colour. The drawings themselves are unchanged.
+- **Used in:** the app (`frontend/src/components/icons.tsx`) and the public site (`site/src/components/icons.tsx`)
+- **Author:** Hugeicons
+- **Source:** [hugeicons.com](https://hugeicons.com), through the `@hugeicons/core-free-icons` and `@hugeicons/react` packages
+- **Licence:** MIT. Copyright (c) 2025 Hugeicons. The full MIT text is at the end of this file
+- **Changes:** a selection of the stroke-rounded icons, wrapped in React components that draw in the current text colour at a 1.7 stroke. The drawings themselves are unchanged.
 
 ## Intent UI chart components
 
