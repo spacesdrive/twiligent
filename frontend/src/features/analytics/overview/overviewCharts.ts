@@ -11,6 +11,8 @@ export type AccountGroups = Record<Platform, OverviewAccountFields[]>;
 export type AudiencePointType = Platform;
 
 export interface AudiencePoint {
+  // a channel and an Instagram account often share a name, so the axis keys points by this instead
+  key: string;
   name: string;
   value: number;
   type: AudiencePointType;
@@ -44,12 +46,14 @@ function itemName(item: ChartTrackedItem): string {
 
 export function audienceChartDataOf(groups: AccountGroups): AudiencePoint[] {
   return [
-    ...groups.youtube.map((account): AudiencePoint => ({
+    ...groups.youtube.map((account, index): AudiencePoint => ({
+      key:   `youtube-${index}`,
       name:  shortName(account.title || '', 12),
       value: account.subscriberCount || 0,
       type:  'youtube',
     })),
-    ...groups.instagram.map((account): AudiencePoint => ({
+    ...groups.instagram.map((account, index): AudiencePoint => ({
+      key:   `instagram-${index}`,
       name:  shortName(account.title || account.username || '', 12),
       value: account.followersCount || 0,
       type:  'instagram',
