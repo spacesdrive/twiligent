@@ -1,16 +1,20 @@
 import { useParams } from 'react-router-dom';
 import { UserRemove } from '@/components/icons';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import PageHeader from '@/components/PageHeader';
+import FilterBar from '@/components/FilterBar';
+import FigureStrip from '@/components/FigureStrip';
+import RefreshButton from '@/components/RefreshButton';
 import SurfaceBox from '@/components/SurfaceBox';
-import { EmptyState, ErrorState, PageSkeleton } from '@/components/StateViews';
+import { EmptyState, ErrorState } from '@/components/StateViews';
 import { useAppContext } from '../../../context/AppContext';
 import { useAccountAnalytics } from '../../../hooks/use-account-analytics';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 import { accountName } from '@/lib/accounts';
 import { api } from '../../../services/api';
-import { instagramChartsOf } from './instagramAnalyticsData.ts';
+import { instagramChartsOf, instagramTitle } from './instagramAnalyticsData.ts';
 import type { InstagramAnalytics as InstagramAnalyticsData } from '@shared/types/instagram.ts';
 import InstagramHeader from './InstagramHeader';
 import InstagramMetrics from './InstagramMetrics';
@@ -23,6 +27,8 @@ import InstagramTopPostsTable from './InstagramTopPostsTable';
 import InstagramTypeSummaryTable from './InstagramTypeSummaryTable';
 
 const BACK = { to: '/', label: 'Overview' };
+
+const FIGURE_LABELS = ['Followers', 'Views', 'Likes', 'Comments', 'Engagement rate'];
 
 export default function InstagramAnalytics() {
   const { id } = useParams();
@@ -44,18 +50,35 @@ export default function InstagramAnalytics() {
     );
   }
 
-  if (initialLoading) return <PageSkeleton metrics={6} />;
+  const refreshButton = <RefreshButton refreshing={refreshing} onRefresh={handleRefresh} disabled={initialLoading} />;
+
+  if (initialLoading) {
+    return (
+      <>
+        <FilterBar actions={refreshButton}>{null}</FilterBar>
+        <div className="flex flex-col gap-6">
+          <PageHeader title={accountName(account) || 'Instagram account'} back={BACK} />
+          <FigureStrip loading figures={FIGURE_LABELS.map(label => ({ label, value: null }))} />
+          <Skeleton className="h-72 rounded-card" />
+          <Skeleton className="h-72 rounded-card" />
+        </div>
+      </>
+    );
+  }
 
   const profileData = profile || account;
 
   if (!analytics) {
     return (
-      <div className="flex flex-col gap-6">
-        <InstagramHeader account={account} profile={profileData} back={BACK} refreshing={refreshing} onRefresh={handleRefresh} fetchedAt={null} />
-        <SurfaceBox>
-          <ErrorState title="Instagram analytics could not load" description={error ?? undefined} onRetry={retry} />
-        </SurfaceBox>
-      </div>
+      <>
+        <FilterBar actions={refreshButton}>{null}</FilterBar>
+        <div className="flex flex-col gap-6">
+          <InstagramHeader account={account} profile={profileData} back={BACK} fetchedAt={null} />
+          <SurfaceBox>
+            <ErrorState title="Instagram analytics could not load" description={error ?? undefined} onRetry={retry} />
+          </SurfaceBox>
+        </div>
+      </>
     );
   }
 
@@ -65,18 +88,20 @@ export default function InstagramAnalytics() {
   const topPosts = analyticsData.topPosts || [];
 
   return (
-    <div className="flex flex-col gap-6">
-      <InstagramHeader account={account} profile={profileData} back={BACK} refreshing={refreshing} onRefresh={handleRefresh} fetchedAt={fetchedAt} />
-
-      {error && (
-        <Alert variant="destructive" role="alert">
-          <AlertDescription>{error} The numbers below are from the last successful load.</AlertDescription>
-          <AlertAction><Button size="xs" variant="outline" onClick={retry}>Try again</Button></AlertAction>
-        </Alert>
-      )}
+    <>
+      <FilterBar actions={refreshButton}>{null}</FilterBar>
 
       <div className="flex flex-col gap-6" aria-busy={refreshing}>
-        <InstagramMetrics profile={profileData} analytics={analyticsData} />
+        <div className="flex flex-col gap-4">
+          <InstagramHeader account={account} profile={profileData} back={BACK} title={instagramTitle(analyticsData)} fetchedAt={fetchedAt} />
+          {error && (
+            <Alert variant="destructive" role="alert">
+              <AlertDescription>{error} The numbers below are from the last successful load.</AlertDescription>
+              <AlertAction><Button size="xs" variant="outline" onClick={retry}>Try again</Button></AlertAction>
+            </Alert>
+          )}
+          <InstagramMetrics profile={profileData} analytics={analyticsData} />
+        </div>
         <InstagramInsightChips analytics={analyticsData} />
         <InstagramEngagementCharts charts={charts} />
         <InstagramPostCharts charts={charts} />
@@ -89,6 +114,6 @@ export default function InstagramAnalytics() {
 
         {charts.typeRows.length > 0 && <InstagramTypeSummaryTable rows={charts.typeRows} />}
       </div>
-    </div>
+    </>
   );
 }
