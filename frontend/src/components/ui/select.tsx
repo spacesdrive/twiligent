@@ -36,7 +36,7 @@ function SelectTrigger({
   children,
   ...props
 }: SelectPrimitive.Trigger.Props & {
-  size?: "sm" | "default"
+  size?: "sm" | "default" | "field"
 }) {
   return (
     <SelectPrimitive.Trigger
@@ -63,7 +63,7 @@ function SelectContent({
   sideOffset = 4,
   align = "center",
   alignOffset = 0,
-  alignItemWithTrigger = true,
+  alignItemWithTrigger = false,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
@@ -83,7 +83,7 @@ function SelectContent({
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
           className={cn(
-            "relative isolate z-50 max-h-(--available-height) w-(--anchor-width) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-menu border border-line bg-popover p-1 text-popover-foreground shadow-md duration-(--duration-overlay) ease-(--ease-out) data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95",
+            "relative isolate z-50 max-h-(--available-height) w-max min-w-[max(var(--anchor-width),11.25rem)] max-w-[min(var(--available-width),20rem)] origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-menu bg-surface-raised p-1 text-ink shadow-md duration-(--duration-overlay) ease-(--ease-out) data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95",
             className
           )}
           {...props}>
@@ -117,7 +117,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center gap-1.5 min-h-8 rounded-row py-1.5 pr-8 pl-2 text-sm outline-hidden select-none focus:bg-surface-selected focus:text-ink data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+        "relative flex w-full cursor-default items-center gap-2 min-h-8 rounded-row not-first:mt-px font-medium py-1.5 pr-8 pl-2 text-sm outline-hidden select-none data-selected:bg-surface-hover focus:bg-surface-selected focus:text-ink data-highlighted:bg-surface-selected data-highlighted:text-ink data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
         className
       )}
       {...props}>
