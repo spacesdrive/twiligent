@@ -187,7 +187,7 @@ export default function VideoExplorer() {
   if (allFailed) {
     return (
       <>
-        <FilterBar actions={refreshButton}>{null}</FilterBar>
+        <FilterBar actions={refreshButton} />
         <div className="flex flex-col gap-6">
           <PageHeader title="Videos" description={meaning} />
           <SurfaceBox>

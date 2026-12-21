@@ -55,7 +55,7 @@ export default function InstagramAnalytics() {
   if (initialLoading) {
     return (
       <>
-        <FilterBar actions={refreshButton}>{null}</FilterBar>
+        <FilterBar actions={refreshButton} />
         <div className="flex flex-col gap-6">
           <PageHeader title={accountName(account) || 'Instagram account'} back={BACK} />
           <FigureStrip loading figures={FIGURE_LABELS.map(label => ({ label, value: null }))} />
@@ -71,7 +71,7 @@ export default function InstagramAnalytics() {
   if (!analytics) {
     return (
       <>
-        <FilterBar actions={refreshButton}>{null}</FilterBar>
+        <FilterBar actions={refreshButton} />
         <div className="flex flex-col gap-6">
           <InstagramHeader account={account} profile={profileData} back={BACK} fetchedAt={null} />
           <SurfaceBox>
@@ -89,7 +89,7 @@ export default function InstagramAnalytics() {
 
   return (
     <>
-      <FilterBar actions={refreshButton}>{null}</FilterBar>
+      <FilterBar actions={refreshButton} />
 
       <div className="flex flex-col gap-6" aria-busy={refreshing}>
         <div className="flex flex-col gap-4">
