@@ -1182,3 +1182,22 @@ New row ids come from `crypto.randomUUID()` (`newRowId()` in `backend/lib/ids.ts
 **Trade-offs:**
 - A post the GitHub Actions scheduler publishes gets its rule at the next Worker publish or reconcile run, up to about ten minutes later; comments in that gap are not answered.
 - The rule is an ordinary rule afterwards: editing the scheduled post does not change it, and it is edited or paused on the Instagram automation page.
+
+## ADR-055: One measured layout system for the frame, sections, boxes and controls, with 14 px interface text
+
+**Date:** 2026-12-22
+**Status:** Accepted
+
+**Decision:** The app takes its structure from one measured layout system (`docs/design-reference.md`, section 7): a 232 px page list and a 48 px title bar that stay still while only the content scrolls, an optional 48 px filter bar, sections of one shape (heading, one grey line, then the card about 57 px below), one box with a 14 px corner and a 48 px header, a figure strip in place of separate metric tiles, 28 px controls, 36 px form fields and 150 to 250 ms motion on `cubic-bezier(0.22, 1, 0.36, 1)`. Interface text, tables, buttons and menus are 14 px; paragraphs and form inputs stay 16 px. At most one 20 px line per page, the title, which states the page's finding (#202).
+
+**Context:** Pages had drifted apart: section gaps of 24 or 32 px, page titles of 24 and 28 px, metric figures of 28 px, controls of 36 to 40 px, filters that scrolled away and titles that named the page instead of saying what it shows. The owner chose one system and applied it to every page.
+
+**Alternatives considered:**
+- Keeping 16 px for all reading text (ADR-047 as written). At 16 px the dense tables and rows grow by a fifth and the figure strip no longer fits five columns at 1366 px; paragraphs and inputs keep 16 px, where reading and mobile zoom matter.
+- A 48 px icon rail with three areas. The app has one area of about ten pages, so a rail would add a click without grouping anything the page list does not already group.
+- Fully round buttons as on the public site. The app already used rounded rectangles for buttons and kept the capsule for badges; controls take the 8 px corner.
+
+**Trade-offs:**
+- The page list and title bar no longer scroll away, so a phone gets the full height only when the list is closed; under 768 px the list opens over the page instead.
+- Sticky parts inside a page now measure from the top of the content, not the window.
+- Two brand typefaces stay (Sora for headings, Manrope for text), at weights 500 and 600, instead of the system's single font.

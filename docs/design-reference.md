@@ -224,30 +224,34 @@ Platforms map to series: YouTube `chart-1`, Instagram `chart-3`, categories `cha
 | `--font-heading`, `--font-display` | Sora | Brand |
 | `--font-sans` | Manrope | Brand |
 | `--font-mono` | JetBrains Mono | Brand |
-| `--text-display` | 28px / 36px, -0.02em | Measured size, brand tracking |
-| `--text-page-title` | 24px / 30px, -0.015em | Measured |
-| `--text-section` | 16px / 24px, -0.01em | Measured |
-| `--text-body` | 14px / 20px | Measured |
-| `--text-small` | 13px / 19.5px | Measured |
-| `--text-caption` | 12px / 16px | Measured |
-| Spacing | 4px base (Tailwind scale) | Brand `space-*` |
-| `--radius-row` | 10px | Measured |
-| `--radius-control` | 10px | Measured |
-| `--radius-field` | 12px | Measured |
-| `--radius-card` | 16px | Measured, matches brand `radius-lg` |
-| `--radius-panel`, `--radius-dialog` | 24px | Measured, matches brand `radius-xl` |
+| `--text-display`, `--text-page-title` | 20px / 26px, -0.56px | Layout system (section 7): the one 20 px title per page |
+| `--text-section` | 16px / 21px, -0.13px | Layout system: section headings |
+| `--text-label` | 14px / 20px, -0.15px, weight 600 | Layout system: card titles and row names |
+| `--text-sm` | 14px / 20px, -0.11px, weight 500 | Layout system: text, cells, buttons, menus |
+| `--text-body` | 16px / 24px | ADR-047, amended by ADR-055: paragraphs and form inputs |
+| `--text-small` | 13px / 18px, -0.07px | Layout system: column names, hints, changes |
+| `--text-caption` | 12px / 16px | Layout system: badges |
+| `--text-figure` | 16px / 22px, -0.13px | Layout system: a figure in a strip |
+| `--text-metric` | 18px / 24px, -0.36px | Layout system: the main figure on a card |
+| Spacing | 2, 4, 6, 8, 12, 16, 24, 40px | Layout system: together 2 to 8, parts of a block 12 to 16, blocks 24 or more |
+| `--radius-row`, `--radius-control`, `--radius-field` | 8px | Layout system |
+| `--radius-menu` | 12px | Layout system |
+| `--radius-card` | 14px | Layout system |
+| `--radius-panel`, `--radius-dialog` | 20px | Layout system |
 | `--radius-pill` | 999px | Brand capsule (badges) |
-| `--control-h-sm` / `--control-h` / `--control-h-lg` | 32 / 36 / 40px | Measured |
-| `--nav-row-h` | 32px | Measured |
-| `--topbar-h` | 50px | Measured |
-| `--sidebar-w` | 256px | Measured |
-| `--shadow-sm/md/lg` | Brand values | Brand (borders before shadows) |
-| `--duration-fast` | 75ms | Measured control transitions |
-| `--duration-base` | 150ms | Measured navigation transitions |
-| `--duration-overlay` | 200ms | Measured dialog transition |
-| `--duration-fold` | 220ms | Brand fold entrance |
-| `--ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Measured |
-| `--ease-fold` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Brand |
+| `--control-h`, `--control-h-sm` / `--control-h-lg` / `--field-h` | 28 / 32 / 36px | Layout system: buttons, filters and selects / search / form fields; 44px under `pointer: coarse` |
+| `--nav-row-h` | 28px | Layout system; 44px on phones and touch screens |
+| `--topbar-h`, `--filterbar-h` | 48px | Layout system |
+| `--sidebar-w` | 232px | Layout system |
+| `--page-pad` / `--page-top` / `--page-end` | 20px (16px on phones) / 14px / 64px | Layout system |
+| `--card-header-h` / `--card-footer-h` | 48 / 40px | Layout system |
+| `--table-head-h` / `--table-row-h` | 38 / 41px | Layout system |
+| `--content-gallery` / `--content-form` / `--content-text` | 1024 / 672 / 736px | Layout system: galleries, forms, long text |
+| `--shadow-sm/md/lg` | Brand values | Brand; only floating parts (menus, dialogs, tooltips) carry a shadow |
+| `--duration-fast`, `--duration-base`, `--duration-overlay` | 150ms | Layout system: hover, press, menus and dialogs opening |
+| `--duration-fold` / `--duration-expand` | 200 / 250ms | Layout system: layout changes, page list, folding groups |
+| `--ease-out` (and `--ease-standard`, `--ease-fold`) | `cubic-bezier(0.22, 1, 0.36, 1)` | Layout system |
+| `--ease-panel` | `cubic-bezier(0.32, 0.72, 0, 1)` | Layout system: the page list sliding closed |
 
 ## 6. Differences from the October 2026 baseline
 
@@ -261,3 +265,15 @@ Platforms map to series: YouTube `chart-1`, Instagram `chart-3`, categories `cha
 | Underline tabs | Underline tabs; the active tab also carries a faint bordered pill | The pill is not reproduced; underline only |
 | Large choice cards | 24px radius, borderless wash, 20px padding | Confirmed |
 | Sidebar ground | Not in baseline | Sidebar is lighter than the page (`#171717` vs `#0F0F10`) |
+
+## 7. December 2026 layout system
+
+The frame, sizes, spacing, hierarchy and states were measured again on 22 Dec 2026 from a second reference dashboard at 1440 by 900 (ADR-055). Only structure was taken; the Twiligent colours, fonts, logo, icons and copy voice stay. The values are in the table above; the rules that come with them:
+
+- **Frame:** the app fills the window. The 232px page list and the 48px title bar stay still; the content is the only part that scrolls, with 20px side padding (16px on phones) and 64px of free space at the end. A page that filters puts its filters in a 48px filter bar under the title bar: filters on the left, page actions on the right, the main button last.
+- **Page list:** 28px rows with an 8px corner, 2px apart; a 15px grey icon, 8px, then the name, always dark. Chosen rows have a 5% ink background, hovered rows 3%; the brand colour is never a row background. Groups fold by their name (arrow 200ms, rows 250ms). The list slides closed behind its edge in 200ms and the choice is remembered; under 768px it opens over the page from a menu button with 44px rows.
+- **Sections:** heading 16px, 2px, one grey line of description, 14px, then the card, so the card starts about 57px under the heading on every page. Sections are 24px apart, at most six per page.
+- **Boxes:** one container, a 14px corner, a 1px line of ink at 8%, the page background and no shadow; a 48px header with a line of ink at 5%, a 16px body, a 40px footer when needed. Tables and charts reach the edges. Never a card inside a card.
+- **Figure strip:** three to five equal columns with hairlines between them in one box; label 13px grey, 8px, value 16px with its comparison beside it.
+- **Copy:** page names at most three words, buttons at most four, section headings at most five, section descriptions six to twelve words. Tooltips open after 150ms without a fade, at most 320px wide.
+
