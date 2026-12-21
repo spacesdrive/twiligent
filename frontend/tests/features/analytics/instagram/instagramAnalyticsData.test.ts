@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   typeRowsOf, contentMixOf, topPostsChartOf, dayOfWeekDataOf, timelineDataOf, instagramChartsOf, followerRatio,
-  typeViewsSubtitle, reportedViews,
+  typeViewsSubtitle, reportedViews, instagramTitle,
 } from '../../../../src/features/analytics/instagram/instagramAnalyticsData.ts';
 import type { InstagramContentTypeStatsMap, InstagramDayStats, InstagramMonthStats } from '../../../../../shared/types/instagram.ts';
 
@@ -55,4 +55,10 @@ test('views show only when Instagram reported them', () => {
   assert.equal(typeViewsSubtitle({}), 'No views reported');
   assert.equal(reportedViews(typeStats.reel, 'avgViews'), '1.5K');
   assert.equal(reportedViews(typeStats.video, 'totalViews'), '-');
+});
+
+test('the Instagram title gives likes per post against the followers', () => {
+  assert.equal(instagramTitle({}), 'No posts to analyze yet');
+  assert.equal(instagramTitle({ fetchedPosts: 1, avgLikes: 40 }), 'The latest post has 40 likes');
+  assert.equal(instagramTitle({ fetchedPosts: 25, avgLikes: 1500, likesPerFollower: 3.2 }), 'The last 25 posts average 1.5K likes, 3.2% of followers');
 });

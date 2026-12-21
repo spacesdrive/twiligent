@@ -1,4 +1,4 @@
-import MetricBox from '@/components/MetricBox';
+import FigureStrip from '@/components/FigureStrip';
 import MetricDetails from '@/components/MetricDetails';
 import Num from '@/components/Num';
 import { METRIC_ICONS } from '@/lib/metricIcons';
@@ -21,13 +21,15 @@ export default function InstagramMetrics({ profile, analytics }: InstagramMetric
   const postsPeriod = `Last ${analyzed} posts`;
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-        <MetricBox small icon={<Audience />} label="Followers" value={<Num value={profile.followersCount} />} period="Now" subtitle={`Following ${fmtNum(profile.followsCount)}`} highlight />
-        <MetricBox small icon={<Views />} label="Views" value={<Num value={analytics.totalViews} />} period={postsPeriod} subtitle={`${analytics.mediaWithViews || 0} report views`} />
-        <MetricBox small icon={<Likes />} label="Likes" value={<Num value={analytics.totalLikes} />} period={postsPeriod} />
-        <MetricBox small icon={<Comments />} label="Comments" value={<Num value={analytics.totalComments} />} period={postsPeriod} />
-        <MetricBox small icon={<Rate />} label="Engagement rate" value={`${analytics.engagementRate || 0}%`} period={postsPeriod} subtitle="Likes and comments per post, per follower" />
-      </div>
+      <FigureStrip
+        figures={[
+          { label: 'Followers', value: <Num value={profile.followersCount} />, context: `following ${fmtNum(profile.followsCount)}`, info: 'Followers now, and the accounts this profile follows.' },
+          { label: 'Views', value: <Num value={analytics.totalViews} />, context: `${analytics.mediaWithViews || 0} report views`, info: `Measured over the ${postsPeriod.toLowerCase()}.` },
+          { label: 'Likes', value: <Num value={analytics.totalLikes} />, context: postsPeriod.toLowerCase() },
+          { label: 'Comments', value: <Num value={analytics.totalComments} />, context: postsPeriod.toLowerCase() },
+          { label: 'Engagement rate', value: `${analytics.engagementRate || 0}%`, context: 'likes and comments per post, per follower', info: `Measured over the ${postsPeriod.toLowerCase()}.` },
+        ]}
+      />
 
       <MetricDetails
         subheader={`Worked out from the ${analyzed} most recent posts out of ${fmtNum(analytics.totalPosts || profile.mediaCount)}.`}

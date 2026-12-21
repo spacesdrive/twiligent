@@ -103,3 +103,11 @@ export function reportedViews(row: Partial<InstagramContentTypeStats>, field: 't
   if (row.viewsReported! > 0) return fmtNum(row[field]);
   return '-';
 }
+
+// the page title states the finding: likes per post, measured against the followers
+export function instagramTitle(analytics: Pick<Partial<InstagramAnalytics>, 'fetchedPosts' | 'avgLikes' | 'likesPerFollower'>): string {
+  const posts = analytics.fetchedPosts || 0;
+  if (posts === 0) return 'No posts to analyze yet';
+  const lead = posts === 1 ? `The latest post has ${fmtNum(analytics.avgLikes || 0)} likes` : `The last ${posts} posts average ${fmtNum(analytics.avgLikes || 0)} likes`;
+  return analytics.likesPerFollower ? `${lead}, ${analytics.likesPerFollower}% of followers` : lead;
+}
