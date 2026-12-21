@@ -11,11 +11,11 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={`Switch to the ${next} theme`}
       className={cn(
-        'flex size-10 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink',
+        'flex size-10 items-center justify-center rounded-control text-ink-muted transition-colors duration-150 hover:bg-surface-sunken hover:text-ink',
         className,
       )}
     >
-      {theme === 'dark' ? <Sun className="size-5" /> : <Moon className="size-5" />}
+      {theme === 'dark' ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>
   );
 }

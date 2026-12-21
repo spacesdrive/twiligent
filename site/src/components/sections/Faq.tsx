@@ -51,17 +51,17 @@ function Question({ q, a, open, onToggle }: { q: string; a: ReactNode; open: boo
           aria-expanded={open}
           aria-controls={id}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-[17px] font-semibold text-ink"
+          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-medium text-ink"
         >
           {q}
           {open ? (
-            <Close className="size-5 shrink-0 text-ink-muted" />
+            <Close className="size-4 shrink-0 text-ink-muted" />
           ) : (
-            <Add className="size-5 shrink-0 text-ink-muted" />
+            <Add className="size-4 shrink-0 text-ink-muted" />
           )}
         </button>
       </h3>
-      <div id={id} hidden={!open} className={cn('px-6 pb-5 text-base leading-7 text-ink-muted')}>
+      <div id={id} hidden={!open} className={cn('px-5 pb-4 text-base leading-6 text-ink-muted')}>
         {a}
       </div>
     </li>
@@ -74,9 +74,9 @@ export function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="mx-auto w-full max-w-3xl scroll-mt-24 px-5 py-24 md:py-32"
+      className="mx-auto w-full max-w-[736px] scroll-mt-24 px-5 py-12"
     >
-      <h2 id="faq-heading" className="display text-[36px] leading-[40px] text-ink md:text-[44px] md:leading-[50px]">
+      <h2 id="faq-heading" className="display text-[32px] leading-[38px] text-ink md:text-[44px] md:leading-[50px]">
         Questions, answered
       </h2>
       <ul className="mt-8 flex flex-col gap-3">
@@ -90,7 +90,7 @@ export function Faq() {
           />
         ))}
       </ul>
-      <p className="mt-6 text-[15px] text-ink-muted">
+      <p className="mt-6 text-sm text-ink-muted">
         More in the{' '}
         <Link to="/docs/reference/faq" className="font-medium text-accent-text underline underline-offset-4">
           FAQ

@@ -60,15 +60,15 @@ function FooterAnchor({ link }: { link: FooterLink }) {
 
 export function Footer() {
   return (
-    <footer className="mt-24">
+    <footer className="mt-12">
       <div className="on-band relative isolate overflow-hidden bg-fold">
         <RibbonCrop placement="bottom-left" size="w-[40rem]" className="-z-10" />
         <RibbonCrop placement="bottom-right" size="w-[30rem]" className="-z-10" />
         <div className="container-page flex flex-col items-center py-24 text-center text-white md:py-32">
-          <h2 className="display max-w-[16ch] text-[40px] leading-[46px] md:text-[56px] md:leading-[62px]">
+          <h2 className="display max-w-[16ch] text-[32px] leading-[38px] md:text-[44px] md:leading-[50px]">
             Bring every channel into view.
           </h2>
-          <p className="mt-4 max-w-xl text-lg leading-7 text-white/85">Start on our instance, or run your own.</p>
+          <p className="mt-3 max-w-xl text-base leading-6 text-white/85">Start on our instance, or run your own.</p>
           <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
             <Pill href={SIGN_UP_URL} variant="white" size="lg" className="w-full sm:w-auto">
               Create an account
@@ -90,11 +90,11 @@ export function Footer() {
 
       <div className="bg-surface pb-10">
         <div className="container-page">
-          <div className="relative -mt-10 rounded-xl border border-line bg-surface-raised px-6 py-10 md:px-12">
+          <div className="relative -mt-10 rounded-card border border-line bg-surface-raised px-6 py-8 md:px-10">
             <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
               <div className="flex flex-col gap-3">
                 <Logo className="h-7" />
-                <p className="max-w-xs text-[15px] leading-6 text-ink-muted">
+                <p className="max-w-xs text-sm leading-5 text-ink-muted">
                   YouTube and Instagram in one dashboard you can run yourself.
                 </p>
               </div>

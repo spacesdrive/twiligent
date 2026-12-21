@@ -76,10 +76,10 @@ export default function HomeBelow() {
       <section
         id="own"
         aria-labelledby="own-heading"
-        className="container-page flex scroll-mt-24 flex-col gap-8 py-24 md:gap-12 md:py-32"
+        className="container-page flex scroll-mt-24 flex-col gap-8 py-12 md:gap-10"
       >
         <SectionHeader id="own-heading" title="Runs on accounts you own." />
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <BentoCard
             title="Your own database"
             text="Everything lives in your Supabase project, and each member's data is kept apart."
@@ -95,7 +95,7 @@ export default function HomeBelow() {
             <EdgeMock />
           </BentoCard>
         </div>
-        <div className="grid gap-5 md:grid-cols-[5fr_8fr]">
+        <div className="grid gap-4 md:grid-cols-[5fr_8fr]">
           <BentoCard
             title="Mostly free plans"
             text="Supabase, Cloudflare, Cloudinary and Upstash free plans are enough to start."
@@ -112,7 +112,7 @@ export default function HomeBelow() {
             <SignInMock />
           </BentoCard>
         </div>
-        <div className="grid gap-5 md:grid-cols-[8fr_5fr]">
+        <div className="grid gap-4 md:grid-cols-[8fr_5fr]">
           <BentoCard
             title="Access that stays fresh"
             text="Instagram access renews by itself every day."
@@ -143,10 +143,10 @@ export default function HomeBelow() {
       <section
         id="team"
         aria-labelledby="team-heading"
-        className="container-page flex scroll-mt-24 flex-col gap-8 py-24 md:gap-12 md:py-32"
+        className="container-page flex scroll-mt-24 flex-col gap-8 py-12 md:gap-10"
       >
         <SectionHeader id="team-heading" title="Made for the team behind the channels." />
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           <BentoCard title="Overview" text="Totals, comparisons and leaderboards across every account." tone="fold">
             <LeaderboardMock />
           </BentoCard>

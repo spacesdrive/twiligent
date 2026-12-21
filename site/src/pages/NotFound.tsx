@@ -13,13 +13,13 @@ export default function NotFound() {
       <FoldBand
         tone="dusk"
         placement="bottom-right"
-        className="flex flex-col items-start gap-5 rounded-xl px-8 py-16 md:px-14 md:py-24"
+        className="flex flex-col items-start gap-4 rounded-panel px-8 py-16 md:px-14 md:py-20"
       >
         <p className="eyebrow text-white/70">Error 404</p>
-        <h1 className="display max-w-[14ch] text-[40px] leading-[46px] text-white md:text-[56px] md:leading-[62px]">
+        <h1 className="display max-w-[14ch] text-[32px] leading-[38px] text-white md:text-[44px] md:leading-[50px]">
           This page is not here.
         </h1>
-        <p className="max-w-lg text-lg leading-7 text-white/80">
+        <p className="max-w-lg text-base leading-6 text-white/80">
           The link may be old, or the address may have a typo. Start from the home page, or look in the docs.
         </p>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
