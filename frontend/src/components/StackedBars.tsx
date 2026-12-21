@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import SurfaceBox from '@/components/SurfaceBox';
 import SegmentedChoice from '@/components/SegmentedChoice';
+import Section from '@/components/Section';
 import RollingNumber from '@/components/RollingNumber';
 import LiveStatus from '@/components/LiveStatus';
 import { stackedColumns, tooltipLeft } from '@/lib/stackedBars';
@@ -29,6 +30,8 @@ export interface StackedBarsProps {
   // one view, or several the person switches between (by day, by week)
   views: StackedView[];
   height?: number;
+  // the title and subtitle become the section heading and description, with the range switch beside them
+  asSection?: boolean;
   gap?: number;
   className?: string;
 }
@@ -37,7 +40,7 @@ const TIP_WIDTH = 152;
 
 // adapted from Bencho's Stacked bars (MIT, see THIRD_PARTY_NOTICES.md): run along the bars, or use the arrow keys, and
 // one column is ringed while a tooltip glides beside it with the period, the total and what made it up
-export default function StackedBars({ title, subtitle, unit, series, views, height = 120, gap = 6, className }: StackedBarsProps) {
+export default function StackedBars({ title, subtitle, unit, series, views, height = 120, gap = 6, className, asSection = false }: StackedBarsProps) {
   const [viewId, setViewId] = useState(views[0]?.id ?? '');
   const view = views.find(item => item.id === viewId) ?? views[0];
   const points = useMemo(() => view?.points ?? [], [view]);
@@ -104,20 +107,17 @@ export default function StackedBars({ title, subtitle, unit, series, views, heig
       .join(', ')}.`
     : '';
 
-  return (
-    <SurfaceBox
-      title={title}
-      subheader={subtitle}
-      className={className}
-      secondary={views.length > 1 ? (
-        <SegmentedChoice
-          name={`${title}-range`}
-          options={views.map(item => ({ value: item.id, label: item.label }))}
-          value={view?.id ?? ''}
-          onChange={next => { setViewId(next); setAt(null); }}
-        />
-      ) : undefined}
-    >
+  const rangeSwitch = views.length > 1 ? (
+    <SegmentedChoice
+      name={`${title}-range`}
+      label={`${title} range`}
+      options={views.map(item => ({ value: item.id, label: item.label }))}
+      value={view?.id ?? ''}
+      onChange={next => { setViewId(next); setAt(null); }}
+    />
+  ) : undefined;
+
+  const body = (
       <div className="stb flex flex-col gap-3" data-scrub={current ? '' : undefined}>
         <p className="flex items-baseline gap-2">
           <RollingNumber text={fmtNumFull(total)} className="text-metric font-semibold tracking-tight" />
@@ -212,6 +212,18 @@ export default function StackedBars({ title, subtitle, unit, series, views, heig
         </ul>
         <LiveStatus message={status} />
       </div>
+  );
+
+  if (asSection) {
+    return (
+      <Section title={title} description={subtitle} actions={rangeSwitch} className={className}>
+        <SurfaceBox>{body}</SurfaceBox>
+      </Section>
+    );
+  }
+  return (
+    <SurfaceBox title={title} subheader={subtitle} className={className} secondary={rangeSwitch}>
+      {body}
     </SurfaceBox>
   );
 }

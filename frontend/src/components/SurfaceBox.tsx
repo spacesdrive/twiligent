@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 import { cn } from '@/lib/utils';
-import { SurfaceTitleContext } from './surfaceTitle';
+import { SurfaceTitleContext, useSurfaceTitleId } from './surfaceTitle';
 
 export interface SurfaceBoxProps extends Omit<React.ComponentProps<'section'>, 'title' | 'content'> {
   children?: React.ReactNode;
@@ -30,8 +30,10 @@ export default function SurfaceBox({
   ...props
 }: SurfaceBoxProps) {
   const titleId = useId();
+  // an untitled box inside a Section keeps the section heading as its table's name
+  const inheritedTitleId = useSurfaceTitleId();
   return (
-    <SurfaceTitleContext.Provider value={title ? titleId : undefined}>
+    <SurfaceTitleContext.Provider value={title ? titleId : inheritedTitleId}>
       <section
         className={cn('flex min-w-0 flex-col overflow-hidden rounded-card border border-line bg-surface text-ink', className)}
         {...props}
