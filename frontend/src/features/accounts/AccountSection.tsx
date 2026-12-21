@@ -19,7 +19,7 @@ export interface AccountSectionProps {
 
 export default function AccountSection({ section, accounts, refreshingId, onRefresh, onDelete, notice, extraFor }: AccountSectionProps) {
   return (
-    <section id={section.key} aria-labelledby={`${section.key}-accounts-title`} className="flex scroll-mt-20 flex-col gap-3">
+    <section id={section.key} aria-labelledby={`${section.key}-accounts-title`} className="flex min-w-0 scroll-mt-20 flex-col">
       <SectionHeader
         title={
           <span id={`${section.key}-accounts-title`} className="flex items-center gap-2">
@@ -29,8 +29,8 @@ export default function AccountSection({ section, accounts, refreshingId, onRefr
           </span>
         }
       />
-      {notice}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {notice && <div className="mt-3.5">{notice}</div>}
+      <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {accounts.map(acct => (
           <AccountCard
             key={acct.id}

@@ -102,3 +102,14 @@ export interface AddAccountProblem {
 export function channelFieldProblem(input: string): AddAccountProblem | null {
   return input.trim() ? null : { field: 'channel', message: 'Paste a channel link, an @handle or a channel ID that starts with UC.' };
 }
+
+// the page title states what needs doing first: a channel that must sign in again before it can publish
+export function accountsTitle(accountCount: number, needsSignInCount: number): string {
+  if (accountCount === 0) return 'No accounts connected yet';
+  if (needsSignInCount > 0) {
+    return needsSignInCount === 1
+      ? '1 channel needs a new Google sign-in to publish'
+      : `${needsSignInCount} channels need a new Google sign-in to publish`;
+  }
+  return accountCount === 1 ? '1 account connected' : `${accountCount} accounts connected`;
+}

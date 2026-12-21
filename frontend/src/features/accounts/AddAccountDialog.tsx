@@ -63,7 +63,7 @@ export default function AddAccountDialog({ flow }: AddAccountDialogProps) {
 
   return (
     <Dialog open={flow.dialogOpen} onOpenChange={open => { if (!open) flow.closeDialog(); }}>
-      <DialogContent ref={contentRef} className="sm:max-w-xl">
+      <DialogContent ref={contentRef}>
         <DialogHeader>
           <DialogTitle>{platform ? platformChoiceTitle(platform) : 'Add account'}</DialogTitle>
           <DialogDescription>

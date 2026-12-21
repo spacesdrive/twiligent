@@ -9,7 +9,7 @@ import { accountName, groupByPlatform, platformSummary } from '@/lib/accounts';
 import { docsUrl } from '@/lib/docs';
 import { cn } from '@/lib/utils';
 import { useAppContext } from '../../context/AppContext';
-import { visibleSections } from './accountManagerData';
+import { accountsTitle, visibleSections } from './accountManagerData';
 import { useAddAccount } from './useAddAccount';
 import { useAccountRefresh } from './useAccountRefresh';
 import { useAccountDelete } from './useAccountDelete';
@@ -41,6 +41,7 @@ export default function AccountManager() {
   const publishingOf = (acct: AppAccount) => cardPublishing(acct, publishingStatus);
   const pendingPublishing = pendingDelete ? publishingOf(pendingDelete).kind : 'hidden';
   const deletingVerified = pendingPublishing === 'verified' || pendingPublishing === 'needs_sign_in';
+  const needsSignIn = groups.youtube.filter(acct => publishingOf(acct).kind === 'needs_sign_in').length;
 
   const youtubeNotice = youtube.error ? (
     <Alert variant="destructive" role="alert">
@@ -70,9 +71,9 @@ export default function AccountManager() {
   };
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex max-w-(--content-gallery) flex-col gap-6">
       <PageHeader
-        title="Accounts"
+        title={accountsTitle(accounts.length, needsSignIn)}
         description={accounts.length > 0 ? platformSummary(accounts) : 'No accounts added yet'}
         actions={
           <>
