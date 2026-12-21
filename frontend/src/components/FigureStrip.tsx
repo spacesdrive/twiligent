@@ -82,13 +82,13 @@ export default function FigureStrip({ figures, loading = false, className, ...pr
               <Skeleton className="h-6 w-20" />
             ) : (
               <>
-                <span className="truncate text-metric font-semibold text-ink tabular-nums">
+                <span className="shrink-0 text-metric font-semibold whitespace-nowrap text-ink tabular-nums">
                   {figure.value ?? <span aria-label="Not available">-</span>}
                 </span>
                 {figure.change !== undefined && (
                   <Change change={figure.change} comparison={figure.changeComparison} upIsGood={figure.upIsGood ?? true} />
                 )}
-                {figure.context && <span className="truncate text-small text-ink-faint">{figure.context}</span>}
+                {figure.context && <span className="min-w-0 truncate text-small text-ink-faint" title={typeof figure.context === 'string' ? figure.context : undefined}>{figure.context}</span>}
               </>
             )}
           </dd>

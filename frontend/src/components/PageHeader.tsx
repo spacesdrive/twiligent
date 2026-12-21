@@ -53,7 +53,7 @@ export default function PageHeader({
               ref={headingRef}
               tabIndex={-1}
               className={cn(
-                'font-heading font-semibold text-ink focus-visible:outline-offset-4',
+                'font-heading font-semibold text-ink outline-none',
                 size === 'display' ? 'text-display' : 'text-page-title',
                 'text-balance',
               )}
