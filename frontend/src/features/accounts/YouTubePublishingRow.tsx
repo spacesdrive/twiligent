@@ -1,5 +1,5 @@
 import React from 'react';
-import { Check, CheckCircle2, CircleDashed, TriangleAlert } from 'lucide-react';
+import { Check, CheckCircle, DashedCircle, AlertTriangle } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -30,7 +30,7 @@ export default function YouTubePublishingRow({ publishing, channelName, verifyin
     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-divider pt-3">
       {publishing.kind === 'verified' && (
         <>
-          <Badge variant="success"><CheckCircle2 />Verified for publishing</Badge>
+          <Badge variant="success"><CheckCircle />Verified for publishing</Badge>
           <Button variant="ghost" size="sm" className="text-ink-muted" onClick={onTurnOff} aria-label={`Turn off publishing for ${channelName}`}>
             Turn off
           </Button>
@@ -38,14 +38,14 @@ export default function YouTubePublishingRow({ publishing, channelName, verifyin
       )}
       {publishing.kind === 'needs_sign_in' && (
         <>
-          <Badge variant="warning"><TriangleAlert />Needs a new sign-in</Badge>
+          <Badge variant="warning"><AlertTriangle />Needs a new sign-in</Badge>
           {verifyButton('Verify again')}
         </>
       )}
       {publishing.kind === 'unverified' && (
         <>
           <span className="flex items-center gap-1.5 text-sm text-ink-muted">
-            <CircleDashed className="size-4" aria-hidden="true" />
+            <DashedCircle className="size-4" aria-hidden="true" />
             Not verified for publishing
           </span>
           {verifyButton('Verify')}

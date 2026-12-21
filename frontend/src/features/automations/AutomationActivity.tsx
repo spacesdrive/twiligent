@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { AlertCircle, History, MessageCircle, RefreshCw, RotateCcw, Send } from 'lucide-react';
+import { AlertCircle, History, Comment, Refresh, RotateLeft, Send } from '@/components/icons';
+
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -105,7 +106,7 @@ function ActivityRow({ item, now, ruleName, username, retrying, onRetry, onRetry
         <div className="flex flex-col gap-2.5">
           {item.status === 'ignored' && <Badge variant="secondary" className="self-start">{statusDisplay(item).label}</Badge>}
           {item.status !== 'ignored' && (!privateOff || !publicReply) && <ReplyLine icon={<Send />} label="Private reply" status={statusDisplay(item)} detail={privateDetail} />}
-          {publicReply && <ReplyLine icon={<MessageCircle />} label="Public reply" status={publicStatusDisplay(publicReply)} detail={publicDetail} />}
+          {publicReply && <ReplyLine icon={<Comment />} label="Public reply" status={publicStatusDisplay(publicReply)} detail={publicDetail} />}
         </div>
       </TableCell>
       <TableCell className="text-right">
@@ -116,7 +117,7 @@ function ActivityRow({ item, now, ruleName, username, retrying, onRetry, onRetry
               onClick={() => onRetry(item)}
               disabled={retrying !== null}
             >
-              {retrying === 'private' ? <Spinner /> : <RotateCcw />}
+              {retrying === 'private' ? <Spinner /> : <RotateLeft />}
             </RowAction>
           )}
           {canRetryPublic(item, now) && (
@@ -125,7 +126,7 @@ function ActivityRow({ item, now, ruleName, username, retrying, onRetry, onRetry
               onClick={() => onRetryPublic(item)}
               disabled={retrying !== null}
             >
-              {retrying === 'public' ? <Spinner /> : <MessageCircle />}
+              {retrying === 'public' ? <Spinner /> : <Comment />}
             </RowAction>
           )}
         </div>
@@ -160,7 +161,7 @@ export default function AutomationActivity({ activity, accounts, rules }: Automa
           <p className="max-w-prose text-small text-ink-muted">Every comment received on an account with an active rule, and what happened to its private and public replies. The status filter follows the private reply.</p>
         </div>
         <Button size="sm" variant="outline" onClick={activity.load} disabled={activity.loading}>
-          <RefreshCw data-icon="inline-start" className={cn(activity.loading && 'animate-spin')} />
+          <Refresh data-icon="inline-start" className={cn(activity.loading && 'animate-spin')} />
           {activity.loading ? 'Refreshing' : 'Refresh'}
         </Button>
       </div>

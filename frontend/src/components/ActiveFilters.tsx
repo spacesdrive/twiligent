@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { Close } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import LiveStatus from './LiveStatus';
 
@@ -31,7 +31,7 @@ export default function ActiveFilters({ countLabel, filters, onClearAll }: Activ
                 className="inline-flex h-6 items-center gap-1 rounded-pill border border-line-control bg-surface-raised pr-1.5 pl-2 text-caption font-medium text-ink transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {filter.label}
-                <X className="size-3 stroke-[1.75] text-ink-muted" aria-hidden="true" />
+                <Close className="size-3 stroke-[1.75] text-ink-muted" aria-hidden="true" />
               </button>
             </li>
           ))}

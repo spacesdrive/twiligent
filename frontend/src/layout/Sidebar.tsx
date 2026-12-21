@@ -2,9 +2,7 @@ import React, { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useSmoothTheme } from '@/hooks/use-smooth-theme';
-import {
-  Search, Tag, Settings, LogOut, Sun, Moon, Monitor, ChevronsUpDown, BookOpen, ChevronDown, ChevronUp, ChevronRight, PanelLeftClose,
-} from 'lucide-react';
+import { Search, Tag, Settings, LogOut, Sun, Moon, Monitor, Sort, Docs, ChevronDown, ChevronUp, ChevronRight, PanelClose } from '@/components/icons';
 import {
   Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarHeader,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar,
@@ -105,7 +103,7 @@ export default function AppSidebar({ categories, onOpenPalette, onSignOut }: App
           <Logo variant="wordmark" className="h-3.5" />
         </Link>
         <HeaderButton label={searchLabel} onClick={onOpenPalette}><Search /></HeaderButton>
-        <HeaderButton label={hideLabel} onClick={toggleSidebar}><PanelLeftClose /></HeaderButton>
+        <HeaderButton label={hideLabel} onClick={toggleSidebar}><PanelClose /></HeaderButton>
       </SidebarHeader>
 
       <SidebarContent className="gap-0 px-3 pt-3 pb-8 mask-b-from-[calc(100%-2rem)] mask-b-to-100%">
@@ -233,7 +231,7 @@ function UserMenu({ onSignOut }: { onSignOut: () => void }) {
               <span className="truncate text-sm font-medium text-ink">{email.split('@')[0] || 'Account'}</span>
               <span className="truncate text-small text-ink-faint">{email}</span>
             </span>
-            <ChevronsUpDown className="size-[15px]! text-ink-faint" />
+            <Sort className="size-[15px]! text-ink-faint" />
           </DropdownMenuTrigger>
           <DropdownMenuContent side="top" align="start" className="w-(--anchor-width) min-w-56">
             <DropdownMenuGroup>
@@ -247,7 +245,7 @@ function UserMenu({ onSignOut }: { onSignOut: () => void }) {
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={() => navigate('/settings')}><Settings />Settings</DropdownMenuItem>
             <DropdownMenuItem onClick={() => window.open(docsUrl(), '_blank', 'noopener')}>
-              <BookOpen />Documentation<span className="sr-only"> (opens in a new tab)</span>
+              <Docs />Documentation<span className="sr-only"> (opens in a new tab)</span>
             </DropdownMenuItem>
             <DropdownMenuItem onClick={onSignOut}><LogOut />Sign out</DropdownMenuItem>
           </DropdownMenuContent>

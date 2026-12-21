@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import { ArrowRight, Docs, External } from '@/components/icons';
 import SurfaceBox from '@/components/SurfaceBox';
 import SettingsSection from './SettingsSection';
 import { DOC_LINKS, EXTERNAL_LINKS } from './settingsData';
@@ -16,7 +16,7 @@ export default function UsefulLinksSection() {
             rel="noopener noreferrer"
             className="flex items-center justify-between gap-2 px-5 py-3 text-sm text-ink transition-colors duration-(--duration-fast) hover:bg-surface-hover"
           >
-            <span className="flex items-center gap-2"><BookOpen className="size-4 shrink-0 stroke-[1.75] text-ink-faint" />{label}</span>
+            <span className="flex items-center gap-2"><Docs className="size-4 shrink-0 stroke-[1.75] text-ink-faint" />{label}</span>
             <ArrowRight className="size-4 shrink-0 text-ink-faint" />
           </a>
         ))}
@@ -29,7 +29,7 @@ export default function UsefulLinksSection() {
             className="flex items-center justify-between gap-2 px-5 py-3 text-sm text-ink transition-colors duration-(--duration-fast) hover:bg-surface-hover"
           >
             {label}
-            <ExternalLink className="size-4 shrink-0 text-ink-faint" />
+            <External className="size-4 shrink-0 text-ink-faint" />
           </a>
         ))}
       </SurfaceBox>

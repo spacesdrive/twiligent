@@ -1,5 +1,4 @@
-import { LayoutGrid, List } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Grid, List, type AppIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 import { useRovingRadio } from '@/components/useRovingRadio';
 
@@ -10,7 +9,7 @@ const LAYOUT_MODES: readonly LayoutMode[] = ['table', 'grid'];
 interface LayoutOption {
   value: LayoutMode;
   label: string;
-  Icon: LucideIcon;
+  Icon: AppIcon;
 }
 
 export interface LayoutToggleProps {
@@ -18,7 +17,7 @@ export interface LayoutToggleProps {
   onChange: (value: LayoutMode) => void;
 }
 
-const LAYOUTS: LayoutOption[] = [{ value: 'table', label: 'List', Icon: List }, { value: 'grid', label: 'Grid', Icon: LayoutGrid }];
+const LAYOUTS: LayoutOption[] = [{ value: 'table', label: 'List', Icon: List }, { value: 'grid', label: 'Grid', Icon: Grid }];
 
 export default function LayoutToggle({ value, onChange }: LayoutToggleProps) {
   const { onKeyDown, tabIndexOf } = useRovingRadio(LAYOUT_MODES, value, onChange);

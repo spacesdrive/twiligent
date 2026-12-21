@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, ExternalLink, UserCheck } from 'lucide-react';
+import { Mail, External, UserCheck } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { ADMIN_EMAIL, adminMailto, INSTAGRAM_TESTER_INVITES_URL } from '@/lib/contact';
 import { cn } from '@/lib/utils';
@@ -87,7 +87,7 @@ export default function InstagramTesterNotice({ compact = false, className }: In
           <Mail data-icon="inline-start" />Email the administrator
         </Button>
         <Button size="sm" variant="ghost" render={<a href={INSTAGRAM_TESTER_INVITES_URL} target="_blank" rel="noopener noreferrer" />}>
-          <ExternalLink data-icon="inline-start" />Open tester invites<span className="sr-only"> (opens in a new tab)</span>
+          <External data-icon="inline-start" />Open tester invites<span className="sr-only"> (opens in a new tab)</span>
         </Button>
       </div>
     </div>

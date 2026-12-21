@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Upload, X } from 'lucide-react';
+import { Upload, Close } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import SurfaceBox from '@/components/SurfaceBox';
 import { FieldRow } from '@/components/DetailPanel';
@@ -39,7 +39,7 @@ function MediaPreview({ file, filePreview, selectedType, onClear }: MediaPreview
           aria-label={`Remove ${file.name}`}
           className="absolute top-2 right-2 flex size-8 items-center justify-center rounded-full bg-media-scrim/75 text-on-media transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <X className="size-4" aria-hidden="true" />
+          <Close className="size-4" aria-hidden="true" />
         </button>
       </div>
       <div className="min-w-0">

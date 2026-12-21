@@ -1,4 +1,4 @@
-import { Check, ImageOff } from 'lucide-react';
+import { Check, ImageOff } from '@/components/icons';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';

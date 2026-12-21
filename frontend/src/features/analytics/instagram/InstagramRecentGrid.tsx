@@ -1,4 +1,4 @@
-import { Image } from 'lucide-react';
+import { Image } from '@/components/icons';
 import SurfaceBox from '@/components/SurfaceBox';
 import { MediaChip } from '@/components/MediaCard';
 import { EmptyState } from '@/components/StateViews';

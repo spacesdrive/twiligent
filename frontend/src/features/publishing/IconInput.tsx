@@ -1,9 +1,9 @@
 import type { ComponentProps } from 'react';
-import type { LucideIcon } from 'lucide-react';
+import type { AppIcon } from '@/components/icons';
 import { Input } from '@/components/ui/input';
 
 interface IconInputProps extends ComponentProps<typeof Input> {
-  icon: LucideIcon;
+  icon: AppIcon;
 }
 
 export default function IconInput({ icon, ...props }: IconInputProps) {

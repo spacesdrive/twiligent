@@ -1,7 +1,4 @@
-import {
-  LayoutDashboard, PlaySquare, Scissors, Clapperboard, Bookmark, Send, CloudUpload, Zap, Users, Settings,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Dashboard, PlaySquare, Scissors, Clapperboard, Bookmark, Send, CloudUpload, Flash, Users, Settings, type AppIcon } from '@/components/icons';
 import { activeNavPath, routeTitle as titleForRoute } from './routes';
 import type { RouteTitle } from './routes';
 
@@ -10,7 +7,7 @@ export type { RouteTitle } from './routes';
 export interface NavItem {
   path: string;
   label: string;
-  icon: LucideIcon;
+  icon: AppIcon;
 }
 
 export interface NavGroup {
@@ -23,7 +20,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Analytics',
     items: [
-      { path: '/',                label: 'Overview',          icon: LayoutDashboard },
+      { path: '/',                label: 'Overview',          icon: Dashboard },
       { path: '/videos',          label: 'Videos',            icon: PlaySquare },
       { path: '/shorts',          label: 'Shorts',            icon: Scissors },
       { path: '/instagram',       label: 'Instagram content', icon: Clapperboard },
@@ -35,7 +32,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { path: '/publish',     label: 'Instagram publishing', icon: Send },
       { path: '/youtube-uploads', label: 'YouTube uploads', icon: CloudUpload },
-      { path: '/automations', label: 'Instagram automation', icon: Zap },
+      { path: '/automations', label: 'Instagram automation', icon: Flash },
     ],
   },
   {

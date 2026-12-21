@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { History, Megaphone, MessageCircle, Send, UserCheck } from 'lucide-react';
+import { History, Megaphone, Comment, Send, UserCheck } from '@/components/icons';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -196,7 +196,7 @@ function RuleEditor({ ruleId, initialForm, igAccounts, saveRule }: RuleEditorPro
                   id="rule-link-mode"
                   options={[
                     { value: 'now', label: 'In the first message', icon: <Send /> },
-                    { value: 'reply', label: 'After they reply', icon: <MessageCircle /> },
+                    { value: 'reply', label: 'After they reply', icon: <Comment /> },
                     { value: 'follow', label: 'After they reply, if they follow', icon: <UserCheck /> },
                   ]}
                   value={linkMode}
@@ -254,7 +254,7 @@ function RuleEditor({ ruleId, initialForm, igAccounts, saveRule }: RuleEditorPro
             </ReplySection>
             <ReplySection
               id="rule-public"
-              icon={<MessageCircle />}
+              icon={<Comment />}
               title="Reply publicly under the comment"
               description="Everyone can see it. One wording is picked for each comment, so a busy post does not fill with the same words, and each person gets at most one public reply per post a day."
               checked={form.publicReplyEnabled}

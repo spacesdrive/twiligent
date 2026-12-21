@@ -1,4 +1,4 @@
-import { Calendar, Send } from 'lucide-react';
+import { Calendar, Send } from '@/components/icons';
 import SegmentedChoice from '@/components/SegmentedChoice';
 
 interface ScheduleToggleProps {

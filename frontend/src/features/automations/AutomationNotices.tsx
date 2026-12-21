@@ -1,4 +1,4 @@
-import { AlertCircle, PauseCircle } from 'lucide-react';
+import { AlertCircle, PauseCircle } from '@/components/icons';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { docsUrl } from '@/lib/docs';
 import type { AutomationSettings } from '@shared/types/automation.ts';

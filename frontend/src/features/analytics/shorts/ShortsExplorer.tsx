@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Scissors, Plus } from 'lucide-react';
+import { Scissors, Add } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import PageHeader from '@/components/PageHeader';
@@ -85,7 +86,7 @@ export default function ShortsExplorer() {
             icon={<Scissors />}
             title="No YouTube channels yet"
             description="Add a channel and its Shorts appear here, ranked by views."
-            action={<Button render={<Link to="/accounts?add=1" />}><Plus data-icon="inline-start" aria-hidden="true" />Add a channel</Button>}
+            action={<Button render={<Link to="/accounts?add=1" />}><Add data-icon="inline-start" aria-hidden="true" />Add a channel</Button>}
           />
         </SurfaceBox>
       </div>

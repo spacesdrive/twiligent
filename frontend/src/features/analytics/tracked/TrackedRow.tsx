@@ -1,4 +1,4 @@
-import { ExternalLink, Pencil, RefreshCw, Trash2 } from 'lucide-react';
+import { External, Edit, Refresh, Delete } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { TableCell, TableRow } from '@/components/ui/table';
@@ -55,11 +55,11 @@ export default function TrackedRow({ item, isSelected, isRefreshing, onToggle, o
       <TableCell>
         <div className="flex items-center justify-end gap-0.5">
           <RowAction label="Refresh live data" target={title} onClick={() => onRefresh(item.id)} disabled={isRefreshing}>
-            <RefreshCw className={cn(isRefreshing && 'animate-spin')} aria-hidden="true" />
+            <Refresh className={cn(isRefreshing && 'animate-spin')} aria-hidden="true" />
           </RowAction>
-          <RowAction label="Edit" target={title} onClick={() => onEdit(item)}><Pencil aria-hidden="true" /></RowAction>
-          <RowAction label="Open original" target={title} href={item.permalink || item.url}><ExternalLink aria-hidden="true" /></RowAction>
-          <RowAction label="Stop tracking" target={title} onClick={() => onDelete(item)} danger><Trash2 aria-hidden="true" /></RowAction>
+          <RowAction label="Edit" target={title} onClick={() => onEdit(item)}><Edit aria-hidden="true" /></RowAction>
+          <RowAction label="Open original" target={title} href={item.permalink || item.url}><External aria-hidden="true" /></RowAction>
+          <RowAction label="Stop tracking" target={title} onClick={() => onDelete(item)} danger><Delete aria-hidden="true" /></RowAction>
         </div>
       </TableCell>
     </TableRow>

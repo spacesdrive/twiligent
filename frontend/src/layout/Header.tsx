@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { CircleHelp, Menu, PanelLeftOpen, Search } from 'lucide-react';
+import { Help, Menu, PanelOpen, Search } from '@/components/icons';
+
 import { useSidebar } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -27,7 +28,7 @@ export default function TopBar({ onOpenPalette }: TopBarProps) {
           <TooltipTrigger
             render={<Button variant="ghost" size="icon" onClick={toggleSidebar} aria-label={listLabel} className="-ml-1 pointer-coarse:size-11" />}
           >
-            {isMobile ? <Menu /> : <PanelLeftOpen />}
+            {isMobile ? <Menu /> : <PanelOpen />}
           </TooltipTrigger>
           <TooltipContent>{listLabel}</TooltipContent>
         </Tooltip>
@@ -71,7 +72,7 @@ export default function TopBar({ onOpenPalette }: TopBarProps) {
               />
             }
           >
-            <CircleHelp />
+            <Help />
           </TooltipTrigger>
           <TooltipContent>Help and documentation</TooltipContent>
         </Tooltip>

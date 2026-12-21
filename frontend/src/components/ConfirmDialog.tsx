@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trash2 } from 'lucide-react';
+import { Delete } from '@/components/icons';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle,
@@ -33,7 +33,7 @@ export default function ConfirmDialog({
   onConfirm,
   busy = false,
   hold = false,
-  icon = <Trash2 />,
+  icon = <Delete />,
 }: ConfirmDialogProps) {
   return (
     <AlertDialog open={open} onOpenChange={next => { if (!busy) onOpenChange(next); }}>

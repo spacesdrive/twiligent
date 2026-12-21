@@ -1,4 +1,5 @@
-import { AlertCircle, Calendar, RefreshCw, Trash2 } from 'lucide-react';
+import { AlertCircle, Calendar, Refresh, Delete } from '@/components/icons';
+
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -53,10 +54,10 @@ export default function ScheduledPostsSection({ schedule, editor, removal, igAcc
         </div>
         <div className="flex gap-2">
           <Button size="sm" variant="outline" onClick={schedule.loadScheduledPosts} disabled={schedule.loading}>
-            <RefreshCw data-icon="inline-start" className={cn(schedule.loading && 'animate-spin')} />
+            <Refresh data-icon="inline-start" className={cn(schedule.loading && 'animate-spin')} />
             {schedule.loading ? 'Refreshing' : 'Refresh'}
           </Button>
-          <Button size="sm" variant="ghost" onClick={() => removal.setConfirmDeleteAll(true)} className="ml-3 hover:bg-danger-soft hover:text-danger"><Trash2 data-icon="inline-start" />Delete all</Button>
+          <Button size="sm" variant="ghost" onClick={() => removal.setConfirmDeleteAll(true)} className="ml-3 hover:bg-danger-soft hover:text-danger"><Delete data-icon="inline-start" />Delete all</Button>
         </div>
       </div>
       {schedule.loadError && (

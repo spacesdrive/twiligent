@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { UserX } from 'lucide-react';
+import { UserRemove } from '@/components/icons';
 import { Alert, AlertAction, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -52,7 +52,7 @@ export default function ChannelAnalytics() {
       <div className="flex flex-col gap-6">
         <PageHeader title="YouTube channel" back={BACK} />
         <SurfaceBox>
-          <EmptyState icon={<UserX />} title="Channel not found" description="It may have been removed. Choose another account from the sidebar." />
+          <EmptyState icon={<UserRemove />} title="Channel not found" description="It may have been removed. Choose another account from the sidebar." />
         </SurfaceBox>
       </div>
     );

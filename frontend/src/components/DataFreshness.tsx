@@ -1,4 +1,4 @@
-import { Clock } from 'lucide-react';
+import { Clock } from '@/components/icons';
 import RelativeTime from './RelativeTime';
 import type { DateLike } from '@/utils/formatters';
 import { cn } from '@/lib/utils';

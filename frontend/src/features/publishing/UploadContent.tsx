@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, FolderUp, History, Upload } from 'lucide-react';
+import { AlertCircle, FolderUpload, History, Upload } from '@/components/icons';
 import { Alert, AlertAction, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -105,7 +105,7 @@ export default function UploadContent() {
         <TabsList>
           <TabsTrigger value="single"><Upload />Single post</TabsTrigger>
           <TabsTrigger value="bulk">
-            <FolderUp />Bulk upload
+            <FolderUpload />Bulk upload
             {queue.files.length > 0 && <Badge variant="solid" className="h-4 px-1.5"><span className="sr-only">, </span>{queue.files.length}<span className="sr-only"> files</span></Badge>}
           </TabsTrigger>
         </TabsList>

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle } from '@/components/icons';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -25,7 +25,7 @@ function CreatedTokenNotice({ created, serverUrl, onDone }: { created: CreatedTo
 
   return (
     <Alert>
-      <CheckCircle2 />
+      <CheckCircle />
       <AlertTitle>Copy {created.summary.label} now</AlertTitle>
       <AlertDescription className="flex flex-col gap-3">
         <p>This is the only time the token is shown. Store it like a password; anyone who has it can act as you.</p>

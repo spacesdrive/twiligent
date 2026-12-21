@@ -1,11 +1,10 @@
 import React from 'react';
-import { Check } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Check, type AppIcon } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 export interface SetupStepProps {
   number: number;
-  icon: LucideIcon;
+  icon: AppIcon;
   title: string;
   done: boolean;
   onToggle: () => void;

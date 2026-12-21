@@ -1,5 +1,4 @@
-import { Image as ImageIcon, Film, BookOpen } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Image as ImageIcon, Film, Docs, type AppIcon } from '@/components/icons';
 import type { ComponentProps } from 'react';
 import type { Badge } from '@/components/ui/badge';
 import type { PostStatus } from '@shared/types/domain.ts';
@@ -9,7 +8,7 @@ import type { QueueItemStatus } from './queueHelpers.ts';
 export interface ContentTypeOption {
   value: ContentTypeValue;
   label: string;
-  icon: LucideIcon;
+  icon: AppIcon;
   accept: string;
   desc: string;
 }
@@ -30,7 +29,7 @@ export const BULK_INTERVAL_OPTIONS = [
 export const CONTENT_TYPES: ContentTypeOption[] = [
   { value: 'IMAGE',   label: 'Photo', icon: ImageIcon, accept: 'image/jpeg', desc: 'JPEG, 4:5 to 1.91:1, up to 8MB' },
   { value: 'REELS',   label: 'Reel',  icon: Film,      accept: 'video/mp4,video/quicktime', desc: 'MP4 or MOV, 9:16, 3 seconds to 15 minutes, up to 300MB' },
-  { value: 'STORIES', label: 'Story', icon: BookOpen,  accept: 'image/jpeg,video/mp4,video/quicktime', desc: 'Image or video, 9:16, up to 60 seconds' },
+  { value: 'STORIES', label: 'Story', icon: Docs,  accept: 'image/jpeg,video/mp4,video/quicktime', desc: 'Image or video, 9:16, up to 60 seconds' },
 ];
 
 export const POST_STATUS: Record<PostStatus, StatusEntry> = {

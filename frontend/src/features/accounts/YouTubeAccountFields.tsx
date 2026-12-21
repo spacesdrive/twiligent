@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, Link2, Search } from 'lucide-react';
+import { CheckCircle, LinkIcon, Search } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
@@ -28,7 +28,7 @@ function ResolvedChannel({ channel }: ResolvedChannelProps) {
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1.5 text-sm font-semibold text-ink">
           <span className="truncate">{channel.title}</span>
-          <CheckCircle2 className="size-4 shrink-0 text-success" aria-hidden="true" />
+          <CheckCircle className="size-4 shrink-0 text-success" aria-hidden="true" />
         </p>
         <p className="text-caption text-ink-muted">{channel.customUrl}</p>
         {channel.subscriberCount != null && (
@@ -47,7 +47,7 @@ export default function YouTubeAccountFields({ input, onInputChange, onResolve, 
     <form noValidate onSubmit={e => { e.preventDefault(); onResolve(); }} className="flex flex-col gap-4">
       <FieldRow label="Channel" hint="A channel link, an @handle or a channel ID that starts with UC." htmlFor="yt-channel" error={error}>
         <div className="relative">
-          <Link2 className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
+          <LinkIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-ink-faint" aria-hidden="true" />
           <Input
             id="yt-channel"
             className="h-(--control-h-lg) pl-9"

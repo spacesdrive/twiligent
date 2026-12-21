@@ -1,4 +1,5 @@
-import { CheckCircle2, Image as ImageIcon, Pencil, Trash2, X } from 'lucide-react';
+import { CheckCircle, Image as ImageIcon, Edit, Delete, Close } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
@@ -37,14 +38,14 @@ function PostActions({ post, isEditing, editor, onDelete }: PostActionsProps) {
     <TableCell className="text-right whitespace-nowrap">
       {canEdit && !isEditing && (
         <Tooltip>
-          <TooltipTrigger render={<Button id={editButtonId(post.id)} variant="ghost" size="icon-sm" onClick={() => editor.startEditPost(post)} aria-label={`Edit the post scheduled for ${when}`} />}><Pencil /></TooltipTrigger>
+          <TooltipTrigger render={<Button id={editButtonId(post.id)} variant="ghost" size="icon-sm" onClick={() => editor.startEditPost(post)} aria-label={`Edit the post scheduled for ${when}`} />}><Edit /></TooltipTrigger>
           <TooltipContent>Edit</TooltipContent>
         </Tooltip>
       )}
-      {isEditing && <Button variant="ghost" size="icon-sm" onClick={editor.cancelEdit} aria-label="Cancel editing"><X /></Button>}
+      {isEditing && <Button variant="ghost" size="icon-sm" onClick={editor.cancelEdit} aria-label="Cancel editing"><Close /></Button>}
       {post.status !== 'publishing' && (
         <Tooltip>
-          <TooltipTrigger render={<Button variant="ghost" size="icon-sm" onClick={() => onDelete(post)} aria-label={deleteLabel} className="ml-2 hover:bg-danger-soft hover:text-danger" />}><Trash2 /></TooltipTrigger>
+          <TooltipTrigger render={<Button variant="ghost" size="icon-sm" onClick={() => onDelete(post)} aria-label={deleteLabel} className="ml-2 hover:bg-danger-soft hover:text-danger" />}><Delete /></TooltipTrigger>
           <TooltipContent>{post.status === 'published' ? 'Remove record' : 'Delete'}</TooltipContent>
         </Tooltip>
       )}
@@ -81,7 +82,7 @@ export default function ScheduledPostRow({ post, position, account, editor, onDe
           <span className="flex flex-col text-small text-ink-muted">
             <span className="flex items-center gap-1">
               {formatScheduleDate(post.publishedAt)}
-              {post.publishedMediaId && <CheckCircle2 className="size-3.5 text-success" aria-hidden="true" />}
+              {post.publishedMediaId && <CheckCircle className="size-3.5 text-success" aria-hidden="true" />}
             </span>
             {post.publishedMediaId && <span className="font-mono text-caption text-ink-faint">Media ID {post.publishedMediaId}</span>}
           </span>

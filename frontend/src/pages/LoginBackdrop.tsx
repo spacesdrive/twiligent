@@ -1,4 +1,4 @@
-import { Eye, Heart, MessageCircle, Users } from 'lucide-react';
+import { Eye, Heart, Comment, Users } from '@/components/icons';
 import { Logo } from '@/components/brand/Logo';
 import PageHeader from '@/components/PageHeader';
 import MetricBox from '@/components/MetricBox';
@@ -14,7 +14,7 @@ const METRICS = [
   { label: 'Audience', value: '151,265', trend: 3.1, icon: <Users />, highlight: true },
   { label: 'Views', value: '1.9M', trend: 12.6, icon: <Eye /> },
   { label: 'Likes', value: '84.7K', trend: 5.4, icon: <Heart /> },
-  { label: 'Comments', value: '6,213', trend: 2.2, icon: <MessageCircle /> },
+  { label: 'Comments', value: '6,213', trend: 2.2, icon: <Comment /> },
 ];
 const ACCOUNTS = [
   { platform: 'youtube', name: 'Northwind Kitchen', value: '84,213' },

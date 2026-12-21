@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from '@/components/icons';
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@/components/ui/input-group';
 import { Spinner } from '@/components/ui/spinner';
 import { fieldErrorId } from '@/lib/fieldIds';

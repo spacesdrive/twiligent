@@ -1,4 +1,4 @@
-import { Bookmark, Plus } from 'lucide-react';
+import { Bookmark, Add } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import PageHeader from '@/components/PageHeader';
@@ -51,7 +51,7 @@ export default function TrackedContent() {
       description="YouTube videos you follow, with their views, likes and comments."
       actions={!isEmpty && (
         <Button onClick={() => add.setOpen(true)}>
-          <Plus data-icon="inline-start" aria-hidden="true" />
+          <Add data-icon="inline-start" aria-hidden="true" />
           Track content
         </Button>
       )}
@@ -92,7 +92,7 @@ export default function TrackedContent() {
             icon={<Bookmark />}
             title="Nothing tracked yet"
             description="Paste a YouTube video or Shorts link to follow its views, likes and comments."
-            action={<Button onClick={() => add.setOpen(true)}><Plus data-icon="inline-start" aria-hidden="true" />Track content</Button>}
+            action={<Button onClick={() => add.setOpen(true)}><Add data-icon="inline-start" aria-hidden="true" />Track content</Button>}
           />
         </SurfaceBox>
       ) : (

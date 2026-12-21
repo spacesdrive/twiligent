@@ -1,5 +1,5 @@
 import type React from 'react';
-import { Info } from 'lucide-react';
+import { Info } from '@/components/icons';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
 // A table header label with an info button that explains what the column measures. A popover, not a tooltip,

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { PlaySquare, Plus } from 'lucide-react';
+import { PlaySquare, Add } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import PageHeader from '@/components/PageHeader';
@@ -173,7 +174,7 @@ export default function VideoExplorer() {
             description="Add a channel to browse and compare its videos here."
             action={
               <Button render={<Link to="/accounts?add=1" />}>
-                <Plus data-icon="inline-start" aria-hidden="true" />
+                <Add data-icon="inline-start" aria-hidden="true" />
                 Add a channel
               </Button>
             }

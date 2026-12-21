@@ -1,5 +1,5 @@
 import React from 'react';
-import { ImageOff } from 'lucide-react';
+import { ImageOff } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
 export type MediaAspect = 'video' | 'vertical' | 'square';

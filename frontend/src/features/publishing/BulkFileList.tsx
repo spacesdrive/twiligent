@@ -1,4 +1,5 @@
-import { FolderUp, Plus, Trash2 } from 'lucide-react';
+import { FolderUpload, Add, Delete } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 import SurfaceBox from '@/components/SurfaceBox';
 import BulkFileItem from './BulkFileItem';
@@ -18,11 +19,11 @@ export default function BulkFileList({ queue, bulkType }: BulkFileListProps) {
     <div className="flex gap-2">
       {files.length > 0 && !processing && (
         <Button size="sm" variant="ghost" onClick={queue.clearFiles} className="mr-2 hover:bg-danger-soft hover:text-danger">
-          <Trash2 data-icon="inline-start" />Clear all
+          <Delete data-icon="inline-start" />Clear all
         </Button>
       )}
       <Button id={files.length > 0 ? 'bulk-add-files' : undefined} size="sm" variant="outline" onClick={openPicker} disabled={processing}>
-        <Plus data-icon="inline-start" />Add files
+        <Add data-icon="inline-start" />Add files
       </Button>
     </div>
   );
@@ -36,7 +37,7 @@ export default function BulkFileList({ queue, bulkType }: BulkFileListProps) {
           onClick={openPicker}
           className="flex w-full flex-col items-center gap-2 rounded-card border border-dashed border-line-strong/50 p-10 text-center transition-colors duration-(--duration-fast) hover:border-brand hover:bg-brand-soft/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <FolderUp className="size-8 stroke-[1.5] text-ink-faint" aria-hidden="true" />
+          <FolderUpload className="size-8 stroke-[1.5] text-ink-faint" aria-hidden="true" />
           <span className="text-sm font-medium text-ink">Choose several files</span>
           <span className="text-small text-ink-muted">Each file becomes its own post, published or scheduled in order.</span>
         </button>

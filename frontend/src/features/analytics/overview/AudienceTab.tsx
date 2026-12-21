@@ -1,4 +1,4 @@
-import { Users } from 'lucide-react';
+import { Users } from '@/components/icons';
 import SurfaceBox from '@/components/SurfaceBox';
 import { EmptyState } from '@/components/StateViews';
 import { PlatformBadge } from '@/components/platform';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Monitor, Moon, Sun } from 'lucide-react';
+import { Monitor, Moon, Sun } from '@/components/icons';
 import SurfaceBox from '@/components/SurfaceBox';
 import SegmentedChoice from '@/components/SegmentedChoice';
 import { FieldRow } from '@/components/DetailPanel';

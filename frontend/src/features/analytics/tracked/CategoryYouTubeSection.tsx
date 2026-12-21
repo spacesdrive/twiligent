@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { CirclePlay } from 'lucide-react';
+import { PlayCircle } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import SurfaceBox from '@/components/SurfaceBox';
@@ -29,7 +29,7 @@ function VideoRow({ item, rank }: VideoRowProps) {
           {item.thumbnail ? (
             <img src={item.thumbnail} alt="" loading="lazy" className="mt-0.5 h-10 w-16 shrink-0 rounded-sm object-cover" />
           ) : (
-            <span className="mt-0.5 flex h-10 w-16 shrink-0 items-center justify-center rounded-sm bg-surface-sunken text-ink-faint"><CirclePlay className="size-4" aria-hidden="true" /></span>
+            <span className="mt-0.5 flex h-10 w-16 shrink-0 items-center justify-center rounded-sm bg-surface-sunken text-ink-faint"><PlayCircle className="size-4" aria-hidden="true" /></span>
           )}
           <div className="min-w-0">
             <p className="line-clamp-2 text-sm font-medium leading-snug text-ink" title={item.title || item.url}>{item.title || item.url}</p>

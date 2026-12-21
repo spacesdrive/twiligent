@@ -1,8 +1,4 @@
-import {
-  BarChart3, BookmarkCheck, Calendar, Camera, CirclePlay, Clapperboard, Clock, Film, Flame, Gauge, Hash, Heart, Image,
-  MessageSquare, Percent, Scissors, Tag, ThumbsUp, Timer, Trophy, UserPlus, Users, Video, Eye,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Bars, BookmarkCheck, Calendar, Camera, PlayCircle, Clapperboard, Clock, Film, Fire, Gauge, Hash, Heart, Image, Message, Percent, Scissors, Tag, ThumbsUp, Timer, Award, UserAdd, Users, Video, Eye, type AppIcon } from '@/components/icons';
 
 // one icon per meaning on every page, so the same picture never stands for two different numbers
 export const METRIC_ICONS = {
@@ -10,11 +6,11 @@ export const METRIC_ICONS = {
   averageViews: Gauge,
   likes: ThumbsUp,
   instagramLikes: Heart,
-  comments: MessageSquare,
+  comments: Message,
   rate: Percent,
   audience: Users,
-  following: UserPlus,
-  videos: CirclePlay,
+  following: UserAdd,
+  videos: PlayCircle,
   shorts: Scissors,
   regularVideos: Video,
   instagram: Camera,
@@ -23,14 +19,14 @@ export const METRIC_ICONS = {
   tracked: BookmarkCheck,
   category: Tag,
   tags: Hash,
-  median: BarChart3,
-  score: Flame,
-  consistency: Trophy,
+  median: Bars,
+  score: Fire,
+  consistency: Award,
   quality: Film,
   duration: Timer,
   period: Calendar,
   time: Clock,
-} satisfies Record<string, LucideIcon>;
+} satisfies Record<string, AppIcon>;
 
 // Instagram content types, with the same icons wherever they are counted or filtered
-export const IG_TYPE_ICONS = { reel: Clapperboard, post: Image, video: Video } satisfies Record<string, LucideIcon>;
+export const IG_TYPE_ICONS = { reel: Clapperboard, post: Image, video: Video } satisfies Record<string, AppIcon>;

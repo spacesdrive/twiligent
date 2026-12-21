@@ -1,4 +1,5 @@
-import { Plus, X } from 'lucide-react';
+import { Add, Close } from '@/components/icons';
+
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import RowAction from '@/components/RowAction';
@@ -33,7 +34,7 @@ export default function RulePublicReplies({ texts, onChange }: RulePublicReplies
                 aria-describedby={problem ? `${id}-problem` : undefined}
                 placeholder="Thanks for your comment."
               />
-              {texts.length > 1 && <RowAction label={`Remove public reply ${index + 1}`} onClick={() => remove(index)}><X /></RowAction>}
+              {texts.length > 1 && <RowAction label={`Remove public reply ${index + 1}`} onClick={() => remove(index)}><Close /></RowAction>}
             </div>
             <p id={`${id}-problem`} className={cn('text-caption', problem ? 'text-danger' : 'text-ink-faint')}>
               {problem ?? `${text.trim().length} of ${MAX_PUBLIC_REPLY_CHARS} characters`}
@@ -43,7 +44,7 @@ export default function RulePublicReplies({ texts, onChange }: RulePublicReplies
       })}
       {texts.length < MAX_PUBLIC_REPLY_TEXTS && (
         <Button type="button" size="sm" variant="ghost" className="self-start" onClick={() => onChange([...texts, ''])}>
-          <Plus data-icon="inline-start" />Add another wording
+          <Add data-icon="inline-start" />Add another wording
         </Button>
       )}
     </div>

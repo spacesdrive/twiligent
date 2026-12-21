@@ -1,5 +1,5 @@
 import React from 'react';
-import { TrendingUp, TrendingDown } from 'lucide-react';
+import { TrendUp, TrendDown } from '@/components/icons';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { trendTone } from '@/lib/library';
@@ -90,7 +90,7 @@ export default function MetricBox({
               tone === 'neutral' && 'text-ink-muted',
             )}
           >
-            {trend >= 0 ? <TrendingUp className="size-3" aria-hidden="true" /> : <TrendingDown className="size-3" aria-hidden="true" />}
+            {trend >= 0 ? <TrendUp className="size-3" aria-hidden="true" /> : <TrendDown className="size-3" aria-hidden="true" />}
             <span className="sr-only">{trend >= 0 ? 'Up' : 'Down'} </span>
             {Math.abs(trend)}%
             {comparison && <span className="sr-only"> {comparison}</span>}

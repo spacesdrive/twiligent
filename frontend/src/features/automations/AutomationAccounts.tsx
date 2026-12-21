@@ -1,4 +1,4 @@
-import { Radio } from 'lucide-react';
+import { Live } from '@/components/icons';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
@@ -44,7 +44,7 @@ function AccountRow({ account, needsMessages, appAccount, busy, automations }: A
       <div className="flex shrink-0 items-center gap-3">
         {(!account.subscribedAt || missingMessages) && (
           <Button size="sm" variant="outline" onClick={() => automations.subscribeAccount(account)} disabled={busy}>
-            {busy ? <Spinner className="size-4" /> : <Radio data-icon="inline-start" />}
+            {busy ? <Spinner className="size-4" /> : <Live data-icon="inline-start" />}
             {busy ? 'Turning on' : missingMessages ? 'Turn on message events' : 'Turn on comment events'}
           </Button>
         )}

@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RefreshCw, LogOut, Tag, Plus, BookOpen } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Refresh, LogOut, Tag, Add, Docs, type AppIcon } from '@/components/icons';
 import {
   Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut,
 } from '@/components/ui/command';
@@ -19,7 +18,7 @@ export interface PaletteCommand extends SearchCommand {
   id: string;
   group: string;
   keywords: string[];
-  icon?: LucideIcon;
+  icon?: AppIcon;
   avatar?: AccountFields;
   run?: () => unknown;
 }
@@ -56,9 +55,9 @@ export default function CommandPalette({ open, onOpenChange, accounts, categorie
       id: `category:${category}`, group: 'Categories', label: category, keywords: ['tracked', 'category'],
       icon: Tag, run: () => navigate(`/tracked-content/category/${encodeURIComponent(category)}`),
     })),
-    { id: 'action:add-account', group: 'Actions', label: 'Add account', keywords: ['connect', 'youtube', 'instagram'], icon: Plus, run: () => navigate('/accounts?add=1') },
-    { id: 'action:docs', group: 'Actions', label: 'Open documentation', keywords: ['help', 'guide', 'docs', 'setup', 'self-host'], icon: BookOpen, run: () => window.open(docsUrl(), '_blank', 'noopener') },
-    { id: 'action:refresh', group: 'Actions', label: 'Refresh all accounts', keywords: ['sync', 'update'], icon: RefreshCw, run: onRefreshAll },
+    { id: 'action:add-account', group: 'Actions', label: 'Add account', keywords: ['connect', 'youtube', 'instagram'], icon: Add, run: () => navigate('/accounts?add=1') },
+    { id: 'action:docs', group: 'Actions', label: 'Open documentation', keywords: ['help', 'guide', 'docs', 'setup', 'self-host'], icon: Docs, run: () => window.open(docsUrl(), '_blank', 'noopener') },
+    { id: 'action:refresh', group: 'Actions', label: 'Refresh all accounts', keywords: ['sync', 'update'], icon: Refresh, run: onRefreshAll },
     { id: 'action:sign-out', group: 'Account', label: 'Sign out', keywords: ['log out', 'logout'], icon: LogOut, run: onSignOut },
   ], [accounts, categories, navigate, onRefreshAll, onSignOut]);
 

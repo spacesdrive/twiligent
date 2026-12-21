@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { AlertTriangle, Check } from 'lucide-react';
+import { AlertTriangle, Check } from '@/components/icons';
 import { Logo } from '@/components/brand/Logo';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
