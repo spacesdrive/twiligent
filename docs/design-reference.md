@@ -153,8 +153,8 @@ Manrope 400, 500, 600 and Sora 600 are preloaded in `index.html` and declared wi
 ### Guidelines applied (`brand-guidelines.md`)
 
 - Sentence case for headings, buttons and menus. No exclamation marks in product UI.
-- Red as text is `brand-text`, never the raw brand red on dusk.
-- Errors share the brand red, so every error carries an icon and a word.
+- Since ADR-056 `brand` is solid ink and `brand-text` is the one blue for links; only the logo keeps the red.
+- Errors use their own `danger` colour, and every error still carries an icon and a word.
 - Lucide icons at 1.75px stroke, taking the colour of adjacent text.
 - `fold-gradient` only for brand bands, never behind paragraphs. Used once, on the sign-in panel.
 - Keyboard focus: 2px solid ring, 2px offset, in `focus-ring`.
@@ -164,7 +164,7 @@ Manrope 400, 500, 600 and Sora 600 are preloaded in `index.html` and declared wi
 | Area | Reference says | Brand says | Decision |
 |---|---|---|---|
 | Button shape | 10 to 12px rounded rectangles | Capsules for buttons and badges | Buttons, inputs and chips follow the measured radii (structure). Badges and status tags keep the brand capsule as the ribbon echo. |
-| Primary action fill | Inverse (white on dark) | Twiligent red | Brand red (`--brand`), the signature accent. |
+| Primary action fill | Inverse (white on dark) | Twiligent red | Solid ink (`--brand`), as in the Spotlit reference (ADR-056). |
 | Active tab | Foreground underline | Accent marks selection | 2px brand underline. |
 | Page ground | `#0F0F10` neutral | Dusk `#140E10` warm | Dusk, with neutrals tinted toward brand ink. |
 | Display face | Proprietary display serif-sans | Sora SemiBold | Sora 600 at the measured sizes. |
@@ -205,7 +205,7 @@ Each colour pair that carries text was checked for WCAG AA (4.5:1 for text, 3:1 
 
 ### Data visualisation
 
-Series order follows the brand rule: red, ink-muted, afterglow, info, oxblood.
+Series order since ADR-056: blue, grey, orange, green, deep blue. The values in the colour table below are those of `frontend/src/index.css`, which is the source of truth when they differ.
 
 | Token | Light | Dark | Source | Contrast on surface |
 |---|---|---|---|---|

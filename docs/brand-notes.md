@@ -6,42 +6,37 @@ The kit has no guideline page images, banners or photography. The guidelines men
 
 ## Palette
 
-The palette is the ribbon: a red lit face folding into shadow, set on dusk and paper, with one warm accent.
+Since ADR-056 the app and the site share one neutral palette taken from the owner's Spotlit reference: near-white and near-black grounds, solid ink for the main button, one blue for links, focus and the first chart series, and colour only for status. Only the logo files keep the brand red; they are never recoloured.
 
-| Brand name | Hex | Role | Rules |
-|---|---|---|---|
-| `twiligent-red` | `#C11F2F` | Primary fills, the mark, key highlights | White text on it holds 5.9:1. Never as text on dusk (3.2:1, fails): use `accent-text` |
-| `ember` | `#9A1423` | Mid fold; hover of red fills on light; gradient middle stop | |
-| `oxblood` | `#5E0B14` | Deep fold; large dark brand fields; gradient end | White text holds 12:1 |
-| `dusk` | `#140E10` | Warm near-black: dark ground, light-theme ink | |
-| `paper` | `#F7F3EF` | Warm off-white: light ground | |
-| `afterglow` | `#E8A33D` | The one accent: highlights, second data series, badges | A fill or stroke only; as text always `afterglow-text` |
+| Brand name | Hex | Role |
+|---|---|---|
+| `dusk` | `#171717` | Ink, the main button, the dark fold band |
+| `paper` | `#FDFDFD` | Light ground |
+| `ember` | `#333333` | Hover of ink fills |
+| `oxblood` | `#0F0F0F` | Deepest ground |
+| `afterglow` | `#C9760F` | Second data series and warm highlights; as text always `afterglow-text` |
 
-Semantic tokens (light / dark), each with its contrast note from `tokens.json`:
+Semantic tokens (light / dark):
 
 | Token | Light | Dark | Note |
 |---|---|---|---|
-| `surface` | paper `#F7F3EF` | dusk `#140E10` | Page ground |
-| `surface-raised` | `#FFFFFF` | `#1F1719` | Cards, menus, inputs |
-| `surface-sunken` | `#EFE8E3` | `#0C0809` | Wells, code blocks |
-| `line` | `#E2D8D3` | `#3A2F33` | Hairlines, card borders |
-| `line-strong` | `#8C7E83` | `#86777C` | Control borders, 3:1 |
-| `dusk-panel` | dusk | `#2A1D21` | Dark feature panels in both themes |
-| `ink` | dusk | `#F5EFEB` | Body text |
-| `ink-muted` | `#5F5357` | `#B8ABAF` | Secondary text |
-| `accent` | red | red | Button fill; text on it is `on-accent` white |
-| `accent-hover` | ember | `#D93444` | |
-| `accent-text` | `#B01C2B` | `#FF7A82` | Red as text, links |
-| `accent-soft` | `#FBE7E8` | `#3A1419` | Behind `accent-text` |
-| `afterglow-text` / `-soft` | `#7F4C00` / `#FCEFD9` | `#F2B65E` / `#3A2A12` | |
-| `success`, `info` (+ soft) | `#1E7349`, `#2C5A99` | `#5FCB95`, `#8DB3EC` | Always with a word or icon |
-| `danger` | = `accent-text` | = `accent-text` | Errors share the brand red, so they always carry an icon and a word |
-| `focus-ring` | `#C11F2F` | `#FF7A82` | 2px solid, 2px offset |
+| `surface` | `#FDFDFD` | `#161616` | Page ground |
+| `surface-raised` | `#FFFFFF` | `#1C1C1C` | Cards, menus, inputs |
+| `surface-sunken` | `#F6F6F6` | `#0F0F0F` | Wells, code blocks |
+| `line` / `line-strong` | `#EBEBEB` / `#8A8A8A` | `#2F2F2F` / `#7A7A7A` | `line-strong` holds 3:1 |
+| `dusk-panel` | dusk | `#1D1D1D` | Dark feature panels |
+| `ink` / `ink-muted` | `#171717` / `#666666` | `#F5F5F5` / `#A5A5A5` | Muted holds 5.3:1 or more |
+| `accent` / `accent-hover` | `#171717` / `#333333` | `#F5F5F5` / `#D9D9D9` | Button fill; `on-accent` flips with it |
+| `accent-text` / `accent-soft` | `#1F5BBF` / `#F1F1F1` | `#7FABF5` / `#262626` | Links and chosen items |
+| `afterglow-text` / `-soft` | `#B3440A` / `#FBF3E6` | `#FFA066` / `#33291A` | |
+| `success` (+ soft) | `#08773E` / `#E6F3EC` | `#4CC38A` / `#12291D` | Always with a word or icon |
+| `info` (+ soft) | `#1F5BBF` / `#EAF1FC` | `#7FABF5` / `#17243A` | Also every data mark in the previews |
+| `danger` | `#C8372D` | `#F08379` | Its own colour now, no longer the brand red |
+| `focus-ring` | `#2A6FDB` | `#7FABF5` | 2px solid, 2px offset |
 
-- **Proportion on brand surfaces:** about 60% paper or dusk, 30% red/ember/oxblood, 10% afterglow and muted details.
-- **The only gradient** is `fold-gradient`: `linear-gradient(120deg, #C11F2F 0%, #C11F2F 35%, #9A1423 70%, #5E0B14 100%)`. Hero bands, covers and social only; never behind paragraphs, never mixed with other hues.
-- **Charts** use series in the order red, ink-muted, afterglow, info, oxblood, with one series highlighted in red.
-- The palette already has a "failed" colour (`danger`), so no extra danger colour is added.
+- **The only gradient** is `bg-fold`: `linear-gradient(120deg, #171717 0%, #262626 55%, #3D3D3D 100%)`. Hero bands and covers only. On it the white pill is the main action and the `dusk` pill (white outline) the second.
+- **Charts** use blue, grey, afterglow, green, deep blue, in that order.
+- Every text pair holds 4.5:1 and every mark 3:1 in both themes (checked 2026-12-22).
 
 ## Typography
 

@@ -1201,3 +1201,23 @@ New row ids come from `crypto.randomUUID()` (`newRowId()` in `backend/lib/ids.ts
 - The page list and title bar no longer scroll away, so a phone gets the full height only when the list is closed; under 768 px the list opens over the page instead.
 - Sticky parts inside a page now measure from the top of the content, not the window.
 - Two brand typefaces stay (Sora for headings, Manrope for text), at weights 500 and 600, instead of the system's single font.
+
+---
+
+## ADR-056: The app and the site take the Spotlit reference palette; only the logo keeps the brand red
+
+**Date:** 2026-12-22
+**Status:** Accepted
+
+**Decision:** Both themes of the app (`frontend/src/index.css`) and the public site (`site/src/index.css`) use the neutral palette of the owner's Spotlit reference: near-white `#FDFDFD` and near-black `#161616` grounds, solid ink for the main button, one blue for links, focus and the first chart series, and colour only for status. Errors get their own `danger` colour. The logo files keep their red and are never recoloured (#207).
+
+**Context:** The owner asked for the reference's palette everywhere except the logo, replacing the red-led brand palette of ADR-055's skin.
+
+**Alternatives considered:**
+- Keeping red as the accent on neutral grounds. Rejected by the owner: the request was the reference palette, not a blend.
+- Recolouring the logo to ink. The logo is the one brand element the owner kept.
+
+**Trade-offs:**
+- The red logo is now the only warm colour on most screens, so it stands out more than before.
+- `danger` no longer shares the brand colour, so errors read as errors without competing with the logo.
+- Every text pair was rechecked for WCAG 2.2 AA in both themes.
