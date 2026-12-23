@@ -7,6 +7,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.14.0] - 2026-12-23
+
+The website has a new home page, and the whole site takes a new palette and type. What an instance owner must do: nothing; deploy as usual.
+
+### Added
+
+- A new home page: a short announcement bar, a hero with three tabs that show the overview, Instagram publishing and comment automation as the app draws them, the services Twiligent runs on, Claude answering a question with the Twiligent tools, four sections (measure, compare, publish, reply) with a step bar that follows the page, ways to use it from Claude or your own code, three facts, recent releases, guides, questions and a closing call to action (#215)
+
+### Changed
+
+- The website and the docs use a `#F7F7F7` ground, white cards and near-black ink, Inter for text and Geist for headings; buttons, links and the footer follow (#215)
+- The docs FAQ now says Twiligent publishes to YouTube, with a link to setting it up (#215)
+
 ## [3.13.2] - 2026-12-22
 
 Screen readers now hear a page title that changes, and the shared page parts are built once. What an instance owner must do: nothing; deploy as usual.
