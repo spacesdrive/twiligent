@@ -1241,3 +1241,21 @@ New row ids come from `crypto.randomUUID()` (`newRowId()` in `backend/lib/ids.ts
 - Two new runtime packages in the app and the site; both have no dependencies of their own, and only the icons used are bundled.
 - The brand kit's Sora and Manrope files stay in `frontend/public/fonts` for the kit's `tokens.json` but are no longer loaded.
 - Icon names changed from Lucide's to job names (`Plus` is `Add`, `Trash2` is `Delete`); a test checks every imported icon exists.
+
+## ADR-058: The landing page takes the reference landing page's structure, type, palette and motion, with Twiligent's own content
+
+**Date:** 2026-12-23
+**Status:** Accepted
+
+**Decision:** The public site's home page follows the landing page the owner picked (peec.ai) block for block (#215): a black announcement bar over a 60 px navbar, a two-line 64 px hero with three tabs that turn on their own over a picture of the app, a row of the services Twiligent runs on, a mission block where Claude streams its steps, four feature sections (Measure, Compare, Publish, Reply) under a sticky step bar, each with a two-column intro, a 640 px stage fading under a 2 px blur and three notes, then integrations, connectors, facts, recent releases, guides, a two-column FAQ, a dark call to action and a dark footer. The column is 1248 px between faint guide lines with full-width hairlines. The whole site takes the reference's palette (a `#F7F7F7` ground, white cards, `#171717` ink and band) and type (Inter for text, Geist at 520 for headings), so the docs match. The motion is the reference's, measured: a 900 ms hero entrance, a 14 px blur rise on scroll, a 350 ms blur swap, filling tab bars and a spring on button colours. Only the logo stays as the kit draws it.
+
+**Context:** The owner asked for the reference's structure, length, animation, colours, fonts and style, with realistic pictures of the Twiligent dashboard.
+
+**Alternatives considered:**
+- Copying the reference's sections word for word, its customer logos, testimonials and case studies. Rejected: the copy and assets are not ours, and Twiligent has no customer quotes to show, so those blocks hold real content instead: the services it runs on, three facts (15 minute publishing, free plans, the MIT licence), six real releases from the changelog, and docs guides.
+- Muted text at the reference's 50 percent ink (about 3.4:1). Rejected for `#666666`, which holds 4.5:1 and looks close.
+
+**Trade-offs:**
+- Inter is a second text font file (48 KB, self-hosted, SIL Open Font License); it is preloaded with Geist.
+- The hero pictures ship in the first bundle so the tabs work before the rest of the page loads; everything below the hero still loads after it.
+- The app keeps its ADR-056 palette and ADR-057 type; the site and the app now differ in ground colour and text font.

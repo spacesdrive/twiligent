@@ -12,9 +12,17 @@ Twiligent includes work by others under their own licences. This file gives the 
 
 ## Geist typeface
 
-- **Used in:** the app and the public site (`frontend/public/fonts/` and `site/public/fonts/geist-latin-variable.woff2`), as every interface font except code
+- **Used in:** the app and the public site (`frontend/public/fonts/` and `site/public/fonts/geist-latin-variable.woff2`): every interface font except code in the app, and the headings on the site
 - **Author:** Vercel, with Basement Studio
 - **Source:** [github.com/vercel/geist-font](https://github.com/vercel/geist-font), the Latin subset of the variable font as Google Fonts serves it
+- **Licence:** [SIL Open Font License 1.1](https://openfontlicense.org)
+- **Changes:** none; the file is the unmodified Latin subset.
+
+## Inter typeface
+
+- **Used in:** the public site (`site/public/fonts/inter-latin-variable.woff2`), as the text font
+- **Author:** Rasmus Andersson
+- **Source:** [github.com/rsms/inter](https://github.com/rsms/inter), the Latin subset of the variable font as Google Fonts serves it
 - **Licence:** [SIL Open Font License 1.1](https://openfontlicense.org)
 - **Changes:** none; the file is the unmodified Latin subset.
 
