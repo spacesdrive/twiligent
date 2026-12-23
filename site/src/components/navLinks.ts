@@ -34,7 +34,7 @@ export const MENUS: Menu[] = [
           {
             title: 'Analytics',
             description: 'YouTube and Instagram side by side',
-            href: '/#analytics',
+            href: '/#measure',
             icon: Chart,
           },
           {
@@ -51,7 +51,7 @@ export const MENUS: Menu[] = [
           {
             title: 'Publishing',
             description: 'Photos, Reels and Stories, now or later',
-            href: '/#publishing',
+            href: '/#publish',
             icon: Plane,
           },
           {
@@ -119,4 +119,7 @@ export const MENUS: Menu[] = [
   },
 ];
 
-export const BAR_LINKS = [{ label: 'Docs', href: '/docs' }];
+export const BAR_LINKS = [
+  { label: 'Docs', href: '/docs' },
+  { label: 'FAQ', href: '/#faq' },
+];

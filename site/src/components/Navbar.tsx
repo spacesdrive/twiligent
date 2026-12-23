@@ -4,16 +4,17 @@ import { Link, useLocation } from 'react-router';
 import { cn } from '@/lib/cn';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { SIGN_IN_URL, SIGN_UP_URL } from '@/lib/links';
-import { AltArrowDown, AltArrowRight, CloseCircle, HamburgerMenu } from './icons';
+import { AltArrowDown, CloseCircle, HamburgerMenu } from './icons';
 import { BAR_LINKS, MENUS } from './navLinks';
 import type { MenuColumn, MenuItem as MenuItemData } from './navLinks';
 import { Logo } from './brand';
 import { Pill } from './Pill';
 import { ThemeToggle } from './ThemeToggle';
 import { MotionToggle } from './MotionToggle';
+import { Announcement } from './Announcement';
 
 const TRIGGER =
-  'flex h-9 items-center gap-1 rounded-control px-3 text-sm font-medium text-ink transition-colors duration-150 hover:bg-surface-sunken';
+  'flex h-11 items-center gap-1 rounded-control px-3 text-base text-ink-muted transition-colors duration-200 hover:text-ink';
 
 interface SpotBox {
   left: number;
@@ -202,23 +203,24 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-3 md:pt-4">
-      <div className="container-page">
-        <div
-          ref={island}
-          onPointerLeave={hoverLeave}
-          onPointerEnter={hoverStay}
-          className={cn(
-            'overflow-hidden rounded-card ring-1 backdrop-blur-md transition-[background-color,box-shadow] duration-200 ease-(--ease-panel)',
-            raised ? 'bg-surface-raised/95 shadow-md ring-line' : 'bg-surface-raised/70 ring-line/70',
-          )}
-        >
+    <header className="sticky top-0 z-50">
+      <Announcement />
+      <div
+        ref={island}
+        onPointerLeave={hoverLeave}
+        onPointerEnter={hoverStay}
+        className={cn(
+          'relative border-b backdrop-blur-md transition-[background-color,border-color] duration-200 ease-(--ease-panel)',
+          raised ? 'border-line bg-surface/90' : 'border-transparent bg-surface/70',
+        )}
+      >
+        <div className="container-wide">
           <nav
             aria-label="Main"
-            className="flex h-16 items-center justify-between gap-3 px-4 md:h-[68px] md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
+            className="flex h-[60px] items-center justify-between gap-3 md:px-2 lg:grid lg:grid-cols-[1fr_auto_1fr]"
           >
             <Link to="/" aria-label="Twiligent home" className="flex min-h-11 min-w-0 items-center justify-self-start">
-              <Logo className="h-6 md:h-7" />
+              <Logo className="h-6" />
             </Link>
 
             <ul className="hidden items-center gap-1 justify-self-center lg:flex">
@@ -237,7 +239,7 @@ export function Navbar() {
                       if (open === m.id) setOpen(null);
                       else openMenu(m.id, event.currentTarget, event.detail === 0);
                     }}
-                    className={cn(TRIGGER, open === m.id && 'bg-surface-sunken')}
+                    className={cn(TRIGGER, open === m.id && 'text-ink')}
                   >
                     {m.label}
                     <AltArrowDown
@@ -260,14 +262,13 @@ export function Navbar() {
               <ThemeToggle className="hidden sm:flex" />
               <span className="hidden md:inline-flex">
                 <Pill href={SIGN_IN_URL} variant="soft" size="sm">
-                  Sign in
+                  Log in
                 </Pill>
               </span>
               {/* below sm the bar has no room for it; the menu panel carries the same link */}
               <span className="hidden sm:inline-flex">
-                <Pill href={SIGN_UP_URL} size="sm" className="pr-3">
-                  Create account
-                  <AltArrowRight className="-mr-0.5 size-4 transition-transform group-hover:translate-x-0.5" />
+                <Pill href={SIGN_UP_URL} size="sm">
+                  Sign up
                 </Pill>
               </span>
               <button
@@ -289,7 +290,7 @@ export function Navbar() {
           <div
             id="nav-panel"
             inert={!open}
-            className="overflow-hidden"
+            className="absolute inset-x-0 top-full mx-auto w-full max-w-[880px] overflow-hidden rounded-b-xl border-x border-b border-line bg-surface-raised shadow-lg lg:top-[calc(100%+8px)] lg:rounded-xl lg:border"
             style={{
               height: open ? height : 0,
               opacity: open ? 1 : 0,
@@ -298,7 +299,7 @@ export function Navbar() {
           >
             <div ref={contents}>
               {shown && (
-                <div key={shown} className="nav-panel-in mx-4 border-t border-line pt-4 pb-6 md:mx-6">
+                <div key={shown} className="nav-panel-in px-4 pt-4 pb-6 md:px-6">
                   {shown === 'mobile' ? (
                     <div className="max-h-[calc(100svh-120px)] space-y-6 overflow-x-hidden overflow-y-auto">
                       {MENUS.map(m => (
@@ -316,10 +317,10 @@ export function Navbar() {
                         ))}
                         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
                           <Pill href={SIGN_UP_URL} className="w-full sm:w-auto">
-                            Create an account
+                            Sign up
                           </Pill>
                           <Pill href={SIGN_IN_URL} variant="soft" className="w-full sm:w-auto">
-                            Sign in
+                            Log in
                           </Pill>
                         </div>
                         <div className="flex items-center justify-between px-3 pt-2 text-sm text-ink-muted">
