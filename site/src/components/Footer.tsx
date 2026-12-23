@@ -1,8 +1,6 @@
 import { Link } from 'react-router';
-import { CHANGELOG_URL, GITHUB_URL, LICENSE_URL, PRIVACY_URL, SIGN_UP_URL } from '@/lib/links';
-import { CheckCircle } from './icons';
-import { Logo, RibbonCrop } from './brand';
-import { Pill } from './Pill';
+import { CHANGELOG_URL, GITHUB_URL, LICENSE_URL, PRIVACY_URL } from '@/lib/links';
+import { GitHubIcon } from './marks';
 
 interface FooterLink {
   label: string;
@@ -13,11 +11,11 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
     heading: 'Product',
     links: [
-      { label: 'Analytics', href: '/#analytics' },
-      { label: 'Publishing', href: '/#publishing' },
-      { label: 'Comment automation', href: '/docs/use/automations' },
-      { label: 'Tracked content', href: '/docs/use/tracked-content' },
-      { label: 'Libraries', href: '/docs/use/analytics' },
+      { label: 'Analytics', href: '/#measure' },
+      { label: 'Publishing', href: '/#publish' },
+      { label: 'Comment automation', href: '/#reply' },
+      { label: 'Tracked content', href: '/#track' },
+      { label: 'Claude', href: '/docs/use/claude' },
     ],
   },
   {
@@ -40,18 +38,23 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
   },
 ];
 
-const TICKS = ['Open source', 'Your own data', 'Mostly free plans'];
+const LEGAL: FooterLink[] = [
+  { label: 'Privacy policy', href: PRIVACY_URL },
+  { label: 'MIT licence', href: LICENSE_URL },
+];
+
+// white at 60 percent keeps 7:1 contrast on the dark band; every link is 44 px tall for touch
+const LINK_CLASS = 'inline-flex min-h-11 items-center text-[14px] leading-5 text-white/60 transition-colors hover:text-white';
 
 function FooterAnchor({ link }: { link: FooterLink }) {
-  const cls = 'text-[15px] text-ink-muted transition-colors hover:text-ink';
   if (link.href.startsWith('/'))
     return (
-      <Link to={link.href} className={cls}>
+      <Link to={link.href} className={LINK_CLASS}>
         {link.label}
       </Link>
     );
   return (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className={cls}>
+    <a href={link.href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
       {link.label}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
@@ -60,60 +63,66 @@ function FooterAnchor({ link }: { link: FooterLink }) {
 
 export function Footer() {
   return (
-    <footer className="mt-12">
-      <div className="on-band relative isolate overflow-hidden bg-fold">
-        <RibbonCrop placement="bottom-left" size="w-[40rem]" className="-z-10" />
-        <RibbonCrop placement="bottom-right" size="w-[30rem]" className="-z-10" />
-        <div className="container-page flex flex-col items-center py-24 text-center text-white md:py-32">
-          <h2 className="display max-w-[16ch] text-[32px] leading-[38px] md:text-[44px] md:leading-[50px]">
-            Bring every channel into view.
-          </h2>
-          <p className="mt-3 max-w-xl text-base leading-6 text-white/85">Start on our instance, or run your own.</p>
-          <div className="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
-            <Pill href={SIGN_UP_URL} variant="white" size="lg" className="w-full sm:w-auto">
-              Create an account
-            </Pill>
-            <Pill href="/docs/self-host" variant="dusk" size="lg" className="w-full sm:w-auto">
-              Read the self-hosting guide
-            </Pill>
+    <footer className="on-band relative isolate overflow-hidden border-t border-white/10 bg-fold text-white">
+      <div className="container-wide">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 pt-16 md:grid-cols-[1.4fr_repeat(3,1fr)] md:px-6 md:pt-24">
+          <div className="col-span-2 flex flex-col items-start gap-4 md:col-span-1">
+            {/* the reversed lockup is the kit's file for dark grounds; the Logo component switches by theme instead */}
+            <img
+              src="/brand/twiligent-lockup-horizontal-reversed.svg"
+              alt="Twiligent"
+              width={4090}
+              height={1000}
+              className="h-7 w-auto"
+            />
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="-ml-3 flex size-11 items-center justify-center rounded-control text-white/60 transition-colors hover:text-white"
+            >
+              <GitHubIcon className="size-5" />
+              <span className="sr-only">Twiligent on GitHub (opens in a new tab)</span>
+            </a>
           </div>
-          <ul className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/85">
-            {TICKS.map(tick => (
-              <li key={tick} className="flex items-center gap-1.5">
-                <CheckCircle className="size-4" />
-                {tick}
-              </li>
-            ))}
-          </ul>
+          {COLUMNS.map(column => (
+            <nav key={column.heading} aria-label={column.heading} className="flex flex-col">
+              <p className="mb-1 text-[14px] leading-5 font-medium text-white">{column.heading}</p>
+              <ul className="flex flex-col">
+                {column.links.map(link => (
+                  <li key={link.label}>
+                    <FooterAnchor link={link} />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
-      </div>
 
-      <div className="bg-surface pb-10">
-        <div className="container-page">
-          <div className="relative -mt-10 rounded-card border border-line bg-surface-raised px-6 py-8 md:px-10">
-            <div className="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-              <div className="flex flex-col gap-3">
-                <Logo className="h-7" />
-                <p className="max-w-xs text-sm leading-5 text-ink-muted">
-                  YouTube and Instagram in one dashboard you can run yourself.
-                </p>
-              </div>
-              {COLUMNS.map(column => (
-                <nav key={column.heading} aria-label={column.heading} className="flex flex-col gap-3">
-                  <p className="eyebrow text-ink-muted">{column.heading}</p>
-                  <ul className="flex flex-col gap-2.5">
-                    {column.links.map(link => (
-                      <li key={link.label}>
-                        <FooterAnchor link={link} />
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
+        {/* the white mark as a faint watermark, cut off at the bottom like the reference's outlined name */}
+        <div aria-hidden="true" className="relative mt-12 h-[110px] overflow-hidden sm:h-[180px] md:mt-16 md:h-[260px]">
+          <img
+            src="/brand/twiligent-mark-white.svg"
+            alt=""
+            width={1921}
+            height={1663}
+            className="pointer-events-none absolute top-0 left-1/2 h-auto w-full max-w-[1248px] -translate-x-1/2 opacity-[0.04] select-none"
+          />
+        </div>
+
+        <div className="flex flex-col gap-4 border-t border-white/10 py-8 md:flex-row md:items-start md:justify-between md:px-6">
+          <p className="max-w-[480px] text-[14px] leading-5 text-white/60">
+            Twiligent is a self-hosted dashboard for YouTube and Instagram, free and open source under the MIT licence.
+          </p>
+          <div className="flex flex-col gap-1 md:items-end">
+            <p className="text-[14px] leading-5 text-white/60">&copy; {new Date().getFullYear()} Twiligent</p>
+            <ul className="-mt-2 flex flex-wrap gap-x-5">
+              {LEGAL.map(link => (
+                <li key={link.label}>
+                  <FooterAnchor link={link} />
+                </li>
               ))}
-            </div>
-            <div className="mt-10 border-t border-line pt-6 text-[13px] text-ink-muted">
-              <p>&copy; {new Date().getFullYear()} Twiligent</p>
-            </div>
+            </ul>
           </div>
         </div>
       </div>
