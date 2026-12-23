@@ -13,7 +13,7 @@ import {
 } from '@/components/icons';
 import type { Icon } from '@/components/icons';
 import { cn } from '@/lib/cn';
-import { RibbonCrop } from '@/components/brand';
+import { CardArt } from './CardArt';
 import { slugify } from './searchShared';
 
 // the plain text inside a heading, for its anchor id
@@ -216,12 +216,10 @@ export function Cards({ children }: { children?: ReactNode }) {
 export interface CardProps {
   href: string;
   title: string;
-  // which corner the ribbon crop bleeds off, so neighbouring cards differ
+  // which picture the card shows: the app, the setup steps or the environment variables
   art?: 0 | 1 | 2;
   children?: ReactNode;
 }
-
-const CARD_ART = ['bottom-right', 'top-left', 'bottom-left'] as const;
 
 export function Card({ href, title, art = 0, children }: CardProps) {
   return (
@@ -229,9 +227,7 @@ export function Card({ href, title, art = 0, children }: CardProps) {
       to={href}
       className="group flex flex-col overflow-hidden rounded-lg border border-line bg-surface-raised transition-colors hover:border-line-strong"
     >
-      <div className={cn('relative h-28 overflow-hidden', art === 1 ? 'bg-dusk-panel' : 'bg-fold')}>
-        <RibbonCrop placement={CARD_ART[art]} size="w-[70%]" />
-      </div>
+      <CardArt art={art} />
       <div className="flex flex-1 flex-col gap-1.5 p-5">
         <p className="display flex items-center gap-1.5 text-lg text-ink">
           {title}
