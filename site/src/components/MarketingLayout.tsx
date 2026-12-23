@@ -14,7 +14,8 @@ export function MarketingLayout() {
       </a>
       <ScrollManager />
       <Navbar />
-      <main id="main">
+      {/* the full-width hairlines on the landing page reach past the column, so the page clips sideways instead of scrolling */}
+      <main id="main" className="overflow-x-clip">
         <Outlet />
       </main>
       <Footer />

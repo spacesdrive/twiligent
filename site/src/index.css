@@ -40,6 +40,7 @@
   /* the platforms' own colours, only for their marks */
   --color-youtube: #ff0000;
   --color-instagram: #e1306c;
+  --color-claude: #d97757;
 
   --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -109,7 +110,9 @@
   --shadow-window: 0 7px 7px rgb(0 0 0 / 0.04), 0 26px 13px rgb(0 0 0 / 0.03), 0 59px 17.5px rgb(0 0 0 / 0.02), 0 105px 21px rgb(0 0 0 / 0.01);
 }
 
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+/* a dark picture inside a light page, such as the closing call to action's dashboard */
+.scheme-dark {
   color-scheme: dark;
   --surface: #111111;
   --surface-raised: #171717;
@@ -566,17 +569,20 @@
   animation: spin 1s linear infinite;
 }
 
-/* a stage's lower edge: what scrolls under it blurs by 2 px and fades into the ground, the reference's shade */
+/* a stage's lower edge: what scrolls under it blurs by 2 px and fades into the ground, the reference's shade; only the
+   bottom third is blurred, because a backdrop blur costs paint time for every pixel it covers */
 .stage-shade {
   pointer-events: none;
   position: absolute;
-  inset: 0;
+  inset-inline: 0;
+  bottom: 0;
+  height: 36%;
   backdrop-filter: blur(2px);
-  background-image: linear-gradient(to bottom, transparent 62%, var(--surface) 96%);
-  mask-image: linear-gradient(to bottom, transparent 62%, black 82%);
+  background-image: linear-gradient(to bottom, transparent 0%, var(--surface) 88%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 45%);
 }
 .stage-shade-raised {
-  background-image: linear-gradient(to bottom, transparent 62%, var(--surface-raised) 96%);
+  background-image: linear-gradient(to bottom, transparent 0%, var(--surface-raised) 88%);
 }
 
 /* the pause control and the system setting both stop the loops; a tab's bar freezes so the tabs stop turning */

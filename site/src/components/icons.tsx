@@ -6,7 +6,9 @@ import {
   InformationCircleIcon, Key01Icon, Layers01Icon, LibraryIcon, Link01Icon, ListViewIcon, LockKeyholeIcon,
   Login03Icon, Mail01Icon, Menu01Icon, Moon02Icon, PauseIcon, PencilEdit02Icon, PlayIcon, PlugIcon, PlusSignIcon,
   RefreshIcon, Search01Icon, SecurityCheckIcon, SentIcon, ServerStack01Icon, ServerStack02Icon, ShieldAlertIcon,
-  Sun03Icon, Upload04Icon, UserGroupIcon, Video01Icon,
+  Sun03Icon, Upload04Icon, UserGroupIcon, Video01Icon, ArrowUpRight01Icon, ClapperboardIcon, Comment01Icon,
+  FlashIcon, PlaySquareIcon, Scissor01Icon, Settings01Icon, UnfoldMoreIcon, UserMultipleIcon, ViewIcon,
+  FavouriteIcon, FilterHorizontalIcon, Globe02Icon, CommandLineIcon, TickDouble02Icon,
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
 import type { SVGProps } from 'react';
@@ -80,3 +82,20 @@ export const Add = icon(PlusSignIcon);
 export const Hashtag = icon(HashtagIcon);
 export const Pause = icon(PauseIcon);
 export const Play = icon(PlayIcon);
+// the app's own page icons, so the pictures of the dashboard match its sidebar
+export const Dashboard = icon(DashboardSquare01Icon);
+export const PlaySquare = icon(PlaySquareIcon);
+export const Scissors = icon(Scissor01Icon);
+export const Clapperboard = icon(ClapperboardIcon);
+export const Flash = icon(FlashIcon);
+export const Settings = icon(Settings01Icon);
+export const Users = icon(UserMultipleIcon);
+export const Comment = icon(Comment01Icon);
+export const Eye = icon(ViewIcon);
+export const Heart = icon(FavouriteIcon);
+export const Filter = icon(FilterHorizontalIcon);
+export const Globe = icon(Globe02Icon);
+export const Terminal = icon(CommandLineIcon);
+export const TickDouble = icon(TickDouble02Icon);
+export const Sort = icon(UnfoldMoreIcon);
+export const ArrowUpRight = icon(ArrowUpRight01Icon);
