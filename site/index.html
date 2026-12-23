@@ -15,11 +15,11 @@
     <link rel="icon" href="/brand/twiligent-favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/brand/twiligent-favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/brand/twiligent-app-icon-dusk-180.png" />
-    <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#FDFDFD" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F7F7F7" media="(prefers-color-scheme: light)" />
+    <!-- the hero heading is Geist and its text Inter, so both arrive before the first paint asks for them -->
     <link rel="preload" href="/fonts/geist-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <!-- the ribbon crop on the hero panel is the largest thing on a phone screen, so it is fetched before the script asks for it -->
-    <link rel="preload" href="/brand/twiligent-mark-white.svg" as="image" fetchpriority="high" />
+    <link rel="preload" href="/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <script>
       // the saved choice, or the system setting, before the first paint so the page never flashes the other theme
       try {

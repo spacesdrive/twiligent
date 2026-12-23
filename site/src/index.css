@@ -1,6 +1,12 @@
 @import 'tailwindcss';
 
-/* Geist and JetBrains Mono, self-hosted; both are SIL Open Font License 1.1 */
+/* Inter for text, Geist for headings, JetBrains Mono for code; all self-hosted under the SIL Open Font License 1.1 */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter-latin-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
 @font-face {
   font-family: 'Geist';
   src: url('/fonts/geist-latin-variable.woff2') format('woff2');
@@ -36,82 +42,114 @@
   --color-instagram: #e1306c;
 
   --font-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  /* the reference's corners: 8 px controls, 14 px cards, 20 px panels */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-control: 8px;
-  --radius-lg: 14px;
-  --radius-xl: 14px;
-  --radius-card: 14px;
-  --radius-panel: 20px;
+  /* the reference's corners: 6 px controls, 8 px rows, 12 px cards and windows, 16 px panels */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-control: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
 
   --ease-fold: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-panel: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-swap: cubic-bezier(0.33, 1, 0.68, 1);
+  /* a spring that settles with a slight overshoot, for buttons changing colour under the pointer */
+  --ease-spring: linear(0, 0.0246 2.5%, 0.0942 5%, 0.3393 10.4%, 0.6128 16.4%, 0.8066 22%, 0.9273 27.6%, 0.9839 32.6%, 1.0115 38.4%, 1.0152 55%, 1.0066 70%, 1);
 }
 
 :root,
 :root[data-theme='light'] {
   color-scheme: light;
-  --surface: var(--color-paper);
+  /* the reference's neutral scale: a #f7f7f7 ground, white cards, #171717 ink */
+  --surface: #f7f7f7;
   --surface-raised: #ffffff;
-  --surface-sunken: #f6f6f6;
+  --surface-sunken: #f2f2f2;
+  --surface-hover: #ebebeb;
   --line: #ebebeb;
-  --line-strong: #8a8a8a;
-  --dusk-panel: var(--color-dusk);
-  --ink: var(--color-dusk);
+  --line-soft: #f2f2f2;
+  --line-strong: #8d8d8d;
+  --dusk-panel: #171717;
+  --ink: #171717;
+  /* the reference greys its quiet text at 50 percent ink; #666 keeps the same look and passes AA on every ground */
   --ink-muted: #666666;
+  --ink-faint: #8d8d8d;
   --ink-inverse: #ffffff;
-  /* the main button is solid ink and links are the one blue; colour means status, never decoration */
-  --accent: var(--color-dusk);
-  --accent-hover: var(--color-ember);
+  --accent: #171717;
+  --accent-hover: #404040;
   --on-accent: #ffffff;
-  --accent-text: #1f5bbf;
-  --accent-soft: #f1f1f1;
+  --accent-text: #155dfc;
+  --accent-soft: #f2f2f2;
   --afterglow-text: #b3440a;
-  --afterglow-soft: #fbf3e6;
+  --afterglow-soft: #fff4ec;
   --success: #08773e;
-  --success-soft: #e6f3ec;
-  --info: #1f5bbf;
-  --info-soft: #eaf1fc;
+  --success-soft: #ecfbf4;
+  --info: #155dfc;
+  --info-soft: #eef4ff;
   --danger: #c8372d;
-  --focus-ring: #2a6fdb;
-  --shadow-sm: 0 1px 3px rgb(23 23 23 / 0.08), 0 0 0 1px rgb(23 23 23 / 0.06);
-  --shadow-md: 0 12px 32px rgb(23 23 23 / 0.12), 0 2px 6px rgb(23 23 23 / 0.06), 0 0 0 1px rgb(23 23 23 / 0.06);
-  --shadow-lg: 0 12px 32px rgb(23 23 23 / 0.12), 0 2px 6px rgb(23 23 23 / 0.06), 0 0 0 1px rgb(23 23 23 / 0.06);
-  --shadow-window: 0 1px 3px rgb(23 23 23 / 0.08), 0 24px 48px -24px rgb(23 23 23 / 0.25);
+  --danger-soft: #fdeeed;
+  --violet: #5a50d8;
+  --violet-soft: #f0f2ff;
+  --violet-line: #e8e8fa;
+  --focus-ring: #155dfc;
+  /* the chart series, in the order a picture uses them */
+  --chart-1: #266df0;
+  --chart-2: #c859ff;
+  --chart-3: #ff7a59;
+  --chart-4: #479fdb;
+  --chart-5: #33753e;
+  --chart-6: #f8d749;
+  --shadow-sm: 0 1px 2px rgb(23 23 23 / 0.04), 0 0 0 1px rgb(23 23 23 / 0.06);
+  --shadow-md: 0 4px 4px rgb(23 23 23 / 0.04), 0 0 0 1px rgb(23 23 23 / 0.06);
+  --shadow-lg: 0 12px 32px rgb(23 23 23 / 0.08), 0 2px 6px rgb(23 23 23 / 0.04), 0 0 0 1px rgb(23 23 23 / 0.06);
+  /* the reference's layered window shadow, four soft steps that fall further than they spread */
+  --shadow-window: 0 7px 7px rgb(0 0 0 / 0.04), 0 26px 13px rgb(0 0 0 / 0.03), 0 59px 17.5px rgb(0 0 0 / 0.02), 0 105px 21px rgb(0 0 0 / 0.01);
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --surface: #161616;
-  --surface-raised: #1c1c1c;
-  --surface-sunken: #0f0f0f;
-  --line: #2f2f2f;
-  --line-strong: #7a7a7a;
-  --dusk-panel: #1d1d1d;
+  --surface: #111111;
+  --surface-raised: #171717;
+  --surface-sunken: #1c1c1c;
+  --surface-hover: #262626;
+  --line: #262626;
+  --line-soft: #1f1f1f;
+  --line-strong: #737373;
+  --dusk-panel: #0a0a0a;
   --ink: #f5f5f5;
-  --ink-muted: #a5a5a5;
-  --ink-inverse: var(--color-dusk);
+  --ink-muted: #a3a3a3;
+  --ink-faint: #8d8d8d;
+  --ink-inverse: #171717;
   --accent: #f5f5f5;
-  --accent-hover: #d9d9d9;
+  --accent-hover: #d1d1d1;
   --on-accent: #171717;
   --accent-text: #7fabf5;
   --accent-soft: #262626;
   --afterglow-text: #ffa066;
-  --afterglow-soft: #33291a;
+  --afterglow-soft: #2e2118;
   --success: #4cc38a;
   --success-soft: #12291d;
   --info: #7fabf5;
   --info-soft: #17243a;
   --danger: #f08379;
+  --danger-soft: #331816;
+  --violet: #b2acff;
+  --violet-soft: #1f1d36;
+  --violet-line: #2c2950;
   --focus-ring: #7fabf5;
-  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(245 245 245 / 0.1);
-  --shadow-md: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(245 245 245 / 0.12);
-  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(245 245 245 / 0.12);
-  --shadow-window: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  --chart-1: #5b93f5;
+  --chart-2: #d68bff;
+  --chart-3: #ff9677;
+  --chart-4: #6cb6e8;
+  --chart-5: #5cb36a;
+  --chart-6: #f8d749;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-md: 0 4px 4px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-lg: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+  --shadow-window: 0 7px 7px rgb(0 0 0 / 0.2), 0 26px 13px rgb(0 0 0 / 0.16), 0 59px 17.5px rgb(0 0 0 / 0.1), 0 105px 21px rgb(0 0 0 / 0.06);
 }
 
 /* semantic names the components use, mapped onto the theme variables */
@@ -119,11 +157,14 @@
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-surface-sunken: var(--surface-sunken);
+  --color-surface-hover: var(--surface-hover);
   --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
   --color-line-strong: var(--line-strong);
   --color-dusk-panel: var(--dusk-panel);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
   --color-ink-inverse: var(--ink-inverse);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
@@ -137,6 +178,16 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-violet-line: var(--violet-line);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
   --color-ring: var(--focus-ring);
   --color-background: var(--surface);
   --color-foreground: var(--ink);
@@ -173,6 +224,8 @@
     background-color: var(--surface);
     color: var(--ink);
     font-family: var(--font-sans);
+    /* the reference sets its Inter text a fifth of a pixel tight */
+    letter-spacing: -0.0125em;
     -webkit-font-smoothing: antialiased;
   }
   * {
@@ -191,11 +244,11 @@
   }
 }
 
-/* headlines: Geist SemiBold, sentence case, tight tracking */
+/* headlines: Geist at 520, the reference's weight between medium and semibold, sentence case, 3 percent tight */
 @utility display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+  font-weight: 520;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -207,9 +260,9 @@
   font-weight: 500;
 }
 
-/* the only gradient: ink deepening into shadow; covers and hero bands only */
+/* the dark band: flat ink, as the reference sets its closing call to action and footer */
 @utility bg-fold {
-  background-image: linear-gradient(120deg, #171717 0%, #262626 55%, #3d3d3d 100%);
+  background-color: #171717;
 }
 
 /* the page column, 1280px wide with the Activepieces gutters */
@@ -222,6 +275,18 @@
     padding-inline: 1.5rem;
   }
   @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* the landing page column: 1248 px of content between faint guide lines, as the reference lays out every block */
+@utility container-wide {
+  width: 100%;
+  max-width: calc(1248px + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    max-width: calc(1248px + 4rem);
     padding-inline: 2rem;
   }
 }
@@ -383,6 +448,167 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+/* the landing page's motion, measured from the reference: the hero settles in over 900 ms, a swapped picture
+   sharpens out of a 2 px blur, a tab's bar fills while it is shown, and scrolled-to blocks rise out of a blur */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+@keyframes swap-in {
+  from {
+    filter: blur(2px);
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+@keyframes loader-fill {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes word-in {
+  from {
+    filter: blur(2px);
+    opacity: 0;
+  }
+}
+@keyframes text-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@keyframes ticker-left {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float-y {
+  50% {
+    translate: 0 -6px;
+  }
+}
+@keyframes lines-draw {
+  from {
+    clip-path: inset(-10% 100% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10%);
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+.hero-in {
+  animation: hero-in 900ms var(--ease-panel) var(--delay, 0ms) both;
+}
+.hero-rise {
+  animation: hero-rise 900ms var(--ease-panel) var(--delay, 0ms) both;
+}
+.swap-in {
+  animation: swap-in 350ms var(--ease-swap) both;
+}
+.loader-fill {
+  transform-origin: left;
+  animation: loader-fill var(--duration, 6s) linear both;
+}
+.step-in {
+  animation: step-in 420ms var(--ease-panel) var(--delay, 0ms) both;
+}
+.word-in {
+  animation: word-in 600ms var(--ease-panel) var(--delay, 0ms) both;
+}
+.text-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--ink-muted) 0%,
+    var(--ink-muted) 40%,
+    var(--ink) 50%,
+    var(--ink-muted) 60%,
+    var(--ink-muted) 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 2.4s linear infinite;
+}
+.ticker {
+  animation: ticker-left var(--duration, 48s) linear infinite;
+}
+.float-y {
+  animation: float-y 6s ease-in-out var(--delay, 0ms) infinite;
+}
+.lines-draw {
+  animation: lines-draw 1.6s var(--ease-panel) var(--delay, 0ms) both;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* a stage's lower edge: what scrolls under it blurs by 2 px and fades into the ground, the reference's shade */
+.stage-shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(2px);
+  background-image: linear-gradient(to bottom, transparent 62%, var(--surface) 96%);
+  mask-image: linear-gradient(to bottom, transparent 62%, black 82%);
+}
+.stage-shade-raised {
+  background-image: linear-gradient(to bottom, transparent 62%, var(--surface-raised) 96%);
+}
+
+/* the pause control and the system setting both stop the loops; a tab's bar freezes so the tabs stop turning */
+:root[data-motion='paused'] :is(.text-shimmer, .ticker, .float-y, .spin, .loader-fill) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in,
+  .hero-rise,
+  .step-in,
+  .lines-draw {
+    animation: hero-fade 200ms linear both;
+  }
+  .swap-in,
+  .word-in {
+    animation: hero-fade 150ms linear both;
+  }
+  .ticker,
+  .float-y,
+  .spin,
+  .loader-fill {
+    animation: none;
+  }
+  .text-shimmer {
+    animation: none;
+    color: var(--ink-muted);
+    background-image: none;
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
   }
 }
 
