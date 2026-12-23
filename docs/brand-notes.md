@@ -6,57 +6,53 @@ The kit has no guideline page images, banners or photography. The guidelines men
 
 ## Palette
 
-Since ADR-056 the app and the site share one neutral palette taken from the owner's Spotlit reference: near-white and near-black grounds, solid ink for the main button, one blue for links, focus and the first chart series, and colour only for status. Only the logo files keep the brand red; they are never recoloured.
+Since ADR-058 (2026-12-23) the public site takes the palette of the reference landing page the owner picked (peec.ai): a `#F7F7F7` ground, white cards, `#171717` ink, a flat `#171717` band for the closing call to action and the footer, one blue for links and focus, and colour only for status, tags and charts. The app keeps the ADR-056 palette. Only the logo files keep the brand red; they are never recoloured.
 
 | Brand name | Hex | Role |
 |---|---|---|
-| `dusk` | `#171717` | Ink, the main button, the dark fold band |
-| `paper` | `#FDFDFD` | Light ground |
-| `ember` | `#333333` | Hover of ink fills |
-| `oxblood` | `#0F0F0F` | Deepest ground |
-| `afterglow` | `#C9760F` | Second data series and warm highlights; as text always `afterglow-text` |
+| `dusk` | `#171717` | Ink, the main button, the dark band |
+| `paper` | `#FDFDFD` | Kept for the logo rules; the site ground is now `#F7F7F7` |
+| `afterglow` | `#C9760F` | Warm highlights; as text always `afterglow-text` |
 
-Semantic tokens (light / dark):
+Semantic tokens in `site/src/index.css` (light / dark):
 
 | Token | Light | Dark | Note |
 |---|---|---|---|
-| `surface` | `#FDFDFD` | `#161616` | Page ground |
-| `surface-raised` | `#FFFFFF` | `#1C1C1C` | Cards, menus, inputs |
-| `surface-sunken` | `#F6F6F6` | `#0F0F0F` | Wells, code blocks |
-| `line` / `line-strong` | `#EBEBEB` / `#8A8A8A` | `#2F2F2F` / `#7A7A7A` | `line-strong` holds 3:1 |
-| `dusk-panel` | dusk | `#1D1D1D` | Dark feature panels |
-| `ink` / `ink-muted` | `#171717` / `#666666` | `#F5F5F5` / `#A5A5A5` | Muted holds 5.3:1 or more |
-| `accent` / `accent-hover` | `#171717` / `#333333` | `#F5F5F5` / `#D9D9D9` | Button fill; `on-accent` flips with it |
-| `accent-text` / `accent-soft` | `#1F5BBF` / `#F1F1F1` | `#7FABF5` / `#262626` | Links and chosen items |
-| `afterglow-text` / `-soft` | `#B3440A` / `#FBF3E6` | `#FFA066` / `#33291A` | |
-| `success` (+ soft) | `#08773E` / `#E6F3EC` | `#4CC38A` / `#12291D` | Always with a word or icon |
-| `info` (+ soft) | `#1F5BBF` / `#EAF1FC` | `#7FABF5` / `#17243A` | Also every data mark in the previews |
-| `danger` | `#C8372D` | `#F08379` | Its own colour now, no longer the brand red |
-| `focus-ring` | `#2A6FDB` | `#7FABF5` | 2px solid, 2px offset |
+| `surface` | `#F7F7F7` | `#111111` | Page ground |
+| `surface-raised` | `#FFFFFF` | `#171717` | Cards, windows, menus, inputs |
+| `surface-sunken` / `surface-hover` | `#F2F2F2` / `#EBEBEB` | `#1C1C1C` / `#262626` | Wells, chosen tabs, step pills |
+| `line` / `line-strong` | `#EBEBEB` / `#8D8D8D` | `#262626` / `#737373` | Guide lines and hairlines; `line-strong` holds 3:1 |
+| `ink` / `ink-muted` / `ink-faint` | `#171717` / `#666666` / `#8D8D8D` | `#F5F5F5` / `#A3A3A3` / `#8D8D8D` | Muted holds 4.5:1 on every ground; faint only inside pictures |
+| `accent` / `accent-hover` | `#171717` / `#404040` | `#F5F5F5` / `#D1D1D1` | Button fill; `on-accent` flips with it |
+| `accent-text` | `#155DFC` | `#7FABF5` | Links and focus |
+| `success`, `info`, `danger` (+ soft) | `#08773E`, `#155DFC`, `#C8372D` | `#4CC38A`, `#7FABF5`, `#F08379` | Always with a word or icon |
+| `violet` (+ soft, line) | `#5A50D8` / `#F0F2FF` / `#E8E8FA` | `#B2ACFF` / `#1F1D36` / `#2C2950` | Tag chips in pictures |
+| `chart-1` to `chart-6` | `#266DF0`, `#C859FF`, `#FF7A59`, `#479FDB`, `#33753E`, `#F8D749` | lifted for the dark ground | The reference's chart series, in order |
+| `shadow-window` | four steps, 4 to 1 percent black | stronger in dark | The reference's layered window shadow |
 
-- **The only gradient** is `bg-fold`: `linear-gradient(120deg, #171717 0%, #262626 55%, #3D3D3D 100%)`. Hero bands and covers only. On it the white pill is the main action and the `dusk` pill (white outline) the second.
-- **Charts** use blue, grey, afterglow, green, deep blue, in that order.
-- Every text pair holds 4.5:1 and every mark 3:1 in both themes (checked 2026-12-22).
+- **The reference greys quiet text at 50 percent ink**, about 3.4:1 on its ground. The site uses `#666666` instead so every paragraph holds 4.5:1; the look stays close.
+- **No gradient** on the site any more: `bg-fold` is flat `#171717`. On it the white pill is the main action and the `dusk` pill (white outline) the second.
+- **`.scheme-dark`** sets the dark tokens on one element, so a dark dashboard picture can sit inside the light page.
+- Every text pair holds 4.5:1 and every mark 3:1 in both themes (checked 2026-12-23).
 
 ## Typography
 
+Since ADR-058 the site sets text in Inter and headings in Geist, as the reference does. The app keeps Geist for everything (ADR-057).
+
 | Role | Family and weight | Scale (size / leading / tracking) |
 |---|---|---|
-| `display-xl` | Sora 600 | 64 / 68, -0.03em. One per page: the hero |
-| `display` | Sora 600 | 44 / 50, -0.025em. Page and section titles on marketing pages |
-| `h1` | Sora 600 | 32 / 40, -0.02em |
-| `h2` | Sora 600 | 24 / 32, -0.015em. Card titles in marketing |
-| `h3` | Sora 600 | 19 / 26, -0.01em |
-| `body-lg` | Manrope 400 | 18 / 28. Leads and marketing body |
-| `body` | Manrope 400 | 16 / 24 |
-| `small` | Manrope 500 | 14 / 20 |
-| `eyebrow` | Manrope 700 | 12 / 16, +0.12em, uppercase: the only uppercase text |
-| `code` | JetBrains Mono 400 | 14 / 22. Code, commands, IDs, numbers in tables |
+| Hero heading | Geist 520 | 64 / 57.6, -1.92px (40 / 40 on phones). One per page |
+| Section heading | Geist 520 | 48 / 50.4, -0.03em (36 / 38 on phones) |
+| Statement | Geist 520 | 24 / 28.8, -0.02em |
+| Lead line | Inter 500 | 16 / 22.4, ink |
+| Body | Inter 400 | 16 / 24 muted, 16 / 22.4 in the hero; -0.0125em across the site |
+| Small | Inter 400 | 14 / 20 |
+| Pictures | Inter 400 and 500 | 11 to 16 px, as the app draws them |
+| Code | JetBrains Mono 400 | 14 / 22 |
 
-- **Case:** sentence case everywhere, headings and buttons included. Display text is not uppercase.
-- **Headline length:** the guidelines set no maximum line count. The site caps hero and section headlines at three lines on desktop and four on phones, and pairs each headline with at most one supporting paragraph before a visual break.
-- **Body line length:** 60 to 75 characters.
-- **Files:** Sora 600 and 700, Manrope 400 to 700, JetBrains Mono 400 and 500, all latin woff2, all SIL Open Font License 1.1, so self-hosting on the web is allowed. Sora has two real weights, so no `font-weight: 100 900` range is needed.
+- **Case:** sentence case everywhere, headings and buttons included. No uppercase.
+- **Weights:** Geist at 520, between medium and semibold, for every heading; Inter at 400 for text, 450 for buttons and 500 for leads. No 700.
+- **Files:** `inter-latin-variable.woff2`, `geist-latin-variable.woff2`, JetBrains Mono 400 and 500, all latin woff2 under the SIL Open Font License 1.1, credited in `THIRD_PARTY_NOTICES.md`.
 
 ## Logo
 
@@ -81,11 +77,12 @@ Semantic tokens (light / dark):
 ## Icons and Motion
 
 - **Icons:** the guidelines name Lucide at 1.75 stroke. Since ADR-057 (2026-12-22) the site and the app both use the Hugeicons free set at a 1.7 stroke, as the reference interface does, credited in `THIRD_PARTY_NOTICES.md`. Icons take the colour of the text beside them. No emoji.
-- **Type:** the kit names Sora and Manrope. Since ADR-057 every interface text is Geist at 500 and 600, with no 700 and no uppercase; the kit's font files stay in `frontend/public/fonts` but are not loaded.
+- **Type:** the kit names Sora and Manrope. Since ADR-057 the app is Geist, and since ADR-058 the site is Inter for text and Geist for headings; the kit's font files stay in `frontend/public/fonts` but are not loaded.
 - **The fold:** elements enter by sliding 8 to 16px along the 60 degree diagonal while fading in, 220ms, `cubic-bezier(0.2, 0.8, 0.2, 1)`.
 - **Hover and press:** colour changes only, 150ms. No bounces, no spinning the mark.
 - **Reduced motion:** movement becomes a plain fade.
 - Larger scroll effects borrowed from Activepieces keep these rules: no rotation of the mark, the diagonal for slides, blur and fade for text.
+- **Landing page motion (ADR-058):** measured from the reference. The hero settles in over 900 ms on `cubic-bezier(0.22, 1, 0.36, 1)` (12 px for text, 24 px for the tabs and picture); a block scrolled into view rises 14 px out of a 2 px blur over 900 ms; a swapped picture sharpens from a 2 px blur and 0.97 scale over 350 ms on `cubic-bezier(0.33, 1, 0.68, 1)`; a hero tab's bar fills over its 7 or 8 seconds and opens the next tab; Claude's steps arrive 8 px up, one every 550 ms; buttons change colour over 420 ms on a spring curve with a 1.5 percent overshoot. The pause control freezes every loop and the tabs, and reduced motion turns movement into a short fade.
 - **Product previews:** measured from the Activepieces previews and reused as they are. A cursor glides 0.72s on `cubic-bezier(.5,.02,.2,1)`, fades 0.26s, presses to 0.82 scale with a ring growing from 0.35 to 1.9 over 0.48s. Menus open in 0.36s on `cubic-bezier(.16,1,.3,1)` from 10px and 0.95 scale, and close in 0.2s. Content swaps fade over 0.26s from 4px. Charts draw their line in 1.6s with the fill rising after it; numbers count up and are never shown blurred. Each preview loops in 8 to 17 seconds and only while on screen.
 
 ## Voice

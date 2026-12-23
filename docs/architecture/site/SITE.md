@@ -18,7 +18,7 @@ The site is static. It makes no API calls, needs no secrets and shares no code w
 | Code highlighting | Shiki (`@shikijs/rehype`), at build time | 4 |
 | Docs search | MiniSearch | 7 |
 | Icons | Hugeicons (`@hugeicons/react`, `@hugeicons/core-free-icons`), the same set as the app | - |
-| Fonts | Geist (one variable file) and JetBrains Mono, self-hosted from `public/fonts` | - |
+| Fonts | Inter for text and Geist for headings (one variable file each) and JetBrains Mono, self-hosted from `public/fonts` | - |
 
 The site does not use shadcn/ui or next-themes; those belong to the app.
 
@@ -43,19 +43,21 @@ site/
     router.tsx           Route table (see Routing)
     index.css            Fonts, brand palette, light and dark tokens, type styles, motion
     pages/
-      Home.tsx           Hero; everything below it is HomeBelow, loaded lazily
-      HomeBelow.tsx      The home page sections in order
+      Home.tsx           Hero (heading, buttons, HeroTabs); everything below it is HomeBelow, loaded lazily
+      HomeBelow.tsx      The home page sections in order, the four feature sections wrapped with the sticky StepNav
       NotFound.tsx       Marketing 404
     components/
       MarketingLayout.tsx  Skip link, Navbar, page, Footer
+      Announcement.tsx   The black bar above the navbar: one line of news, closed for good per news id in localStorage
       Navbar.tsx, Footer.tsx, navLinks.ts, Pill.tsx, ThemeToggle.tsx, MotionToggle.tsx, ScrollManager.tsx
       brand.tsx          Logo, Mark, RibbonCrop, FoldBand (the brand graphics)
-      marks.tsx          Hand-written SVG logos for YouTube, Instagram and GitHub
+      marks.tsx          SVG logos for YouTube, Instagram, GitHub and Claude (Claude's from Simple Icons, CC0)
       icons.tsx          The Hugeicons the site uses, one line each
-      sections/          Home page sections: Story, Platforms, Faq, and the shared blocks (SectionHeader, FeatureSection, BentoCard, CtaBand)
-      mockups/           Product previews drawn in React (see Mockups and Motion): OverviewWindow, AnalyticsCard,
-                         ScheduleCard, AreaChart, Cursor, Typed, CountUp, kit, sample, platforms; bento/ holds the
-                         grid cards (Frame and one file per card)
+      landing/           The home page (see Landing Page): kit.tsx (Band, Hairline, Intro, Stage, Notes, TextLink, Chip,
+                         Delta, FigureStrip, Panel), Reveal.tsx, AppWindow.tsx (the app's sidebar and title bar),
+                         screens.tsx (the hero's three app pages), HeroTabs.tsx, LineChart.tsx, PlatformMark.tsx, sample.ts;
+                         home/ (WorksWith, Mission, StepNav), features/ (Measure, Compare, Track, Publish, Reply sections),
+                         sections/ (HeadRow, Integrations, Connectors, Facts, Releases, Faq, Cta)
     docs/
       DocsLayout.tsx     Top bar with search, tabs, sidebar drawer on phones, page outlet
       DocPage.tsx        Loads one MDX page, sets its meta, shows Suggest edits, Raise issue and previous and next links
@@ -65,12 +67,11 @@ site/
       searchShared.ts    SearchDocument, the MiniSearch options and slugify(), shared by the plugin and the browser
       Toc.tsx            "On this page" outline of the h2 and h3 headings
       mdx.tsx            Heading, DocLink, CodeBlock, InlineCode, Callout, Steps, Step, Cards, Card, Badge
+      CardArt.tsx        The small pictures on the docs home cards: the app, the setup steps, the environment variables
       mdxComponents.tsx  MDX_COMPONENTS: maps Markdown elements and the custom tags to the components above
       virtual.d.ts       Types the virtual:docs-search module
-    hooks/               useAutoplay, useElementSize, useMediaQuery, usePrefersReducedMotion, useStillMotion
+    hooks/               usePrefersReducedMotion
     lib/
-      chart.ts           Chart geometry: seriesRange, chartPoints, smoothPath (monotone cubic), areaPath
-      format.ts          formatNumber(): 84,213, 18.4K, 5.2%
       links.ts           App, GitHub, edit, issue, changelog, licence and privacy URLs
       seo.ts             usePageMeta(): title, description, canonical URL, Open Graph and Twitter tags
       theme.ts           useTheme(): reads and toggles data-theme and saves the choice
@@ -142,7 +143,7 @@ The site targets WCAG 2.2 AA. The rules a change must keep:
 
 - **Landmarks and skip links:** each layout has a skip link (`#main`, `#doc-content`), one `h1` per page, and named navigation landmarks. Doc headings nest: a `<Steps>` block that follows a `##` heading takes `level={3}`, so its step titles render as `h3`.
 - **Route changes:** `ScrollManager` scrolls to the top and, after the first page, focuses the new page's `h1` (given `tabindex="-1"`) so a screen reader announces where the reader landed. A link with a hash scrolls to its section instead.
-- **Focus:** the global ring is the accent red; inside the fold and dusk bands (`FoldBand`, the footer band, both carry `on-band`) it is white, because red on red is invisible. `html` has `scroll-padding-top` (6rem, 7.5rem under the docs header) so a focused element is never hidden behind the fixed navbar.
+- **Focus:** the global ring is the accent blue; inside the dark bands (the announcement bar, the call to action, the footer and `FoldBand`, all carrying `on-band`) it is white. `html` has `scroll-padding-top` (6rem, 7.5rem under the docs header) so a focused element is never hidden behind the sticky header.
 - **Menus:** every navbar menu remembers the button that opened it and returns focus there on Escape or an outside click when focus was inside. The phone docs menu is a native modal `<dialog>` (`showModal()`), so focus moves in, stays in, Escape closes it and focus returns to the menu button.
 - **Search:** the combobox owns an always-rendered listbox with ids from `useId()` (two search boxes exist), options are not focusable, and a polite status line reads the result count. The first Escape closes the results, the second clears the query.
 - **Live messages:** the code copy button reports Copied, or the failure with what to do, in a status line.
@@ -162,23 +163,22 @@ When a page moves or is renamed, update links to it in other pages and in the ap
 
 ## Adding a Marketing Section or Page
 
-- A home page section is a component in `src/components/sections/`, built from the shared blocks in `blocks.tsx` (`SectionHeader`, `FeatureSection`, `BentoCard`, `CtaBand`), and placed in `src/pages/HomeBelow.tsx`. Product previews are React mockups in `src/components/mockups/`, not screenshots.
+- A home page section is a component in `src/components/landing/`, built from the blocks in `landing/kit.tsx` (`Band`, `Intro`, `Hairline`, `Stage`, `Notes`), and placed in `src/pages/HomeBelow.tsx`. Product pictures are React drawings of the app (`AppWindow`, `screens.tsx`), not screenshots.
 - A new page is a component in `src/pages/`, a lazy child of the `MarketingLayout` route in `src/router.tsx`, with `usePageMeta()` for its title and description. Add its path to `MARKETING_ROUTES` in `build/docsPlugin.ts` so it is in the sitemap, and to `navLinks.ts` or the footer if it should be linked.
-- Motion follows `docs/brand-notes.md`: the fold entrance along the 60 degree diagonal, colour-only hover, and a plain fade when the visitor prefers reduced motion (`usePrefersReducedMotion`).
+- Motion follows `docs/brand-notes.md` (Landing page motion), and becomes a plain fade when the visitor prefers reduced motion.
 
-## Mockups and Motion
+## Landing Page
 
-The product previews are React components drawn with the site's tokens, never screenshots, and every number in them comes from `mockups/sample.ts` (one made-up creator, Northwind Kitchen) so the pictures agree with each other. Each preview is one `role="img"` with an `aria-label` that describes what it shows.
+The home page follows the layout of the reference landing page the owner picked (ADR-058): a 1248 px column (`container-wide`) between faint guide lines (`Band`), full-width hairlines between a block's parts (`Hairline`), a two-column intro (`Intro`: a 48 px heading, a bold lead and a quiet paragraph), a 640 px picture stage whose card runs off the bottom into a 2 px blurred fade (`Stage`, `.stage-shade`), and three notes split by guide lines (`Notes`).
 
-- **Loops:** `useAutoplay(ref, durations)` steps a preview through numbered phases while at least 35% of it is on screen, then loops. It returns `phase`, `loop` (finished loops, used as a `key` to restart typing, counting and charts) and `reduce`. Under reduced motion, or after the reader presses Pause animations, the preview shows its last phase and stays there.
-- **Cursor:** `Cursor` glides between elements marked `data-cursor="<name>"` inside its stage (the element passed as `stage`, which must also be the cursor's positioned parent), and clicks when its `clicks` count goes up. Timings follow the Activepieces previews: a 0.72s glide on `cubic-bezier(.5,.02,.2,1)`, a 0.26s fade, a press to 0.82 scale and a ring that grows from 0.35 to 1.9 while fading over 0.48s. In a bento card, pass it as the `Frame`'s `overlay`.
-- **Charts:** `AreaChart` measures its box and draws at real pixels (no stretched SVG), with a monotone curve from `lib/chart.ts` that never overshoots its data, a gradient fill, a dot on the latest point, optional `focus` with a guide line and tooltip, and `anchors` (`data-cursor="point-<n>"`) for a cursor to move along the line. It animates in CSS only (`chart-play`, `chart-line`, `chart-fill`, `chart-dot` in `index.css`), so the hero uses it without loading motion.
-- **Text and numbers:** `Typed` types text with a blinking caret; `CountUp` counts a number up in fixed-width digits. Numbers never fade in blurred.
-- **Hero:** `OverviewWindow` uses CSS animations only (`rise-in`, `grow-x`, the chart classes) with `--delay` for the stagger, because the hero is in the first bundle and motion is not.
-- **Bento cards:** `bento/Frame` is a small app window that fills its panel and is cut off by the panel's lower edge. Its body is laid out on its own, so a long list never makes the grid row taller. Each card has one live detail (a row arriving, a log streaming, a run completing, a filter clicked).
-- **Reduced motion:** `HomeBelow` wraps the page in `MotionConfig reducedMotion="user"`; `useAutoplay` holds the last phase; the CSS animations switch off under `prefers-reduced-motion`; cursors stay hidden.
-- **Pause control:** the previews loop for as long as they are on screen, so WCAG 2.2.2 needs a way to stop them on the page itself. `MotionToggle` (in the navbar from `sm`, and in the phone menu as Animations) flips `data-motion="paused"` on `<html>` and saves it in `localStorage` under `twiligent-motion`; `main.tsx` applies the saved choice before the first render. `useStillMotion()` is true under reduced motion or the pause, and `useAutoplay`, `Typed` and `CountUp` use it; `HomeBelow` switches `MotionConfig` to `always`; the CSS loops (`.ping-soft`, `.caret`) stop under `:root[data-motion='paused']`.
-- **Story:** the pinned scroll story (`MovingStory`, 250vh) needs a window at least 1024 px wide and 701 px tall (`useMediaQuery`); smaller windows, landscape phones and zoomed pages get `StillStory`, so the closing words are never clipped.
+The pictures are React drawings of the signed-in app, never screenshots: `AppWindow` draws the app's own sidebar groups and pages (from `frontend/src/layout/navigation.ts`) and its 48 px title bar, and every number comes from `landing/sample.ts` (one made-up creator, Northwind Kitchen) so the pictures agree. Each picture is one `role="img"` with an `aria-label` and an `aria-hidden` inside. A dark picture inside the light page sets `.scheme-dark`, which applies the dark tokens to that element only.
+
+- **Hero:** `HeroTabs` shows the overview, Instagram publishing and comment automation (`screens.tsx`). The chosen tab's bar fills over 7 or 8 seconds (`.loader-fill`) and its `animationend` opens the next tab; the new picture sharpens out of a 2 px blur (`.swap-in`). Left and right arrows move between tabs. The hero uses CSS animations only, because it is in the first bundle and motion is not.
+- **Scroll entrance:** `Reveal` (motion) rises a block 14 px out of a 2 px blur the first time a quarter of it is on screen.
+- **Mission:** Claude's steps arrive one every 550 ms (`.step-in`) once the conversation is in view; the last step shimmers (`.text-shimmer`).
+- **Step bar:** `StepNav` is the sticky last child of the block holding the mission and the feature sections, so it shows only beside them; one passive scroll listener, throttled to a frame, fills each step as its sections cross 60 percent of the window and marks the current one with `aria-current="step"`.
+- **Reduced motion:** `HomeBelow` wraps the page in `MotionConfig reducedMotion="user"`; the CSS animations become short fades under `prefers-reduced-motion`.
+- **Pause control:** the tabs turn and some details loop, so WCAG 2.2.2 needs a way to stop them on the page itself. `MotionToggle` (in the navbar from `sm`, and in the phone menu as Animations) flips `data-motion="paused"` on `<html>` and saves it in `localStorage` under `twiligent-motion`; `main.tsx` applies the saved choice before the first render. Under the pause `HomeBelow` switches `MotionConfig` to `always`, and the CSS loops and the tab bars freeze (`animation-play-state: paused`), so the tabs only change when chosen.
 
 ## Deploy
 
@@ -211,8 +211,6 @@ The product previews are React components drawn with the site's tokens, never sc
 | `tests/docs/content.test.ts` | Every page in `nav.ts` has a content file and every content file is in `nav.ts`; slugs are unique; every page starts with a `meta` export with a title and description; every `/docs/...` link points at a page that exists; no page uses an em or en dash |
 | `tests/docs/searchShared.test.ts` | `slugify()` turns headings into anchor ids; `resultCountText()` reads the result count for none, one and many |
 | `tests/lib/motionPreference.test.ts` | Only the stored word `paused` pauses the previews |
-| `tests/lib/chart.test.ts` | The value range is padded; points spread across the box; the smooth path passes through every point and never overshoots between two; the area closes to the baseline |
-| `tests/lib/format.test.ts` | Full numbers get separators, short numbers use K and M and drop a zero decimal, rates keep one decimal |
 | `tests/homeRedirect.test.ts` | Runs the signed-in script from `index.html`: the home page opens the app only with `twiligent_signed_in=1`, and docs and other paths never redirect |
 
 `content.test.ts` reads `nav.ts` as text, because `nav.ts` imports the generated JSX icons, which Node cannot load. The root `npm test`, `npm run typecheck` and `npm run build` include the site, so `ci.yml` checks it on every pull request.
